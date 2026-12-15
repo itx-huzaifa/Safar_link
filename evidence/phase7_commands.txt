@@ -1,0 +1,23 @@
+Successful final Phase 7 commands (repository root)
+
+1. .venv/bin/python -m py_compile transactions/phase7.py
+   Result: exit 0.
+2. .venv/bin/python -m transactions.phase7
+   Result: passed; isolated ACID/schedule/concurrency/deadlock/recovery run;
+   saved evidence/phase7/phase7_results.json and backups/deadlock XML.
+3. .venv/bin/python -m transactions.phase7 --concurrency-only
+   Result: passed; three contention rounds and exact SQL/Mongo record counts
+   before/after; application total 821184 both times.
+4. .venv/bin/python -m transactions.phase7 --recovery-only
+   Result: passed; fresh full/log backup and isolated restore; 0.940 s restore,
+   0.018 s backup-to-simulated-crash interval.
+5. .venv/bin/python -m pytest -q tests/test_phase7_evidence.py
+   Result: 4 passed.
+6. git diff --check
+   Result: exit 0.
+7. Read-only SQL Server query for databases LIKE SafarLinkP7%.
+   Result: zero remaining lab databases after the final recovery-only rerun.
+
+No credentials are included in command or result evidence. Earlier harness
+iterations exposed fixture/timing mistakes; the final evidence files above are
+from the corrected successful runs.

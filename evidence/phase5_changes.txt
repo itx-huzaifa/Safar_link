@@ -1,0 +1,27 @@
+Phase 5 created:
+sqlserver/programming/views.sql — two derived reporting views, no stored balances.
+sqlserver/programming/function.sql — refundable amount under the pre-departure cancellation rule.
+sqlserver/programming/triggers.sql — set-based booking lifecycle and financial guards.
+sqlserver/programming/procedures.sql — transactional seat hold and idempotent simulated confirmation.
+sqlserver/queries/01_route_revenue.sql
+sqlserver/queries/02_monthly_cashflow.sql
+sqlserver/queries/03_high_value_passengers.sql
+sqlserver/queries/04_above_average_routes.sql
+sqlserver/queries/05_regional_conversion.sql
+scripts/initialize_programming.py — transactional CREATE OR ALTER installer.
+scripts/run_relational_queries.py — validated inputs and actual query result capture.
+scripts/verify_programming.py — catalogs, view totals, supplied test observations and full dataset verification.
+tests/integration/test_programming.py — 52 isolated live cases, including basic two-worker contention.
+docs/phase5.md — contracts, examples, adjustments, locking limits and viva preparation.
+evidence/phase5_* — genuine JSON/XML/text output, including historical failed attempts.
+
+Phase 5 modified:
+README.md — status, workflow, reproduction and evidence locations.
+tests/integration/test_schema.py — OUTPUT INTO capture for triggered targets, funded confirmation,
+    eligible cancellation before refund and a corresponding future fixture departure.
+    Original assertions remain; no constraint is relaxed.
+
+Unchanged:
+sqlserver/schema.sql, MongoDB validators and data, backend health application, dependencies,
+Compose topology, private credentials, persistent volume definitions and all seed-3 artifact files.
+No additional tables, base columns, indexes, services or commits.

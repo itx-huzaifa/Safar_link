@@ -1,0 +1,65 @@
+Phase 6 principal commands actually executed from the repository root.
+Auxiliary read-only source/catalog inspections and report-assembly snippets are summarized below.
+
+git status --short
+rg --files -g AGENTS.md -g '!data_generation/output/**' -g '!evidence/**'
+rg -n -i '3\.2|3\.3|3\.4|3\.5|3\.6|read.to.write|read/write|read.*write.*ratio|assignment|case study' README.md docs query_optimization load_testing
+free -b
+df -B1 .
+
+Read-only Python preflight captured SQL edition/version/XTP capability,
+filegroups, automatic statistics/isolation settings and the original 18-index
+catalog into phase6_preflight.json. It found no official assignment text or ratio.
+The user was asked for those required sources before any ratio-dependent decision.
+
+A read-only Python probe verified driver set_msghandler and genuine STATISTICS
+XML output, IO messages and execution TIME counters against a booking count query.
+
+.venv/bin/python -m query_optimization.workload --repeats 7
+
+Initial workload run under evidence/phase6/ stopped at Q4 because UUIDs needed
+canonical serialization. Its partial genuine measurements/failure are retained.
+After fixing UUID capture:
+
+.venv/bin/python -m query_optimization.workload --repeats 7 --output evidence/phase6_workload
+.venv/bin/python -m query_optimization.experiments --repeats 7
+.venv/bin/python -m pytest -q tests/test_query_measurement.py
+.venv/bin/python -m query_optimization.report
+
+The parser was refined to preserve missing runtime counters as NULL and derive
+local cost from reported subtree differences. Saved XML was reparsed; timings
+and IO samples were not altered. Zero server elapsed medians are marked below
+the timer resolution, with exact percentage claims suppressed.
+
+SAFARLINK_INTEGRATION=1 .venv/bin/python -m pytest -q --tb=short -o junit_family=xunit1 --junitxml=evidence/phase6_tests.xml
+.venv/bin/python -m scripts.verify_programming --tests-xml evidence/phase6_tests.xml --output evidence/phase6_preservation.json
+.venv/bin/python -m query_optimization.experiments --write-plans-only
+.venv/bin/python -m query_optimization.report
+.venv/bin/python -m pytest -q tests/test_query_measurement.py
+.venv/bin/python -m data_generation.verify --output evidence/phase6_final_dataset.json
+.venv/bin/python -m query_optimization.ablation --repeats 7
+.venv/bin/python -m query_optimization.report --ablation-dir evidence/phase6_ablation
+.venv/bin/python -m scripts.verify_infrastructure --output evidence/phase6_infrastructure.json
+.venv/bin/python -m pytest -q
+
+Additional read-only catalog checks verified IsXTPSupported=1, PRIMARY as the only
+filegroup, no qp6 schema/partition objects, and the exact eighteen-index baseline.
+Python report inspection checked result counts/cardinalities, actual join/access
+operators, per-level index metadata and raw statistics histograms.
+Final preservation inspection used docker ps -a / docker volume ls and compared
+container IDs, runtime health and original volume names from prior evidence.
+
+git diff --check
+.venv/bin/python -m compileall -q query_optimization scripts tests
+.venv/bin/python -m pip check
+
+At the end of the original measurement run, query_optimization.decision was not executed because the documented ratio was missing.
+No ratio-based retention, shared-cache flush, plan forcing, extra database,
+memory-optimized filegroup, volume deletion, container stop, commit or push occurred.
+
+Finalization after the team supplied the exact sections and documented traffic rates:
+.venv/bin/python -m query_optimization.decision --profile query_optimization/case_profile.json --output evidence/phase6_index_decision.json
+.venv/bin/python -m query_optimization.report --reuse-analysis --ablation-dir evidence/phase6_ablation
+Lightweight local assertions checked rates/units, break-even math, all candidate decisions, preserved measurement hashes and numbered coverage.
+git diff --check
+No benchmark, full test suite or database command was repeated during finalization.

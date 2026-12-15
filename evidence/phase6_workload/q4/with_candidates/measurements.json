@@ -1,0 +1,3961 @@
+{
+  "index_only": {
+    "plan_capture": {
+      "logical_reads": 4,
+      "physical_reads": 0,
+      "cpu_ms": 3,
+      "server_elapsed_ms": 2,
+      "table_io": [
+        {
+          "table": "Worktable",
+          "logical_reads": 0,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        },
+        {
+          "table": "Booking",
+          "logical_reads": 4,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        }
+      ],
+      "raw_messages": [
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "SQL Server parse and compile time: \n   CPU time = 5 ms, elapsed time = 5 ms.",
+        "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "Table 'Booking'. Scan count 1, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "\n SQL Server Execution Times:\n   CPU time = 3 ms,  elapsed time = 2 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+      ],
+      "client_wall_ms": 13.568000009399839,
+      "result_sets": [
+        {
+          "columns": [
+            "booking_id",
+            "booking_reference",
+            "passenger_id",
+            "trip_id",
+            "seat_no",
+            "quoted_fare",
+            "booking_status",
+            "created_at",
+            "hold_expires_at",
+            "confirmed_at",
+            "cancelled_at",
+            "released_at"
+          ],
+          "row_count": 20,
+          "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+          "sample": [
+            [
+              118926,
+              "630d6a78-2393-5c73-85cd-07391746205b",
+              71,
+              4956,
+              6,
+              "7800",
+              "CONFIRMED",
+              "2025-10-11T17:00:00.000",
+              "2025-10-11T17:15:00.000",
+              "2025-10-11T17:03:00.000",
+              null,
+              null
+            ],
+            [
+              117676,
+              "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+              71,
+              4904,
+              4,
+              "7800",
+              "CONFIRMED",
+              "2025-10-07T13:00:00.000",
+              "2025-10-07T13:15:00.000",
+              "2025-10-07T13:03:00.000",
+              null,
+              null
+            ],
+            [
+              116426,
+              "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+              71,
+              4852,
+              2,
+              "2200",
+              "CONFIRMED",
+              "2025-10-03T09:00:00.000",
+              "2025-10-03T09:15:00.000",
+              "2025-10-03T09:03:00.000",
+              null,
+              null
+            ],
+            [
+              115176,
+              "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+              71,
+              4799,
+              6,
+              "7800",
+              "EXPIRED",
+              "2025-09-21T16:00:00.000",
+              "2025-09-21T16:15:00.000",
+              null,
+              null,
+              "2025-09-21T16:15:00.000"
+            ],
+            [
+              113926,
+              "e73a9a82-69ac-5d94-8322-c229e742a545",
+              71,
+              4747,
+              4,
+              "2200",
+              "CANCELLED",
+              "2025-09-17T12:00:00.000",
+              "2025-09-17T12:15:00.000",
+              null,
+              "2025-09-17T12:05:00.000",
+              "2025-09-17T12:05:00.000"
+            ],
+            [
+              111426,
+              "4a49390e-2fce-5d38-bc47-60e19262c879",
+              71,
+              4643,
+              18,
+              "7800",
+              "CONFIRMED",
+              "2025-09-15T16:00:00.000",
+              "2025-09-15T16:15:00.000",
+              "2025-09-15T16:03:00.000",
+              null,
+              null
+            ],
+            [
+              112676,
+              "1bb39403-2068-5ca5-ba61-f4985a146692",
+              71,
+              4695,
+              2,
+              "6500",
+              "CANCELLED",
+              "2025-09-13T08:00:00.000",
+              "2025-09-13T08:15:00.000",
+              null,
+              "2025-09-13T08:05:00.000",
+              "2025-09-13T08:05:00.000"
+            ],
+            [
+              110176,
+              "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+              71,
+              4591,
+              16,
+              "2200",
+              "CONFIRMED",
+              "2025-09-11T12:00:00.000",
+              "2025-09-11T12:15:00.000",
+              "2025-09-11T12:03:00.000",
+              null,
+              null
+            ],
+            [
+              108926,
+              "983ce114-de30-5ed5-bd96-a24778a4d16e",
+              71,
+              4539,
+              14,
+              "6500",
+              "CONFIRMED",
+              "2025-09-07T08:00:00.000",
+              "2025-09-07T08:15:00.000",
+              "2025-09-07T08:03:00.000",
+              null,
+              null
+            ],
+            [
+              107676,
+              "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+              71,
+              4487,
+              12,
+              "7800",
+              "CONFIRMED",
+              "2025-09-02T16:00:00.000",
+              "2025-09-02T16:15:00.000",
+              "2025-09-02T16:03:00.000",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "path": "evidence/phase6_workload/q4/with_candidates/index_only.sqlplan",
+          "analysis": {
+            "statements": [
+              {
+                "statement": "WITH Ranked AS (\n SELECT booking_id,booking_reference,passenger_id,trip_id,seat_no,quoted_fare,booking_status,\n        created_at,hold_expires_at,confirmed_at,cancelled_at,released_at,\n        ROW_NUMBER() OVER(PARTITION BY passenger_id ORDER BY created_at DESC,booking_id DESC) rn\n FROM dbo.Booking\n)\nSELECT booking_id,booking_reference,passenger_id,trip_id,seat_no,quoted_fare,booking_status,\n       created_at,hold_expires_at,confirmed_at,cancelled_at,released_at\nFROM Ranked WHERE passenger_id=71 AND rn<=20 ORDER BY created_at DESC,booking_id DESC",
+                "estimated_statement_rows": "28.8",
+                "estimated_subtree_cost": "0.0152294",
+                "query_time_stats": {
+                  "ElapsedTime": "0",
+                  "CpuTime": "0"
+                },
+                "operators": [
+                  {
+                    "node_id": 0,
+                    "physical": "Sort",
+                    "logical": "Sort",
+                    "estimated_rows_per_execution": 28.8,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 28.8,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.000317913,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.011579213,
+                    "estimated_local_cost_from_subtrees": 0.01157919,
+                    "raw_subtree_cost_difference": 0.01157919,
+                    "estimated_subtree_cost": 0.0152294,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1024",
+                        "OutputMemoryGrant": "640",
+                        "UsedMemoryGrant": "16",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 1,
+                    "physical": "Filter",
+                    "logical": "Filter",
+                    "estimated_rows_per_execution": 28.8,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 28.8,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 4.608e-05,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 4.608e-05,
+                    "estimated_local_cost_from_subtrees": 4.607999999999999e-05,
+                    "raw_subtree_cost_difference": 4.607999999999999e-05,
+                    "estimated_subtree_cost": 0.00365021,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 2,
+                    "physical": "Top",
+                    "logical": "Top",
+                    "estimated_rows_per_execution": 96.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 96.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 9.6e-06,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 9.6e-06,
+                    "estimated_local_cost_from_subtrees": 9.600000000000233e-06,
+                    "raw_subtree_cost_difference": 9.600000000000233e-06,
+                    "estimated_subtree_cost": 0.00360413,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 3,
+                    "physical": "Sequence Project",
+                    "logical": "Compute Scalar",
+                    "estimated_rows_per_execution": 96.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 96.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 7.68e-06,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 7.68e-06,
+                    "estimated_local_cost_from_subtrees": 7.679999999999926e-06,
+                    "raw_subtree_cost_difference": 7.679999999999926e-06,
+                    "estimated_subtree_cost": 0.00359453,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 4,
+                    "physical": "Segment",
+                    "logical": "Segment",
+                    "estimated_rows_per_execution": 96.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 96.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 1.92e-06,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 1.92e-06,
+                    "estimated_local_cost_from_subtrees": 1.919999999999873e-06,
+                    "raw_subtree_cost_difference": 1.919999999999873e-06,
+                    "estimated_subtree_cost": 0.00358685,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 5,
+                    "physical": "Index Seek",
+                    "logical": "Index Seek",
+                    "estimated_rows_per_execution": 96.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 96.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": 20.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0002626,
+                    "estimated_io_cost": 0.00332233,
+                    "estimated_operator_cost": 0.00358493,
+                    "estimated_local_cost_from_subtrees": 0.00358493,
+                    "raw_subtree_cost_difference": 0.00358493,
+                    "estimated_subtree_cost": 0.00358493,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Booking]",
+                        "Index": "[IX_P6_Booking_PassengerRecent]",
+                        "IndexKind": "NonClustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "4",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "20",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "most_expensive_estimated_operators": [
+                  {
+                    "node_id": 0,
+                    "physical": "Sort",
+                    "logical": "Sort",
+                    "estimated_rows_per_execution": 28.8,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 28.8,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.000317913,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.011579213,
+                    "estimated_local_cost_from_subtrees": 0.01157919,
+                    "raw_subtree_cost_difference": 0.01157919,
+                    "estimated_subtree_cost": 0.0152294,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1024",
+                        "OutputMemoryGrant": "640",
+                        "UsedMemoryGrant": "16",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 5,
+                    "physical": "Index Seek",
+                    "logical": "Index Seek",
+                    "estimated_rows_per_execution": 96.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 96.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": 20.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0002626,
+                    "estimated_io_cost": 0.00332233,
+                    "estimated_operator_cost": 0.00358493,
+                    "estimated_local_cost_from_subtrees": 0.00358493,
+                    "raw_subtree_cost_difference": 0.00358493,
+                    "estimated_subtree_cost": 0.00358493,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Booking]",
+                        "Index": "[IX_P6_Booking_PassengerRecent]",
+                        "IndexKind": "NonClustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "4",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "20",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 1,
+                    "physical": "Filter",
+                    "logical": "Filter",
+                    "estimated_rows_per_execution": 28.8,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 28.8,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 4.608e-05,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 4.608e-05,
+                    "estimated_local_cost_from_subtrees": 4.607999999999999e-05,
+                    "raw_subtree_cost_difference": 4.607999999999999e-05,
+                    "estimated_subtree_cost": 0.00365021,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 2,
+                    "physical": "Top",
+                    "logical": "Top",
+                    "estimated_rows_per_execution": 96.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 96.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 9.6e-06,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 9.6e-06,
+                    "estimated_local_cost_from_subtrees": 9.600000000000233e-06,
+                    "raw_subtree_cost_difference": 9.600000000000233e-06,
+                    "estimated_subtree_cost": 0.00360413,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 3,
+                    "physical": "Sequence Project",
+                    "logical": "Compute Scalar",
+                    "estimated_rows_per_execution": 96.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 96.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 7.68e-06,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 7.68e-06,
+                    "estimated_local_cost_from_subtrees": 7.679999999999926e-06,
+                    "raw_subtree_cost_difference": 7.679999999999926e-06,
+                    "estimated_subtree_cost": 0.00359453,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "largest_observed_inclusive_cpu_operators": [
+                  {
+                    "node_id": 0,
+                    "physical": "Sort",
+                    "logical": "Sort",
+                    "estimated_rows_per_execution": 28.8,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 28.8,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.000317913,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.011579213,
+                    "estimated_local_cost_from_subtrees": 0.01157919,
+                    "raw_subtree_cost_difference": 0.01157919,
+                    "estimated_subtree_cost": 0.0152294,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1024",
+                        "OutputMemoryGrant": "640",
+                        "UsedMemoryGrant": "16",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 1,
+                    "physical": "Filter",
+                    "logical": "Filter",
+                    "estimated_rows_per_execution": 28.8,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 28.8,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 4.608e-05,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 4.608e-05,
+                    "estimated_local_cost_from_subtrees": 4.607999999999999e-05,
+                    "raw_subtree_cost_difference": 4.607999999999999e-05,
+                    "estimated_subtree_cost": 0.00365021,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 2,
+                    "physical": "Top",
+                    "logical": "Top",
+                    "estimated_rows_per_execution": 96.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 96.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 9.6e-06,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 9.6e-06,
+                    "estimated_local_cost_from_subtrees": 9.600000000000233e-06,
+                    "raw_subtree_cost_difference": 9.600000000000233e-06,
+                    "estimated_subtree_cost": 0.00360413,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 3,
+                    "physical": "Sequence Project",
+                    "logical": "Compute Scalar",
+                    "estimated_rows_per_execution": 96.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 96.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 7.68e-06,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 7.68e-06,
+                    "estimated_local_cost_from_subtrees": 7.679999999999926e-06,
+                    "raw_subtree_cost_difference": 7.679999999999926e-06,
+                    "estimated_subtree_cost": 0.00359453,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 4,
+                    "physical": "Segment",
+                    "logical": "Segment",
+                    "estimated_rows_per_execution": 96.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 96.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 1.92e-06,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 1.92e-06,
+                    "estimated_local_cost_from_subtrees": 1.919999999999873e-06,
+                    "raw_subtree_cost_difference": 1.919999999999873e-06,
+                    "estimated_subtree_cost": 0.00358685,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "statistics_used": [
+                  {
+                    "LastUpdate": "2026-12-14T19:44:56.55",
+                    "ModificationCount": "818",
+                    "SamplingPercent": "65.205",
+                    "Statistics": "[UQ_Booking_Reference]",
+                    "Table": "[Booking]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T20:50:44.66",
+                    "ModificationCount": "0",
+                    "SamplingPercent": "100",
+                    "Statistics": "[IX_P6_Booking_PassengerRecent]",
+                    "Table": "[Booking]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T19:40:58.64",
+                    "ModificationCount": "818",
+                    "SamplingPercent": "66.9867",
+                    "Statistics": "[PK_Booking]",
+                    "Table": "[Booking]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  }
+                ],
+                "partitions_accessed": [],
+                "warnings": []
+              }
+            ],
+            "interpretation": "Costs are optimizer estimates, not milliseconds. Estimated ranking uses subtree cost minus immediate child subtree costs (negative residuals clamped, raw residual preserved); reported CPU+IO costs are also retained. Runtime node CPU/elapsed can include descendants and are not additive across operators. Actual rows sum threads/all executions; compare estimated total rows as well as per-execution estimates. Null counters mean SQL Server did not instrument that metric/operator, not measured zero."
+          }
+        }
+      ]
+    },
+    "samples": [
+      {
+        "logical_reads": 4,
+        "physical_reads": 0,
+        "cpu_ms": 0,
+        "server_elapsed_ms": 0,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Booking",
+            "logical_reads": 4,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Booking'. Scan count 1, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 4.9859800055855885,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "booking_reference",
+              "passenger_id",
+              "trip_id",
+              "seat_no",
+              "quoted_fare",
+              "booking_status",
+              "created_at",
+              "hold_expires_at",
+              "confirmed_at",
+              "cancelled_at",
+              "released_at"
+            ],
+            "row_count": 20,
+            "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+            "sample": [
+              [
+                118926,
+                "630d6a78-2393-5c73-85cd-07391746205b",
+                71,
+                4956,
+                6,
+                "7800",
+                "CONFIRMED",
+                "2025-10-11T17:00:00.000",
+                "2025-10-11T17:15:00.000",
+                "2025-10-11T17:03:00.000",
+                null,
+                null
+              ],
+              [
+                117676,
+                "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+                71,
+                4904,
+                4,
+                "7800",
+                "CONFIRMED",
+                "2025-10-07T13:00:00.000",
+                "2025-10-07T13:15:00.000",
+                "2025-10-07T13:03:00.000",
+                null,
+                null
+              ],
+              [
+                116426,
+                "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+                71,
+                4852,
+                2,
+                "2200",
+                "CONFIRMED",
+                "2025-10-03T09:00:00.000",
+                "2025-10-03T09:15:00.000",
+                "2025-10-03T09:03:00.000",
+                null,
+                null
+              ],
+              [
+                115176,
+                "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+                71,
+                4799,
+                6,
+                "7800",
+                "EXPIRED",
+                "2025-09-21T16:00:00.000",
+                "2025-09-21T16:15:00.000",
+                null,
+                null,
+                "2025-09-21T16:15:00.000"
+              ],
+              [
+                113926,
+                "e73a9a82-69ac-5d94-8322-c229e742a545",
+                71,
+                4747,
+                4,
+                "2200",
+                "CANCELLED",
+                "2025-09-17T12:00:00.000",
+                "2025-09-17T12:15:00.000",
+                null,
+                "2025-09-17T12:05:00.000",
+                "2025-09-17T12:05:00.000"
+              ],
+              [
+                111426,
+                "4a49390e-2fce-5d38-bc47-60e19262c879",
+                71,
+                4643,
+                18,
+                "7800",
+                "CONFIRMED",
+                "2025-09-15T16:00:00.000",
+                "2025-09-15T16:15:00.000",
+                "2025-09-15T16:03:00.000",
+                null,
+                null
+              ],
+              [
+                112676,
+                "1bb39403-2068-5ca5-ba61-f4985a146692",
+                71,
+                4695,
+                2,
+                "6500",
+                "CANCELLED",
+                "2025-09-13T08:00:00.000",
+                "2025-09-13T08:15:00.000",
+                null,
+                "2025-09-13T08:05:00.000",
+                "2025-09-13T08:05:00.000"
+              ],
+              [
+                110176,
+                "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+                71,
+                4591,
+                16,
+                "2200",
+                "CONFIRMED",
+                "2025-09-11T12:00:00.000",
+                "2025-09-11T12:15:00.000",
+                "2025-09-11T12:03:00.000",
+                null,
+                null
+              ],
+              [
+                108926,
+                "983ce114-de30-5ed5-bd96-a24778a4d16e",
+                71,
+                4539,
+                14,
+                "6500",
+                "CONFIRMED",
+                "2025-09-07T08:00:00.000",
+                "2025-09-07T08:15:00.000",
+                "2025-09-07T08:03:00.000",
+                null,
+                null
+              ],
+              [
+                107676,
+                "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+                71,
+                4487,
+                12,
+                "7800",
+                "CONFIRMED",
+                "2025-09-02T16:00:00.000",
+                "2025-09-02T16:15:00.000",
+                "2025-09-02T16:03:00.000",
+                null,
+                null
+              ]
+            ]
+          }
+        ],
+        "round": 0
+      },
+      {
+        "logical_reads": 4,
+        "physical_reads": 0,
+        "cpu_ms": 1,
+        "server_elapsed_ms": 0,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Booking",
+            "logical_reads": 4,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Booking'. Scan count 1, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 1 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 4.4818449969170615,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "booking_reference",
+              "passenger_id",
+              "trip_id",
+              "seat_no",
+              "quoted_fare",
+              "booking_status",
+              "created_at",
+              "hold_expires_at",
+              "confirmed_at",
+              "cancelled_at",
+              "released_at"
+            ],
+            "row_count": 20,
+            "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+            "sample": [
+              [
+                118926,
+                "630d6a78-2393-5c73-85cd-07391746205b",
+                71,
+                4956,
+                6,
+                "7800",
+                "CONFIRMED",
+                "2025-10-11T17:00:00.000",
+                "2025-10-11T17:15:00.000",
+                "2025-10-11T17:03:00.000",
+                null,
+                null
+              ],
+              [
+                117676,
+                "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+                71,
+                4904,
+                4,
+                "7800",
+                "CONFIRMED",
+                "2025-10-07T13:00:00.000",
+                "2025-10-07T13:15:00.000",
+                "2025-10-07T13:03:00.000",
+                null,
+                null
+              ],
+              [
+                116426,
+                "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+                71,
+                4852,
+                2,
+                "2200",
+                "CONFIRMED",
+                "2025-10-03T09:00:00.000",
+                "2025-10-03T09:15:00.000",
+                "2025-10-03T09:03:00.000",
+                null,
+                null
+              ],
+              [
+                115176,
+                "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+                71,
+                4799,
+                6,
+                "7800",
+                "EXPIRED",
+                "2025-09-21T16:00:00.000",
+                "2025-09-21T16:15:00.000",
+                null,
+                null,
+                "2025-09-21T16:15:00.000"
+              ],
+              [
+                113926,
+                "e73a9a82-69ac-5d94-8322-c229e742a545",
+                71,
+                4747,
+                4,
+                "2200",
+                "CANCELLED",
+                "2025-09-17T12:00:00.000",
+                "2025-09-17T12:15:00.000",
+                null,
+                "2025-09-17T12:05:00.000",
+                "2025-09-17T12:05:00.000"
+              ],
+              [
+                111426,
+                "4a49390e-2fce-5d38-bc47-60e19262c879",
+                71,
+                4643,
+                18,
+                "7800",
+                "CONFIRMED",
+                "2025-09-15T16:00:00.000",
+                "2025-09-15T16:15:00.000",
+                "2025-09-15T16:03:00.000",
+                null,
+                null
+              ],
+              [
+                112676,
+                "1bb39403-2068-5ca5-ba61-f4985a146692",
+                71,
+                4695,
+                2,
+                "6500",
+                "CANCELLED",
+                "2025-09-13T08:00:00.000",
+                "2025-09-13T08:15:00.000",
+                null,
+                "2025-09-13T08:05:00.000",
+                "2025-09-13T08:05:00.000"
+              ],
+              [
+                110176,
+                "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+                71,
+                4591,
+                16,
+                "2200",
+                "CONFIRMED",
+                "2025-09-11T12:00:00.000",
+                "2025-09-11T12:15:00.000",
+                "2025-09-11T12:03:00.000",
+                null,
+                null
+              ],
+              [
+                108926,
+                "983ce114-de30-5ed5-bd96-a24778a4d16e",
+                71,
+                4539,
+                14,
+                "6500",
+                "CONFIRMED",
+                "2025-09-07T08:00:00.000",
+                "2025-09-07T08:15:00.000",
+                "2025-09-07T08:03:00.000",
+                null,
+                null
+              ],
+              [
+                107676,
+                "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+                71,
+                4487,
+                12,
+                "7800",
+                "CONFIRMED",
+                "2025-09-02T16:00:00.000",
+                "2025-09-02T16:15:00.000",
+                "2025-09-02T16:03:00.000",
+                null,
+                null
+              ]
+            ]
+          }
+        ],
+        "round": 1
+      },
+      {
+        "logical_reads": 4,
+        "physical_reads": 0,
+        "cpu_ms": 0,
+        "server_elapsed_ms": 0,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Booking",
+            "logical_reads": 4,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Booking'. Scan count 1, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 5.022786994231865,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "booking_reference",
+              "passenger_id",
+              "trip_id",
+              "seat_no",
+              "quoted_fare",
+              "booking_status",
+              "created_at",
+              "hold_expires_at",
+              "confirmed_at",
+              "cancelled_at",
+              "released_at"
+            ],
+            "row_count": 20,
+            "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+            "sample": [
+              [
+                118926,
+                "630d6a78-2393-5c73-85cd-07391746205b",
+                71,
+                4956,
+                6,
+                "7800",
+                "CONFIRMED",
+                "2025-10-11T17:00:00.000",
+                "2025-10-11T17:15:00.000",
+                "2025-10-11T17:03:00.000",
+                null,
+                null
+              ],
+              [
+                117676,
+                "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+                71,
+                4904,
+                4,
+                "7800",
+                "CONFIRMED",
+                "2025-10-07T13:00:00.000",
+                "2025-10-07T13:15:00.000",
+                "2025-10-07T13:03:00.000",
+                null,
+                null
+              ],
+              [
+                116426,
+                "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+                71,
+                4852,
+                2,
+                "2200",
+                "CONFIRMED",
+                "2025-10-03T09:00:00.000",
+                "2025-10-03T09:15:00.000",
+                "2025-10-03T09:03:00.000",
+                null,
+                null
+              ],
+              [
+                115176,
+                "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+                71,
+                4799,
+                6,
+                "7800",
+                "EXPIRED",
+                "2025-09-21T16:00:00.000",
+                "2025-09-21T16:15:00.000",
+                null,
+                null,
+                "2025-09-21T16:15:00.000"
+              ],
+              [
+                113926,
+                "e73a9a82-69ac-5d94-8322-c229e742a545",
+                71,
+                4747,
+                4,
+                "2200",
+                "CANCELLED",
+                "2025-09-17T12:00:00.000",
+                "2025-09-17T12:15:00.000",
+                null,
+                "2025-09-17T12:05:00.000",
+                "2025-09-17T12:05:00.000"
+              ],
+              [
+                111426,
+                "4a49390e-2fce-5d38-bc47-60e19262c879",
+                71,
+                4643,
+                18,
+                "7800",
+                "CONFIRMED",
+                "2025-09-15T16:00:00.000",
+                "2025-09-15T16:15:00.000",
+                "2025-09-15T16:03:00.000",
+                null,
+                null
+              ],
+              [
+                112676,
+                "1bb39403-2068-5ca5-ba61-f4985a146692",
+                71,
+                4695,
+                2,
+                "6500",
+                "CANCELLED",
+                "2025-09-13T08:00:00.000",
+                "2025-09-13T08:15:00.000",
+                null,
+                "2025-09-13T08:05:00.000",
+                "2025-09-13T08:05:00.000"
+              ],
+              [
+                110176,
+                "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+                71,
+                4591,
+                16,
+                "2200",
+                "CONFIRMED",
+                "2025-09-11T12:00:00.000",
+                "2025-09-11T12:15:00.000",
+                "2025-09-11T12:03:00.000",
+                null,
+                null
+              ],
+              [
+                108926,
+                "983ce114-de30-5ed5-bd96-a24778a4d16e",
+                71,
+                4539,
+                14,
+                "6500",
+                "CONFIRMED",
+                "2025-09-07T08:00:00.000",
+                "2025-09-07T08:15:00.000",
+                "2025-09-07T08:03:00.000",
+                null,
+                null
+              ],
+              [
+                107676,
+                "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+                71,
+                4487,
+                12,
+                "7800",
+                "CONFIRMED",
+                "2025-09-02T16:00:00.000",
+                "2025-09-02T16:15:00.000",
+                "2025-09-02T16:03:00.000",
+                null,
+                null
+              ]
+            ]
+          }
+        ],
+        "round": 2
+      },
+      {
+        "logical_reads": 4,
+        "physical_reads": 0,
+        "cpu_ms": 1,
+        "server_elapsed_ms": 0,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Booking",
+            "logical_reads": 4,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Booking'. Scan count 1, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 1 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 4.96680400101468,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "booking_reference",
+              "passenger_id",
+              "trip_id",
+              "seat_no",
+              "quoted_fare",
+              "booking_status",
+              "created_at",
+              "hold_expires_at",
+              "confirmed_at",
+              "cancelled_at",
+              "released_at"
+            ],
+            "row_count": 20,
+            "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+            "sample": [
+              [
+                118926,
+                "630d6a78-2393-5c73-85cd-07391746205b",
+                71,
+                4956,
+                6,
+                "7800",
+                "CONFIRMED",
+                "2025-10-11T17:00:00.000",
+                "2025-10-11T17:15:00.000",
+                "2025-10-11T17:03:00.000",
+                null,
+                null
+              ],
+              [
+                117676,
+                "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+                71,
+                4904,
+                4,
+                "7800",
+                "CONFIRMED",
+                "2025-10-07T13:00:00.000",
+                "2025-10-07T13:15:00.000",
+                "2025-10-07T13:03:00.000",
+                null,
+                null
+              ],
+              [
+                116426,
+                "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+                71,
+                4852,
+                2,
+                "2200",
+                "CONFIRMED",
+                "2025-10-03T09:00:00.000",
+                "2025-10-03T09:15:00.000",
+                "2025-10-03T09:03:00.000",
+                null,
+                null
+              ],
+              [
+                115176,
+                "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+                71,
+                4799,
+                6,
+                "7800",
+                "EXPIRED",
+                "2025-09-21T16:00:00.000",
+                "2025-09-21T16:15:00.000",
+                null,
+                null,
+                "2025-09-21T16:15:00.000"
+              ],
+              [
+                113926,
+                "e73a9a82-69ac-5d94-8322-c229e742a545",
+                71,
+                4747,
+                4,
+                "2200",
+                "CANCELLED",
+                "2025-09-17T12:00:00.000",
+                "2025-09-17T12:15:00.000",
+                null,
+                "2025-09-17T12:05:00.000",
+                "2025-09-17T12:05:00.000"
+              ],
+              [
+                111426,
+                "4a49390e-2fce-5d38-bc47-60e19262c879",
+                71,
+                4643,
+                18,
+                "7800",
+                "CONFIRMED",
+                "2025-09-15T16:00:00.000",
+                "2025-09-15T16:15:00.000",
+                "2025-09-15T16:03:00.000",
+                null,
+                null
+              ],
+              [
+                112676,
+                "1bb39403-2068-5ca5-ba61-f4985a146692",
+                71,
+                4695,
+                2,
+                "6500",
+                "CANCELLED",
+                "2025-09-13T08:00:00.000",
+                "2025-09-13T08:15:00.000",
+                null,
+                "2025-09-13T08:05:00.000",
+                "2025-09-13T08:05:00.000"
+              ],
+              [
+                110176,
+                "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+                71,
+                4591,
+                16,
+                "2200",
+                "CONFIRMED",
+                "2025-09-11T12:00:00.000",
+                "2025-09-11T12:15:00.000",
+                "2025-09-11T12:03:00.000",
+                null,
+                null
+              ],
+              [
+                108926,
+                "983ce114-de30-5ed5-bd96-a24778a4d16e",
+                71,
+                4539,
+                14,
+                "6500",
+                "CONFIRMED",
+                "2025-09-07T08:00:00.000",
+                "2025-09-07T08:15:00.000",
+                "2025-09-07T08:03:00.000",
+                null,
+                null
+              ],
+              [
+                107676,
+                "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+                71,
+                4487,
+                12,
+                "7800",
+                "CONFIRMED",
+                "2025-09-02T16:00:00.000",
+                "2025-09-02T16:15:00.000",
+                "2025-09-02T16:03:00.000",
+                null,
+                null
+              ]
+            ]
+          }
+        ],
+        "round": 3
+      },
+      {
+        "logical_reads": 4,
+        "physical_reads": 0,
+        "cpu_ms": 0,
+        "server_elapsed_ms": 0,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Booking",
+            "logical_reads": 4,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Booking'. Scan count 1, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 4.382670013001189,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "booking_reference",
+              "passenger_id",
+              "trip_id",
+              "seat_no",
+              "quoted_fare",
+              "booking_status",
+              "created_at",
+              "hold_expires_at",
+              "confirmed_at",
+              "cancelled_at",
+              "released_at"
+            ],
+            "row_count": 20,
+            "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+            "sample": [
+              [
+                118926,
+                "630d6a78-2393-5c73-85cd-07391746205b",
+                71,
+                4956,
+                6,
+                "7800",
+                "CONFIRMED",
+                "2025-10-11T17:00:00.000",
+                "2025-10-11T17:15:00.000",
+                "2025-10-11T17:03:00.000",
+                null,
+                null
+              ],
+              [
+                117676,
+                "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+                71,
+                4904,
+                4,
+                "7800",
+                "CONFIRMED",
+                "2025-10-07T13:00:00.000",
+                "2025-10-07T13:15:00.000",
+                "2025-10-07T13:03:00.000",
+                null,
+                null
+              ],
+              [
+                116426,
+                "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+                71,
+                4852,
+                2,
+                "2200",
+                "CONFIRMED",
+                "2025-10-03T09:00:00.000",
+                "2025-10-03T09:15:00.000",
+                "2025-10-03T09:03:00.000",
+                null,
+                null
+              ],
+              [
+                115176,
+                "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+                71,
+                4799,
+                6,
+                "7800",
+                "EXPIRED",
+                "2025-09-21T16:00:00.000",
+                "2025-09-21T16:15:00.000",
+                null,
+                null,
+                "2025-09-21T16:15:00.000"
+              ],
+              [
+                113926,
+                "e73a9a82-69ac-5d94-8322-c229e742a545",
+                71,
+                4747,
+                4,
+                "2200",
+                "CANCELLED",
+                "2025-09-17T12:00:00.000",
+                "2025-09-17T12:15:00.000",
+                null,
+                "2025-09-17T12:05:00.000",
+                "2025-09-17T12:05:00.000"
+              ],
+              [
+                111426,
+                "4a49390e-2fce-5d38-bc47-60e19262c879",
+                71,
+                4643,
+                18,
+                "7800",
+                "CONFIRMED",
+                "2025-09-15T16:00:00.000",
+                "2025-09-15T16:15:00.000",
+                "2025-09-15T16:03:00.000",
+                null,
+                null
+              ],
+              [
+                112676,
+                "1bb39403-2068-5ca5-ba61-f4985a146692",
+                71,
+                4695,
+                2,
+                "6500",
+                "CANCELLED",
+                "2025-09-13T08:00:00.000",
+                "2025-09-13T08:15:00.000",
+                null,
+                "2025-09-13T08:05:00.000",
+                "2025-09-13T08:05:00.000"
+              ],
+              [
+                110176,
+                "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+                71,
+                4591,
+                16,
+                "2200",
+                "CONFIRMED",
+                "2025-09-11T12:00:00.000",
+                "2025-09-11T12:15:00.000",
+                "2025-09-11T12:03:00.000",
+                null,
+                null
+              ],
+              [
+                108926,
+                "983ce114-de30-5ed5-bd96-a24778a4d16e",
+                71,
+                4539,
+                14,
+                "6500",
+                "CONFIRMED",
+                "2025-09-07T08:00:00.000",
+                "2025-09-07T08:15:00.000",
+                "2025-09-07T08:03:00.000",
+                null,
+                null
+              ],
+              [
+                107676,
+                "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+                71,
+                4487,
+                12,
+                "7800",
+                "CONFIRMED",
+                "2025-09-02T16:00:00.000",
+                "2025-09-02T16:15:00.000",
+                "2025-09-02T16:03:00.000",
+                null,
+                null
+              ]
+            ]
+          }
+        ],
+        "round": 4
+      },
+      {
+        "logical_reads": 4,
+        "physical_reads": 0,
+        "cpu_ms": 0,
+        "server_elapsed_ms": 0,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Booking",
+            "logical_reads": 4,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Booking'. Scan count 1, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 4.8605390038574114,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "booking_reference",
+              "passenger_id",
+              "trip_id",
+              "seat_no",
+              "quoted_fare",
+              "booking_status",
+              "created_at",
+              "hold_expires_at",
+              "confirmed_at",
+              "cancelled_at",
+              "released_at"
+            ],
+            "row_count": 20,
+            "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+            "sample": [
+              [
+                118926,
+                "630d6a78-2393-5c73-85cd-07391746205b",
+                71,
+                4956,
+                6,
+                "7800",
+                "CONFIRMED",
+                "2025-10-11T17:00:00.000",
+                "2025-10-11T17:15:00.000",
+                "2025-10-11T17:03:00.000",
+                null,
+                null
+              ],
+              [
+                117676,
+                "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+                71,
+                4904,
+                4,
+                "7800",
+                "CONFIRMED",
+                "2025-10-07T13:00:00.000",
+                "2025-10-07T13:15:00.000",
+                "2025-10-07T13:03:00.000",
+                null,
+                null
+              ],
+              [
+                116426,
+                "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+                71,
+                4852,
+                2,
+                "2200",
+                "CONFIRMED",
+                "2025-10-03T09:00:00.000",
+                "2025-10-03T09:15:00.000",
+                "2025-10-03T09:03:00.000",
+                null,
+                null
+              ],
+              [
+                115176,
+                "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+                71,
+                4799,
+                6,
+                "7800",
+                "EXPIRED",
+                "2025-09-21T16:00:00.000",
+                "2025-09-21T16:15:00.000",
+                null,
+                null,
+                "2025-09-21T16:15:00.000"
+              ],
+              [
+                113926,
+                "e73a9a82-69ac-5d94-8322-c229e742a545",
+                71,
+                4747,
+                4,
+                "2200",
+                "CANCELLED",
+                "2025-09-17T12:00:00.000",
+                "2025-09-17T12:15:00.000",
+                null,
+                "2025-09-17T12:05:00.000",
+                "2025-09-17T12:05:00.000"
+              ],
+              [
+                111426,
+                "4a49390e-2fce-5d38-bc47-60e19262c879",
+                71,
+                4643,
+                18,
+                "7800",
+                "CONFIRMED",
+                "2025-09-15T16:00:00.000",
+                "2025-09-15T16:15:00.000",
+                "2025-09-15T16:03:00.000",
+                null,
+                null
+              ],
+              [
+                112676,
+                "1bb39403-2068-5ca5-ba61-f4985a146692",
+                71,
+                4695,
+                2,
+                "6500",
+                "CANCELLED",
+                "2025-09-13T08:00:00.000",
+                "2025-09-13T08:15:00.000",
+                null,
+                "2025-09-13T08:05:00.000",
+                "2025-09-13T08:05:00.000"
+              ],
+              [
+                110176,
+                "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+                71,
+                4591,
+                16,
+                "2200",
+                "CONFIRMED",
+                "2025-09-11T12:00:00.000",
+                "2025-09-11T12:15:00.000",
+                "2025-09-11T12:03:00.000",
+                null,
+                null
+              ],
+              [
+                108926,
+                "983ce114-de30-5ed5-bd96-a24778a4d16e",
+                71,
+                4539,
+                14,
+                "6500",
+                "CONFIRMED",
+                "2025-09-07T08:00:00.000",
+                "2025-09-07T08:15:00.000",
+                "2025-09-07T08:03:00.000",
+                null,
+                null
+              ],
+              [
+                107676,
+                "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+                71,
+                4487,
+                12,
+                "7800",
+                "CONFIRMED",
+                "2025-09-02T16:00:00.000",
+                "2025-09-02T16:15:00.000",
+                "2025-09-02T16:03:00.000",
+                null,
+                null
+              ]
+            ]
+          }
+        ],
+        "round": 5
+      },
+      {
+        "logical_reads": 4,
+        "physical_reads": 0,
+        "cpu_ms": 0,
+        "server_elapsed_ms": 0,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Booking",
+            "logical_reads": 4,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Booking'. Scan count 1, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 5.539222009247169,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "booking_reference",
+              "passenger_id",
+              "trip_id",
+              "seat_no",
+              "quoted_fare",
+              "booking_status",
+              "created_at",
+              "hold_expires_at",
+              "confirmed_at",
+              "cancelled_at",
+              "released_at"
+            ],
+            "row_count": 20,
+            "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+            "sample": [
+              [
+                118926,
+                "630d6a78-2393-5c73-85cd-07391746205b",
+                71,
+                4956,
+                6,
+                "7800",
+                "CONFIRMED",
+                "2025-10-11T17:00:00.000",
+                "2025-10-11T17:15:00.000",
+                "2025-10-11T17:03:00.000",
+                null,
+                null
+              ],
+              [
+                117676,
+                "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+                71,
+                4904,
+                4,
+                "7800",
+                "CONFIRMED",
+                "2025-10-07T13:00:00.000",
+                "2025-10-07T13:15:00.000",
+                "2025-10-07T13:03:00.000",
+                null,
+                null
+              ],
+              [
+                116426,
+                "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+                71,
+                4852,
+                2,
+                "2200",
+                "CONFIRMED",
+                "2025-10-03T09:00:00.000",
+                "2025-10-03T09:15:00.000",
+                "2025-10-03T09:03:00.000",
+                null,
+                null
+              ],
+              [
+                115176,
+                "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+                71,
+                4799,
+                6,
+                "7800",
+                "EXPIRED",
+                "2025-09-21T16:00:00.000",
+                "2025-09-21T16:15:00.000",
+                null,
+                null,
+                "2025-09-21T16:15:00.000"
+              ],
+              [
+                113926,
+                "e73a9a82-69ac-5d94-8322-c229e742a545",
+                71,
+                4747,
+                4,
+                "2200",
+                "CANCELLED",
+                "2025-09-17T12:00:00.000",
+                "2025-09-17T12:15:00.000",
+                null,
+                "2025-09-17T12:05:00.000",
+                "2025-09-17T12:05:00.000"
+              ],
+              [
+                111426,
+                "4a49390e-2fce-5d38-bc47-60e19262c879",
+                71,
+                4643,
+                18,
+                "7800",
+                "CONFIRMED",
+                "2025-09-15T16:00:00.000",
+                "2025-09-15T16:15:00.000",
+                "2025-09-15T16:03:00.000",
+                null,
+                null
+              ],
+              [
+                112676,
+                "1bb39403-2068-5ca5-ba61-f4985a146692",
+                71,
+                4695,
+                2,
+                "6500",
+                "CANCELLED",
+                "2025-09-13T08:00:00.000",
+                "2025-09-13T08:15:00.000",
+                null,
+                "2025-09-13T08:05:00.000",
+                "2025-09-13T08:05:00.000"
+              ],
+              [
+                110176,
+                "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+                71,
+                4591,
+                16,
+                "2200",
+                "CONFIRMED",
+                "2025-09-11T12:00:00.000",
+                "2025-09-11T12:15:00.000",
+                "2025-09-11T12:03:00.000",
+                null,
+                null
+              ],
+              [
+                108926,
+                "983ce114-de30-5ed5-bd96-a24778a4d16e",
+                71,
+                4539,
+                14,
+                "6500",
+                "CONFIRMED",
+                "2025-09-07T08:00:00.000",
+                "2025-09-07T08:15:00.000",
+                "2025-09-07T08:03:00.000",
+                null,
+                null
+              ],
+              [
+                107676,
+                "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+                71,
+                4487,
+                12,
+                "7800",
+                "CONFIRMED",
+                "2025-09-02T16:00:00.000",
+                "2025-09-02T16:15:00.000",
+                "2025-09-02T16:03:00.000",
+                null,
+                null
+              ]
+            ]
+          }
+        ],
+        "round": 6
+      }
+    ],
+    "summary": {
+      "runs": 7,
+      "median_client_wall_ms": 4.96680400101468,
+      "median_server_elapsed_ms": 0,
+      "median_cpu_ms": 0,
+      "median_logical_reads": 4,
+      "median_physical_reads": 0
+    }
+  },
+  "combined": {
+    "plan_capture": {
+      "logical_reads": 3,
+      "physical_reads": 0,
+      "cpu_ms": 1,
+      "server_elapsed_ms": 1,
+      "table_io": [
+        {
+          "table": "Booking",
+          "logical_reads": 3,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        }
+      ],
+      "raw_messages": [
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "SQL Server parse and compile time: \n   CPU time = 3 ms, elapsed time = 7 ms.",
+        "Table 'Booking'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "\n SQL Server Execution Times:\n   CPU time = 1 ms,  elapsed time = 1 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+      ],
+      "client_wall_ms": 13.993888002005406,
+      "result_sets": [
+        {
+          "columns": [
+            "booking_id",
+            "booking_reference",
+            "passenger_id",
+            "trip_id",
+            "seat_no",
+            "quoted_fare",
+            "booking_status",
+            "created_at",
+            "hold_expires_at",
+            "confirmed_at",
+            "cancelled_at",
+            "released_at"
+          ],
+          "row_count": 20,
+          "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+          "sample": [
+            [
+              118926,
+              "630d6a78-2393-5c73-85cd-07391746205b",
+              71,
+              4956,
+              6,
+              "7800",
+              "CONFIRMED",
+              "2025-10-11T17:00:00.000",
+              "2025-10-11T17:15:00.000",
+              "2025-10-11T17:03:00.000",
+              null,
+              null
+            ],
+            [
+              117676,
+              "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+              71,
+              4904,
+              4,
+              "7800",
+              "CONFIRMED",
+              "2025-10-07T13:00:00.000",
+              "2025-10-07T13:15:00.000",
+              "2025-10-07T13:03:00.000",
+              null,
+              null
+            ],
+            [
+              116426,
+              "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+              71,
+              4852,
+              2,
+              "2200",
+              "CONFIRMED",
+              "2025-10-03T09:00:00.000",
+              "2025-10-03T09:15:00.000",
+              "2025-10-03T09:03:00.000",
+              null,
+              null
+            ],
+            [
+              115176,
+              "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+              71,
+              4799,
+              6,
+              "7800",
+              "EXPIRED",
+              "2025-09-21T16:00:00.000",
+              "2025-09-21T16:15:00.000",
+              null,
+              null,
+              "2025-09-21T16:15:00.000"
+            ],
+            [
+              113926,
+              "e73a9a82-69ac-5d94-8322-c229e742a545",
+              71,
+              4747,
+              4,
+              "2200",
+              "CANCELLED",
+              "2025-09-17T12:00:00.000",
+              "2025-09-17T12:15:00.000",
+              null,
+              "2025-09-17T12:05:00.000",
+              "2025-09-17T12:05:00.000"
+            ],
+            [
+              111426,
+              "4a49390e-2fce-5d38-bc47-60e19262c879",
+              71,
+              4643,
+              18,
+              "7800",
+              "CONFIRMED",
+              "2025-09-15T16:00:00.000",
+              "2025-09-15T16:15:00.000",
+              "2025-09-15T16:03:00.000",
+              null,
+              null
+            ],
+            [
+              112676,
+              "1bb39403-2068-5ca5-ba61-f4985a146692",
+              71,
+              4695,
+              2,
+              "6500",
+              "CANCELLED",
+              "2025-09-13T08:00:00.000",
+              "2025-09-13T08:15:00.000",
+              null,
+              "2025-09-13T08:05:00.000",
+              "2025-09-13T08:05:00.000"
+            ],
+            [
+              110176,
+              "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+              71,
+              4591,
+              16,
+              "2200",
+              "CONFIRMED",
+              "2025-09-11T12:00:00.000",
+              "2025-09-11T12:15:00.000",
+              "2025-09-11T12:03:00.000",
+              null,
+              null
+            ],
+            [
+              108926,
+              "983ce114-de30-5ed5-bd96-a24778a4d16e",
+              71,
+              4539,
+              14,
+              "6500",
+              "CONFIRMED",
+              "2025-09-07T08:00:00.000",
+              "2025-09-07T08:15:00.000",
+              "2025-09-07T08:03:00.000",
+              null,
+              null
+            ],
+            [
+              107676,
+              "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+              71,
+              4487,
+              12,
+              "7800",
+              "CONFIRMED",
+              "2025-09-02T16:00:00.000",
+              "2025-09-02T16:15:00.000",
+              "2025-09-02T16:03:00.000",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "path": "evidence/phase6_workload/q4/with_candidates/combined.sqlplan",
+          "analysis": {
+            "statements": [
+              {
+                "statement": "SELECT TOP(20) booking_id,booking_reference,passenger_id,trip_id,seat_no,quoted_fare,booking_status,\n       created_at,hold_expires_at,confirmed_at,cancelled_at,released_at\nFROM dbo.Booking WHERE passenger_id=71 ORDER BY created_at DESC,booking_id DESC",
+                "estimated_statement_rows": "20",
+                "estimated_subtree_cost": "0.00334547",
+                "query_time_stats": {
+                  "ElapsedTime": "0",
+                  "CpuTime": "0"
+                },
+                "operators": [
+                  {
+                    "node_id": 0,
+                    "physical": "Top",
+                    "logical": "Top",
+                    "estimated_rows_per_execution": 20.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 20.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 2e-06,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 2e-06,
+                    "estimated_local_cost_from_subtrees": 2.0000000000002655e-06,
+                    "raw_subtree_cost_difference": 2.0000000000002655e-06,
+                    "estimated_subtree_cost": 0.00334547,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 1,
+                    "physical": "Index Seek",
+                    "logical": "Index Seek",
+                    "estimated_rows_per_execution": 20.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 20.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": 20.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0002626,
+                    "estimated_io_cost": 0.00332233,
+                    "estimated_operator_cost": 0.00358493,
+                    "estimated_local_cost_from_subtrees": 0.00334347,
+                    "raw_subtree_cost_difference": 0.00334347,
+                    "estimated_subtree_cost": 0.00334347,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Booking]",
+                        "Index": "[IX_P6_Booking_PassengerRecent]",
+                        "IndexKind": "NonClustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "3",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "20",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "most_expensive_estimated_operators": [
+                  {
+                    "node_id": 1,
+                    "physical": "Index Seek",
+                    "logical": "Index Seek",
+                    "estimated_rows_per_execution": 20.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 20.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": 20.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0002626,
+                    "estimated_io_cost": 0.00332233,
+                    "estimated_operator_cost": 0.00358493,
+                    "estimated_local_cost_from_subtrees": 0.00334347,
+                    "raw_subtree_cost_difference": 0.00334347,
+                    "estimated_subtree_cost": 0.00334347,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Booking]",
+                        "Index": "[IX_P6_Booking_PassengerRecent]",
+                        "IndexKind": "NonClustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "3",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "20",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 0,
+                    "physical": "Top",
+                    "logical": "Top",
+                    "estimated_rows_per_execution": 20.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 20.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 2e-06,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 2e-06,
+                    "estimated_local_cost_from_subtrees": 2.0000000000002655e-06,
+                    "raw_subtree_cost_difference": 2.0000000000002655e-06,
+                    "estimated_subtree_cost": 0.00334547,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "largest_observed_inclusive_cpu_operators": [
+                  {
+                    "node_id": 0,
+                    "physical": "Top",
+                    "logical": "Top",
+                    "estimated_rows_per_execution": 20.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 20.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 2e-06,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 2e-06,
+                    "estimated_local_cost_from_subtrees": 2.0000000000002655e-06,
+                    "raw_subtree_cost_difference": 2.0000000000002655e-06,
+                    "estimated_subtree_cost": 0.00334547,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 1,
+                    "physical": "Index Seek",
+                    "logical": "Index Seek",
+                    "estimated_rows_per_execution": 20.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 20.0,
+                    "actual_rows": 20.0,
+                    "actual_rows_read": 20.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0002626,
+                    "estimated_io_cost": 0.00332233,
+                    "estimated_operator_cost": 0.00358493,
+                    "estimated_local_cost_from_subtrees": 0.00334347,
+                    "raw_subtree_cost_difference": 0.00334347,
+                    "estimated_subtree_cost": 0.00334347,
+                    "actual_cpu_ms_sum_threads": 0.0,
+                    "actual_elapsed_ms_max_thread": 0.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Booking]",
+                        "Index": "[IX_P6_Booking_PassengerRecent]",
+                        "IndexKind": "NonClustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20",
+                        "Batches": "0",
+                        "ActualElapsedms": "0",
+                        "ActualCPUms": "0",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "3",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "20",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "statistics_used": [
+                  {
+                    "LastUpdate": "2026-12-14T20:50:44.66",
+                    "ModificationCount": "0",
+                    "SamplingPercent": "100",
+                    "Statistics": "[IX_P6_Booking_PassengerRecent]",
+                    "Table": "[Booking]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  }
+                ],
+                "partitions_accessed": [],
+                "warnings": []
+              }
+            ],
+            "interpretation": "Costs are optimizer estimates, not milliseconds. Estimated ranking uses subtree cost minus immediate child subtree costs (negative residuals clamped, raw residual preserved); reported CPU+IO costs are also retained. Runtime node CPU/elapsed can include descendants and are not additive across operators. Actual rows sum threads/all executions; compare estimated total rows as well as per-execution estimates. Null counters mean SQL Server did not instrument that metric/operator, not measured zero."
+          }
+        }
+      ]
+    },
+    "samples": [
+      {
+        "logical_reads": 3,
+        "physical_reads": 0,
+        "cpu_ms": 0,
+        "server_elapsed_ms": 0,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 3,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 5.05708200216759,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "booking_reference",
+              "passenger_id",
+              "trip_id",
+              "seat_no",
+              "quoted_fare",
+              "booking_status",
+              "created_at",
+              "hold_expires_at",
+              "confirmed_at",
+              "cancelled_at",
+              "released_at"
+            ],
+            "row_count": 20,
+            "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+            "sample": [
+              [
+                118926,
+                "630d6a78-2393-5c73-85cd-07391746205b",
+                71,
+                4956,
+                6,
+                "7800",
+                "CONFIRMED",
+                "2025-10-11T17:00:00.000",
+                "2025-10-11T17:15:00.000",
+                "2025-10-11T17:03:00.000",
+                null,
+                null
+              ],
+              [
+                117676,
+                "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+                71,
+                4904,
+                4,
+                "7800",
+                "CONFIRMED",
+                "2025-10-07T13:00:00.000",
+                "2025-10-07T13:15:00.000",
+                "2025-10-07T13:03:00.000",
+                null,
+                null
+              ],
+              [
+                116426,
+                "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+                71,
+                4852,
+                2,
+                "2200",
+                "CONFIRMED",
+                "2025-10-03T09:00:00.000",
+                "2025-10-03T09:15:00.000",
+                "2025-10-03T09:03:00.000",
+                null,
+                null
+              ],
+              [
+                115176,
+                "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+                71,
+                4799,
+                6,
+                "7800",
+                "EXPIRED",
+                "2025-09-21T16:00:00.000",
+                "2025-09-21T16:15:00.000",
+                null,
+                null,
+                "2025-09-21T16:15:00.000"
+              ],
+              [
+                113926,
+                "e73a9a82-69ac-5d94-8322-c229e742a545",
+                71,
+                4747,
+                4,
+                "2200",
+                "CANCELLED",
+                "2025-09-17T12:00:00.000",
+                "2025-09-17T12:15:00.000",
+                null,
+                "2025-09-17T12:05:00.000",
+                "2025-09-17T12:05:00.000"
+              ],
+              [
+                111426,
+                "4a49390e-2fce-5d38-bc47-60e19262c879",
+                71,
+                4643,
+                18,
+                "7800",
+                "CONFIRMED",
+                "2025-09-15T16:00:00.000",
+                "2025-09-15T16:15:00.000",
+                "2025-09-15T16:03:00.000",
+                null,
+                null
+              ],
+              [
+                112676,
+                "1bb39403-2068-5ca5-ba61-f4985a146692",
+                71,
+                4695,
+                2,
+                "6500",
+                "CANCELLED",
+                "2025-09-13T08:00:00.000",
+                "2025-09-13T08:15:00.000",
+                null,
+                "2025-09-13T08:05:00.000",
+                "2025-09-13T08:05:00.000"
+              ],
+              [
+                110176,
+                "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+                71,
+                4591,
+                16,
+                "2200",
+                "CONFIRMED",
+                "2025-09-11T12:00:00.000",
+                "2025-09-11T12:15:00.000",
+                "2025-09-11T12:03:00.000",
+                null,
+                null
+              ],
+              [
+                108926,
+                "983ce114-de30-5ed5-bd96-a24778a4d16e",
+                71,
+                4539,
+                14,
+                "6500",
+                "CONFIRMED",
+                "2025-09-07T08:00:00.000",
+                "2025-09-07T08:15:00.000",
+                "2025-09-07T08:03:00.000",
+                null,
+                null
+              ],
+              [
+                107676,
+                "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+                71,
+                4487,
+                12,
+                "7800",
+                "CONFIRMED",
+                "2025-09-02T16:00:00.000",
+                "2025-09-02T16:15:00.000",
+                "2025-09-02T16:03:00.000",
+                null,
+                null
+              ]
+            ]
+          }
+        ],
+        "round": 0
+      },
+      {
+        "logical_reads": 3,
+        "physical_reads": 0,
+        "cpu_ms": 0,
+        "server_elapsed_ms": 0,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 3,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 4.558736007311381,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "booking_reference",
+              "passenger_id",
+              "trip_id",
+              "seat_no",
+              "quoted_fare",
+              "booking_status",
+              "created_at",
+              "hold_expires_at",
+              "confirmed_at",
+              "cancelled_at",
+              "released_at"
+            ],
+            "row_count": 20,
+            "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+            "sample": [
+              [
+                118926,
+                "630d6a78-2393-5c73-85cd-07391746205b",
+                71,
+                4956,
+                6,
+                "7800",
+                "CONFIRMED",
+                "2025-10-11T17:00:00.000",
+                "2025-10-11T17:15:00.000",
+                "2025-10-11T17:03:00.000",
+                null,
+                null
+              ],
+              [
+                117676,
+                "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+                71,
+                4904,
+                4,
+                "7800",
+                "CONFIRMED",
+                "2025-10-07T13:00:00.000",
+                "2025-10-07T13:15:00.000",
+                "2025-10-07T13:03:00.000",
+                null,
+                null
+              ],
+              [
+                116426,
+                "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+                71,
+                4852,
+                2,
+                "2200",
+                "CONFIRMED",
+                "2025-10-03T09:00:00.000",
+                "2025-10-03T09:15:00.000",
+                "2025-10-03T09:03:00.000",
+                null,
+                null
+              ],
+              [
+                115176,
+                "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+                71,
+                4799,
+                6,
+                "7800",
+                "EXPIRED",
+                "2025-09-21T16:00:00.000",
+                "2025-09-21T16:15:00.000",
+                null,
+                null,
+                "2025-09-21T16:15:00.000"
+              ],
+              [
+                113926,
+                "e73a9a82-69ac-5d94-8322-c229e742a545",
+                71,
+                4747,
+                4,
+                "2200",
+                "CANCELLED",
+                "2025-09-17T12:00:00.000",
+                "2025-09-17T12:15:00.000",
+                null,
+                "2025-09-17T12:05:00.000",
+                "2025-09-17T12:05:00.000"
+              ],
+              [
+                111426,
+                "4a49390e-2fce-5d38-bc47-60e19262c879",
+                71,
+                4643,
+                18,
+                "7800",
+                "CONFIRMED",
+                "2025-09-15T16:00:00.000",
+                "2025-09-15T16:15:00.000",
+                "2025-09-15T16:03:00.000",
+                null,
+                null
+              ],
+              [
+                112676,
+                "1bb39403-2068-5ca5-ba61-f4985a146692",
+                71,
+                4695,
+                2,
+                "6500",
+                "CANCELLED",
+                "2025-09-13T08:00:00.000",
+                "2025-09-13T08:15:00.000",
+                null,
+                "2025-09-13T08:05:00.000",
+                "2025-09-13T08:05:00.000"
+              ],
+              [
+                110176,
+                "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+                71,
+                4591,
+                16,
+                "2200",
+                "CONFIRMED",
+                "2025-09-11T12:00:00.000",
+                "2025-09-11T12:15:00.000",
+                "2025-09-11T12:03:00.000",
+                null,
+                null
+              ],
+              [
+                108926,
+                "983ce114-de30-5ed5-bd96-a24778a4d16e",
+                71,
+                4539,
+                14,
+                "6500",
+                "CONFIRMED",
+                "2025-09-07T08:00:00.000",
+                "2025-09-07T08:15:00.000",
+                "2025-09-07T08:03:00.000",
+                null,
+                null
+              ],
+              [
+                107676,
+                "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+                71,
+                4487,
+                12,
+                "7800",
+                "CONFIRMED",
+                "2025-09-02T16:00:00.000",
+                "2025-09-02T16:15:00.000",
+                "2025-09-02T16:03:00.000",
+                null,
+                null
+              ]
+            ]
+          }
+        ],
+        "round": 1
+      },
+      {
+        "logical_reads": 3,
+        "physical_reads": 0,
+        "cpu_ms": 0,
+        "server_elapsed_ms": 0,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 3,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 3.8753279950469732,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "booking_reference",
+              "passenger_id",
+              "trip_id",
+              "seat_no",
+              "quoted_fare",
+              "booking_status",
+              "created_at",
+              "hold_expires_at",
+              "confirmed_at",
+              "cancelled_at",
+              "released_at"
+            ],
+            "row_count": 20,
+            "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+            "sample": [
+              [
+                118926,
+                "630d6a78-2393-5c73-85cd-07391746205b",
+                71,
+                4956,
+                6,
+                "7800",
+                "CONFIRMED",
+                "2025-10-11T17:00:00.000",
+                "2025-10-11T17:15:00.000",
+                "2025-10-11T17:03:00.000",
+                null,
+                null
+              ],
+              [
+                117676,
+                "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+                71,
+                4904,
+                4,
+                "7800",
+                "CONFIRMED",
+                "2025-10-07T13:00:00.000",
+                "2025-10-07T13:15:00.000",
+                "2025-10-07T13:03:00.000",
+                null,
+                null
+              ],
+              [
+                116426,
+                "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+                71,
+                4852,
+                2,
+                "2200",
+                "CONFIRMED",
+                "2025-10-03T09:00:00.000",
+                "2025-10-03T09:15:00.000",
+                "2025-10-03T09:03:00.000",
+                null,
+                null
+              ],
+              [
+                115176,
+                "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+                71,
+                4799,
+                6,
+                "7800",
+                "EXPIRED",
+                "2025-09-21T16:00:00.000",
+                "2025-09-21T16:15:00.000",
+                null,
+                null,
+                "2025-09-21T16:15:00.000"
+              ],
+              [
+                113926,
+                "e73a9a82-69ac-5d94-8322-c229e742a545",
+                71,
+                4747,
+                4,
+                "2200",
+                "CANCELLED",
+                "2025-09-17T12:00:00.000",
+                "2025-09-17T12:15:00.000",
+                null,
+                "2025-09-17T12:05:00.000",
+                "2025-09-17T12:05:00.000"
+              ],
+              [
+                111426,
+                "4a49390e-2fce-5d38-bc47-60e19262c879",
+                71,
+                4643,
+                18,
+                "7800",
+                "CONFIRMED",
+                "2025-09-15T16:00:00.000",
+                "2025-09-15T16:15:00.000",
+                "2025-09-15T16:03:00.000",
+                null,
+                null
+              ],
+              [
+                112676,
+                "1bb39403-2068-5ca5-ba61-f4985a146692",
+                71,
+                4695,
+                2,
+                "6500",
+                "CANCELLED",
+                "2025-09-13T08:00:00.000",
+                "2025-09-13T08:15:00.000",
+                null,
+                "2025-09-13T08:05:00.000",
+                "2025-09-13T08:05:00.000"
+              ],
+              [
+                110176,
+                "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+                71,
+                4591,
+                16,
+                "2200",
+                "CONFIRMED",
+                "2025-09-11T12:00:00.000",
+                "2025-09-11T12:15:00.000",
+                "2025-09-11T12:03:00.000",
+                null,
+                null
+              ],
+              [
+                108926,
+                "983ce114-de30-5ed5-bd96-a24778a4d16e",
+                71,
+                4539,
+                14,
+                "6500",
+                "CONFIRMED",
+                "2025-09-07T08:00:00.000",
+                "2025-09-07T08:15:00.000",
+                "2025-09-07T08:03:00.000",
+                null,
+                null
+              ],
+              [
+                107676,
+                "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+                71,
+                4487,
+                12,
+                "7800",
+                "CONFIRMED",
+                "2025-09-02T16:00:00.000",
+                "2025-09-02T16:15:00.000",
+                "2025-09-02T16:03:00.000",
+                null,
+                null
+              ]
+            ]
+          }
+        ],
+        "round": 2
+      },
+      {
+        "logical_reads": 3,
+        "physical_reads": 0,
+        "cpu_ms": 0,
+        "server_elapsed_ms": 0,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 3,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 4.036821992485784,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "booking_reference",
+              "passenger_id",
+              "trip_id",
+              "seat_no",
+              "quoted_fare",
+              "booking_status",
+              "created_at",
+              "hold_expires_at",
+              "confirmed_at",
+              "cancelled_at",
+              "released_at"
+            ],
+            "row_count": 20,
+            "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+            "sample": [
+              [
+                118926,
+                "630d6a78-2393-5c73-85cd-07391746205b",
+                71,
+                4956,
+                6,
+                "7800",
+                "CONFIRMED",
+                "2025-10-11T17:00:00.000",
+                "2025-10-11T17:15:00.000",
+                "2025-10-11T17:03:00.000",
+                null,
+                null
+              ],
+              [
+                117676,
+                "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+                71,
+                4904,
+                4,
+                "7800",
+                "CONFIRMED",
+                "2025-10-07T13:00:00.000",
+                "2025-10-07T13:15:00.000",
+                "2025-10-07T13:03:00.000",
+                null,
+                null
+              ],
+              [
+                116426,
+                "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+                71,
+                4852,
+                2,
+                "2200",
+                "CONFIRMED",
+                "2025-10-03T09:00:00.000",
+                "2025-10-03T09:15:00.000",
+                "2025-10-03T09:03:00.000",
+                null,
+                null
+              ],
+              [
+                115176,
+                "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+                71,
+                4799,
+                6,
+                "7800",
+                "EXPIRED",
+                "2025-09-21T16:00:00.000",
+                "2025-09-21T16:15:00.000",
+                null,
+                null,
+                "2025-09-21T16:15:00.000"
+              ],
+              [
+                113926,
+                "e73a9a82-69ac-5d94-8322-c229e742a545",
+                71,
+                4747,
+                4,
+                "2200",
+                "CANCELLED",
+                "2025-09-17T12:00:00.000",
+                "2025-09-17T12:15:00.000",
+                null,
+                "2025-09-17T12:05:00.000",
+                "2025-09-17T12:05:00.000"
+              ],
+              [
+                111426,
+                "4a49390e-2fce-5d38-bc47-60e19262c879",
+                71,
+                4643,
+                18,
+                "7800",
+                "CONFIRMED",
+                "2025-09-15T16:00:00.000",
+                "2025-09-15T16:15:00.000",
+                "2025-09-15T16:03:00.000",
+                null,
+                null
+              ],
+              [
+                112676,
+                "1bb39403-2068-5ca5-ba61-f4985a146692",
+                71,
+                4695,
+                2,
+                "6500",
+                "CANCELLED",
+                "2025-09-13T08:00:00.000",
+                "2025-09-13T08:15:00.000",
+                null,
+                "2025-09-13T08:05:00.000",
+                "2025-09-13T08:05:00.000"
+              ],
+              [
+                110176,
+                "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+                71,
+                4591,
+                16,
+                "2200",
+                "CONFIRMED",
+                "2025-09-11T12:00:00.000",
+                "2025-09-11T12:15:00.000",
+                "2025-09-11T12:03:00.000",
+                null,
+                null
+              ],
+              [
+                108926,
+                "983ce114-de30-5ed5-bd96-a24778a4d16e",
+                71,
+                4539,
+                14,
+                "6500",
+                "CONFIRMED",
+                "2025-09-07T08:00:00.000",
+                "2025-09-07T08:15:00.000",
+                "2025-09-07T08:03:00.000",
+                null,
+                null
+              ],
+              [
+                107676,
+                "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+                71,
+                4487,
+                12,
+                "7800",
+                "CONFIRMED",
+                "2025-09-02T16:00:00.000",
+                "2025-09-02T16:15:00.000",
+                "2025-09-02T16:03:00.000",
+                null,
+                null
+              ]
+            ]
+          }
+        ],
+        "round": 3
+      },
+      {
+        "logical_reads": 3,
+        "physical_reads": 0,
+        "cpu_ms": 0,
+        "server_elapsed_ms": 0,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 3,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 4.572073012241162,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "booking_reference",
+              "passenger_id",
+              "trip_id",
+              "seat_no",
+              "quoted_fare",
+              "booking_status",
+              "created_at",
+              "hold_expires_at",
+              "confirmed_at",
+              "cancelled_at",
+              "released_at"
+            ],
+            "row_count": 20,
+            "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+            "sample": [
+              [
+                118926,
+                "630d6a78-2393-5c73-85cd-07391746205b",
+                71,
+                4956,
+                6,
+                "7800",
+                "CONFIRMED",
+                "2025-10-11T17:00:00.000",
+                "2025-10-11T17:15:00.000",
+                "2025-10-11T17:03:00.000",
+                null,
+                null
+              ],
+              [
+                117676,
+                "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+                71,
+                4904,
+                4,
+                "7800",
+                "CONFIRMED",
+                "2025-10-07T13:00:00.000",
+                "2025-10-07T13:15:00.000",
+                "2025-10-07T13:03:00.000",
+                null,
+                null
+              ],
+              [
+                116426,
+                "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+                71,
+                4852,
+                2,
+                "2200",
+                "CONFIRMED",
+                "2025-10-03T09:00:00.000",
+                "2025-10-03T09:15:00.000",
+                "2025-10-03T09:03:00.000",
+                null,
+                null
+              ],
+              [
+                115176,
+                "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+                71,
+                4799,
+                6,
+                "7800",
+                "EXPIRED",
+                "2025-09-21T16:00:00.000",
+                "2025-09-21T16:15:00.000",
+                null,
+                null,
+                "2025-09-21T16:15:00.000"
+              ],
+              [
+                113926,
+                "e73a9a82-69ac-5d94-8322-c229e742a545",
+                71,
+                4747,
+                4,
+                "2200",
+                "CANCELLED",
+                "2025-09-17T12:00:00.000",
+                "2025-09-17T12:15:00.000",
+                null,
+                "2025-09-17T12:05:00.000",
+                "2025-09-17T12:05:00.000"
+              ],
+              [
+                111426,
+                "4a49390e-2fce-5d38-bc47-60e19262c879",
+                71,
+                4643,
+                18,
+                "7800",
+                "CONFIRMED",
+                "2025-09-15T16:00:00.000",
+                "2025-09-15T16:15:00.000",
+                "2025-09-15T16:03:00.000",
+                null,
+                null
+              ],
+              [
+                112676,
+                "1bb39403-2068-5ca5-ba61-f4985a146692",
+                71,
+                4695,
+                2,
+                "6500",
+                "CANCELLED",
+                "2025-09-13T08:00:00.000",
+                "2025-09-13T08:15:00.000",
+                null,
+                "2025-09-13T08:05:00.000",
+                "2025-09-13T08:05:00.000"
+              ],
+              [
+                110176,
+                "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+                71,
+                4591,
+                16,
+                "2200",
+                "CONFIRMED",
+                "2025-09-11T12:00:00.000",
+                "2025-09-11T12:15:00.000",
+                "2025-09-11T12:03:00.000",
+                null,
+                null
+              ],
+              [
+                108926,
+                "983ce114-de30-5ed5-bd96-a24778a4d16e",
+                71,
+                4539,
+                14,
+                "6500",
+                "CONFIRMED",
+                "2025-09-07T08:00:00.000",
+                "2025-09-07T08:15:00.000",
+                "2025-09-07T08:03:00.000",
+                null,
+                null
+              ],
+              [
+                107676,
+                "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+                71,
+                4487,
+                12,
+                "7800",
+                "CONFIRMED",
+                "2025-09-02T16:00:00.000",
+                "2025-09-02T16:15:00.000",
+                "2025-09-02T16:03:00.000",
+                null,
+                null
+              ]
+            ]
+          }
+        ],
+        "round": 4
+      },
+      {
+        "logical_reads": 3,
+        "physical_reads": 0,
+        "cpu_ms": 1,
+        "server_elapsed_ms": 0,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 3,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 1 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 4.231682003592141,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "booking_reference",
+              "passenger_id",
+              "trip_id",
+              "seat_no",
+              "quoted_fare",
+              "booking_status",
+              "created_at",
+              "hold_expires_at",
+              "confirmed_at",
+              "cancelled_at",
+              "released_at"
+            ],
+            "row_count": 20,
+            "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+            "sample": [
+              [
+                118926,
+                "630d6a78-2393-5c73-85cd-07391746205b",
+                71,
+                4956,
+                6,
+                "7800",
+                "CONFIRMED",
+                "2025-10-11T17:00:00.000",
+                "2025-10-11T17:15:00.000",
+                "2025-10-11T17:03:00.000",
+                null,
+                null
+              ],
+              [
+                117676,
+                "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+                71,
+                4904,
+                4,
+                "7800",
+                "CONFIRMED",
+                "2025-10-07T13:00:00.000",
+                "2025-10-07T13:15:00.000",
+                "2025-10-07T13:03:00.000",
+                null,
+                null
+              ],
+              [
+                116426,
+                "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+                71,
+                4852,
+                2,
+                "2200",
+                "CONFIRMED",
+                "2025-10-03T09:00:00.000",
+                "2025-10-03T09:15:00.000",
+                "2025-10-03T09:03:00.000",
+                null,
+                null
+              ],
+              [
+                115176,
+                "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+                71,
+                4799,
+                6,
+                "7800",
+                "EXPIRED",
+                "2025-09-21T16:00:00.000",
+                "2025-09-21T16:15:00.000",
+                null,
+                null,
+                "2025-09-21T16:15:00.000"
+              ],
+              [
+                113926,
+                "e73a9a82-69ac-5d94-8322-c229e742a545",
+                71,
+                4747,
+                4,
+                "2200",
+                "CANCELLED",
+                "2025-09-17T12:00:00.000",
+                "2025-09-17T12:15:00.000",
+                null,
+                "2025-09-17T12:05:00.000",
+                "2025-09-17T12:05:00.000"
+              ],
+              [
+                111426,
+                "4a49390e-2fce-5d38-bc47-60e19262c879",
+                71,
+                4643,
+                18,
+                "7800",
+                "CONFIRMED",
+                "2025-09-15T16:00:00.000",
+                "2025-09-15T16:15:00.000",
+                "2025-09-15T16:03:00.000",
+                null,
+                null
+              ],
+              [
+                112676,
+                "1bb39403-2068-5ca5-ba61-f4985a146692",
+                71,
+                4695,
+                2,
+                "6500",
+                "CANCELLED",
+                "2025-09-13T08:00:00.000",
+                "2025-09-13T08:15:00.000",
+                null,
+                "2025-09-13T08:05:00.000",
+                "2025-09-13T08:05:00.000"
+              ],
+              [
+                110176,
+                "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+                71,
+                4591,
+                16,
+                "2200",
+                "CONFIRMED",
+                "2025-09-11T12:00:00.000",
+                "2025-09-11T12:15:00.000",
+                "2025-09-11T12:03:00.000",
+                null,
+                null
+              ],
+              [
+                108926,
+                "983ce114-de30-5ed5-bd96-a24778a4d16e",
+                71,
+                4539,
+                14,
+                "6500",
+                "CONFIRMED",
+                "2025-09-07T08:00:00.000",
+                "2025-09-07T08:15:00.000",
+                "2025-09-07T08:03:00.000",
+                null,
+                null
+              ],
+              [
+                107676,
+                "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+                71,
+                4487,
+                12,
+                "7800",
+                "CONFIRMED",
+                "2025-09-02T16:00:00.000",
+                "2025-09-02T16:15:00.000",
+                "2025-09-02T16:03:00.000",
+                null,
+                null
+              ]
+            ]
+          }
+        ],
+        "round": 5
+      },
+      {
+        "logical_reads": 3,
+        "physical_reads": 0,
+        "cpu_ms": 0,
+        "server_elapsed_ms": 0,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 3,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 4.574796999804676,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "booking_reference",
+              "passenger_id",
+              "trip_id",
+              "seat_no",
+              "quoted_fare",
+              "booking_status",
+              "created_at",
+              "hold_expires_at",
+              "confirmed_at",
+              "cancelled_at",
+              "released_at"
+            ],
+            "row_count": 20,
+            "sha256": "04aaea21fa90ada864a18c938d5e1c1f72a9db71eb0a0923fa3e012041f896e2",
+            "sample": [
+              [
+                118926,
+                "630d6a78-2393-5c73-85cd-07391746205b",
+                71,
+                4956,
+                6,
+                "7800",
+                "CONFIRMED",
+                "2025-10-11T17:00:00.000",
+                "2025-10-11T17:15:00.000",
+                "2025-10-11T17:03:00.000",
+                null,
+                null
+              ],
+              [
+                117676,
+                "e0f08be5-1b78-586f-9d3e-e77f3e4957a7",
+                71,
+                4904,
+                4,
+                "7800",
+                "CONFIRMED",
+                "2025-10-07T13:00:00.000",
+                "2025-10-07T13:15:00.000",
+                "2025-10-07T13:03:00.000",
+                null,
+                null
+              ],
+              [
+                116426,
+                "edcffb87-82c2-54e0-950f-6b8ecc201aaa",
+                71,
+                4852,
+                2,
+                "2200",
+                "CONFIRMED",
+                "2025-10-03T09:00:00.000",
+                "2025-10-03T09:15:00.000",
+                "2025-10-03T09:03:00.000",
+                null,
+                null
+              ],
+              [
+                115176,
+                "66b3bbb5-5fe4-5221-9f2b-88dbd50fe8a5",
+                71,
+                4799,
+                6,
+                "7800",
+                "EXPIRED",
+                "2025-09-21T16:00:00.000",
+                "2025-09-21T16:15:00.000",
+                null,
+                null,
+                "2025-09-21T16:15:00.000"
+              ],
+              [
+                113926,
+                "e73a9a82-69ac-5d94-8322-c229e742a545",
+                71,
+                4747,
+                4,
+                "2200",
+                "CANCELLED",
+                "2025-09-17T12:00:00.000",
+                "2025-09-17T12:15:00.000",
+                null,
+                "2025-09-17T12:05:00.000",
+                "2025-09-17T12:05:00.000"
+              ],
+              [
+                111426,
+                "4a49390e-2fce-5d38-bc47-60e19262c879",
+                71,
+                4643,
+                18,
+                "7800",
+                "CONFIRMED",
+                "2025-09-15T16:00:00.000",
+                "2025-09-15T16:15:00.000",
+                "2025-09-15T16:03:00.000",
+                null,
+                null
+              ],
+              [
+                112676,
+                "1bb39403-2068-5ca5-ba61-f4985a146692",
+                71,
+                4695,
+                2,
+                "6500",
+                "CANCELLED",
+                "2025-09-13T08:00:00.000",
+                "2025-09-13T08:15:00.000",
+                null,
+                "2025-09-13T08:05:00.000",
+                "2025-09-13T08:05:00.000"
+              ],
+              [
+                110176,
+                "78aad0c6-85a3-590a-ab3c-31d20b59b382",
+                71,
+                4591,
+                16,
+                "2200",
+                "CONFIRMED",
+                "2025-09-11T12:00:00.000",
+                "2025-09-11T12:15:00.000",
+                "2025-09-11T12:03:00.000",
+                null,
+                null
+              ],
+              [
+                108926,
+                "983ce114-de30-5ed5-bd96-a24778a4d16e",
+                71,
+                4539,
+                14,
+                "6500",
+                "CONFIRMED",
+                "2025-09-07T08:00:00.000",
+                "2025-09-07T08:15:00.000",
+                "2025-09-07T08:03:00.000",
+                null,
+                null
+              ],
+              [
+                107676,
+                "ee662b2e-db94-518e-87d8-ff854f9b42fc",
+                71,
+                4487,
+                12,
+                "7800",
+                "CONFIRMED",
+                "2025-09-02T16:00:00.000",
+                "2025-09-02T16:15:00.000",
+                "2025-09-02T16:03:00.000",
+                null,
+                null
+              ]
+            ]
+          }
+        ],
+        "round": 6
+      }
+    ],
+    "summary": {
+      "runs": 7,
+      "median_client_wall_ms": 4.558736007311381,
+      "median_server_elapsed_ms": 0,
+      "median_cpu_ms": 0,
+      "median_logical_reads": 3,
+      "median_physical_reads": 0
+    }
+  }
+}

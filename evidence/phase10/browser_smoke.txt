@@ -1,0 +1,6 @@
+Headless Chrome browser smoke against FastAPI localhost.
+title: PASS
+passenger search: PASS
+admin dashboard: PASS
+database lab: PASS
+client script: PASS

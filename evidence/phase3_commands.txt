@@ -1,0 +1,72 @@
+Phase 3 final command record at 2026-12-14T18:59:23.192464+00:00
+
+$ .venv/bin/python -m scripts.initialize_schema
+{
+  "sqlserver": {
+    "database": "safarlink",
+    "tables": [
+      "Booking",
+      "Bus",
+      "Passenger",
+      "Payment",
+      "Route",
+      "Route_Segment",
+      "Terminal",
+      "Trip",
+      "Trip_Seat"
+    ],
+    "mode": "create missing objects only; no drop/truncate/reset"
+  },
+  "mongodb": {
+    "database": "safarlink",
+    "collections": [
+      "Booking_Activity",
+      "Payment_Event",
+      "Passenger_Review"
+    ],
+    "shardKey": {
+      "region": 1,
+      "_id": 1
+    },
+    "zones": {
+      "Lahore": "config",
+      "Islamabad": "islamabad_rs",
+      "Karachi": "karachi_rs"
+    },
+    "legacyNamespacePolicy": "Earlier metadata and unrelated collections are left unchanged"
+  },
+  "status": "passed"
+}
+Exit code: 0
+
+$ .venv/bin/python -m scripts.verify_schema --output evidence/phase3_verification.json
+{
+  "status": "passed",
+  "tests": {
+    "command": "SAFARLINK_INTEGRATION=1 python -m pytest -q --tb=short --junitxml=evidence/phase3_tests.xml tests",
+    "exitCode": 0,
+    "stdout": "........................................................................ [ 88%]\n.........                                                                [100%]\n81 passed in 6.21s\n",
+    "stderr": ""
+  },
+  "temporaryRecordsCleaned": true
+}
+Exit code: 0
+
+$ .venv/bin/python -m pytest -q tests
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 88%]
+sssss....                                                                [100%]
+4 passed, 77 skipped in 0.27s
+Exit code: 0
+
+$ .venv/bin/python -m pip --no-cache-dir check
+No broken requirements found.
+Exit code: 0
+
+$ git diff --check
+Exit code: 0
+
+$ .venv/bin/python -m scripts.verify_infrastructure --output evidence/phase3_infrastructure.json
+Exit code: 0; full metadata saved in phase3_infrastructure.json
+
+Final post-documentation check: git diff --check returned 0.
+Credential scan passed for 64 Git-visible files; private .env remains ignored and mode 0600. Actual secret values were not printed.

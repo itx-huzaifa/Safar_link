@@ -1,0 +1,336 @@
+{
+  "captured_at": "2026-12-14T19:53:17.299473+00:00",
+  "phase": 4,
+  "complete": true,
+  "group_number": 3,
+  "actual_counts": {
+    "Passenger": 50000,
+    "Bus": 120,
+    "Terminal": 9,
+    "Route": 15,
+    "Route_Segment": 40,
+    "Trip": 5000,
+    "Trip_Seat": 200000,
+    "Booking": 120000,
+    "Payment": 126000,
+    "Booking_Activity": 200000,
+    "Payment_Event": 100000,
+    "Passenger_Review": 20000
+  },
+  "total_records": 821184,
+  "verification_checks_passed": 63,
+  "failed_checks": [],
+  "skew": {
+    "booking_skew_top_one_percent": {
+      "business_key": "Passenger.passenger_id",
+      "key_universe": 50000,
+      "top_keys": 500,
+      "top_key_bookings": 48000,
+      "percentage": 40.0
+    },
+    "activity_skew_top_one_percent": {
+      "business_key": "SQL passenger joined through booking_id",
+      "key_universe": 50000,
+      "top_keys": 500,
+      "top_key_activities": 80000,
+      "percentage": 40.0
+    }
+  },
+  "irregular_records": {
+    "late_observations_24h_or_more": 50000,
+    "distinct_duplicate_gateway_deliveries": 20000,
+    "out_of_order_hold_observations": 0,
+    "union_records": 70000,
+    "denominator_all_sql_rows_and_mongo_documents": 821184,
+    "percentage": 8.524277141298418,
+    "overlap_policy": "Set union of document IDs, each counted once; no anomalous authoritative SQL payments"
+  },
+  "regional_distribution": {
+    "Passenger": {
+      "Islamabad": 16837,
+      "Karachi": 16570,
+      "Lahore": 16593
+    },
+    "Bus": {
+      "Islamabad": 40,
+      "Karachi": 40,
+      "Lahore": 40
+    },
+    "Terminal": {
+      "Islamabad": 3,
+      "Karachi": 3,
+      "Lahore": 3
+    },
+    "Route": {
+      "Islamabad": 5,
+      "Karachi": 5,
+      "Lahore": 5
+    },
+    "Route_Segment": {
+      "Islamabad": 13,
+      "Karachi": 13,
+      "Lahore": 14
+    },
+    "Trip": {
+      "Islamabad": 1667,
+      "Karachi": 1666,
+      "Lahore": 1667
+    },
+    "Trip_Seat": {
+      "Lahore": 66680,
+      "Karachi": 66640,
+      "Islamabad": 66680
+    },
+    "Booking": {
+      "Islamabad": 40008,
+      "Karachi": 39984,
+      "Lahore": 40008
+    },
+    "Payment": {
+      "Islamabad": 42006,
+      "Karachi": 41984,
+      "Lahore": 42010
+    },
+    "Booking_Activity": {
+      "Karachi": 66648,
+      "Lahore": 66680,
+      "Islamabad": 66672
+    },
+    "Payment_Event": {
+      "Islamabad": 33334,
+      "Lahore": 33349,
+      "Karachi": 33317
+    },
+    "Passenger_Review": {
+      "Karachi": 6664,
+      "Islamabad": 6668,
+      "Lahore": 6668
+    }
+  },
+  "physical_shard_distribution": [
+    {
+      "ns": "safarlink.Payment_Event",
+      "shards": [
+        {
+          "shardName": "karachi_rs",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 33317,
+          "ownedSizeBytes": 16125428,
+          "orphanedSizeBytes": 0
+        },
+        {
+          "shardName": "config",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 33349,
+          "ownedSizeBytes": 16107567,
+          "orphanedSizeBytes": 0
+        },
+        {
+          "shardName": "islamabad_rs",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 33334,
+          "ownedSizeBytes": 16200324,
+          "orphanedSizeBytes": 0
+        }
+      ]
+    },
+    {
+      "ns": "safarlink.Passenger_Review",
+      "shards": [
+        {
+          "shardName": "karachi_rs",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 6664,
+          "ownedSizeBytes": 2505664,
+          "orphanedSizeBytes": 0
+        },
+        {
+          "shardName": "config",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 6668,
+          "ownedSizeBytes": 2500500,
+          "orphanedSizeBytes": 0
+        },
+        {
+          "shardName": "islamabad_rs",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 6668,
+          "ownedSizeBytes": 2520504,
+          "orphanedSizeBytes": 0
+        }
+      ]
+    },
+    {
+      "ns": "safarlink.Booking_Activity",
+      "shards": [
+        {
+          "shardName": "karachi_rs",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 66648,
+          "ownedSizeBytes": 29258472,
+          "orphanedSizeBytes": 0
+        },
+        {
+          "shardName": "config",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 66680,
+          "ownedSizeBytes": 29205840,
+          "orphanedSizeBytes": 0
+        },
+        {
+          "shardName": "islamabad_rs",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 66672,
+          "ownedSizeBytes": 29402352,
+          "orphanedSizeBytes": 0
+        }
+      ]
+    }
+  ],
+  "timings_seconds": {
+    "generation": 14.074792865998461,
+    "initial_full_load": 317.8797400159965,
+    "initial_validation": 35.893091617996106,
+    "final_validation": 38.590208285997505,
+    "live_tests": 8.064,
+    "idempotent_loader_replay": 35.48185669400846,
+    "infrastructure_initializer_replay": 9.630983708993881,
+    "schema_initializer_replay": 0.7431805150117725
+  },
+  "time_method": "perf_counter wall time; load includes file parsing, constraints, majority writes, hashing, and resume checks; no fabricated isolated engine-only insert timing",
+  "tests": {
+    "passed": 96,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "default_command": "19 passed, 77 skipped in 0.46s"
+  },
+  "reproducibility": {
+    "independent_generations": 2,
+    "all_twelve_hashes_match": true,
+    "artifact_bytes_per_generation": 208864545,
+    "sql_tables_verified_without_insertion": 9,
+    "mongo_new_documents_on_rerun": 0
+  },
+  "resources_measured": {
+    "host": {
+      "ram_total_bytes": 32785747968,
+      "ram_available_bytes": 5529686016,
+      "disk_total_bytes": 249792131072,
+      "disk_free_bytes": 22141497344
+    },
+    "docker": {
+      "cores": 8,
+      "ram_bytes": 16501518336
+    },
+    "container_memory_gib_snapshots": {
+      "phase4_resources_before.json": 2.808189448900521,
+      "phase4_resources_during_load.json": 3.2175722615793347,
+      "phase4_resources_after_load.json": 4.793095698580146,
+      "phase4_resources_final.json": 4.742972650565207
+    },
+    "highest_captured_snapshot_gib": 4.793095698580146,
+    "not_a_peak_memory_measurement": true,
+    "project_persistent_volumes_before_bytes": 2087628800,
+    "project_persistent_volumes_final_bytes": 2893000704,
+    "project_persistent_volume_growth_bytes": 805371904,
+    "sql_files": [
+      {
+        "name": "safarlink",
+        "type_desc": "ROWS",
+        "allocated_bytes": 142606336,
+        "used_bytes": 83492864
+      },
+      {
+        "name": "safarlink_log",
+        "type_desc": "LOG",
+        "allocated_bytes": 209715200,
+        "used_bytes": 129081344
+      }
+    ],
+    "sql_table_reserved_bytes_including_correctness_indexes": 77742080,
+    "mongo_logical_primary_bytes": 144002389,
+    "mongo_allocated_collection_primary_bytes": 46673920,
+    "mongo_index_primary_bytes": 67915776,
+    "replication_lag_seconds_by_replica_set": {
+      "lahore_rs": [
+        0,
+        0,
+        0
+      ],
+      "islamabad_rs": [
+        0,
+        0,
+        0
+      ],
+      "karachi_rs": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lag_limit": "Sequential post-load reference samples, not peak lag during insertion or a latency benchmark"
+  },
+  "reproduction_assessment": {
+    "requirement_seconds": 1800,
+    "sum_of_separately_measured_stages_seconds": 388.98290539199814,
+    "sum_minutes": 6.483048423199969,
+    "measured_stage_sum_under_30_minutes": true,
+    "conditions": "Dependencies and pinned images available; sufficient hardware; no competing writers. Uses first full dataset insertion, plus idempotent infrastructure/schema replay overhead.",
+    "scope_limit": "This sum is not a single timed clean-volume run. Package installation, image downloads and clean replica bootstrap were not measured in Phase 4; resource capture time is excluded.",
+    "conclusion": "Under 30 minutes is feasible on this host with cached images/dependencies. A cold end-to-end reproduction including downloads is not certified; validate the instructor timing scope and rehearse in a separate clean environment without deleting existing volumes."
+  },
+  "preservation": {
+    "captured_at": "2026-12-14T19:51:39.194743+00:00",
+    "all_pre_infrastructure_volumes_preserved": true,
+    "pre_infrastructure_volume_count": 55,
+    "current_volume_count": 65,
+    "previously_running_unrelated_containers": {
+      "trusted-web-redis": "running",
+      "trusted-web-arangodb": "running",
+      "trustly-web-mongodb": "running",
+      "trustly-web-mailpit": "running",
+      "trusted-web-tor": "running",
+      "trusted-crawler-celery": "running",
+      "trusted-crawler-redis": "running"
+    },
+    "all_eleven_project_container_ids_unchanged": true,
+    "project_restarts": {
+      "islamabad1": 0,
+      "islamabad2": 0,
+      "islamabad3": 0,
+      "karachi1": 0,
+      "karachi2": 0,
+      "karachi3": 0,
+      "lahore1": 0,
+      "lahore2": 0,
+      "lahore3": 0,
+      "mongos": 0,
+      "sqlserver": 0
+    },
+    "project_oom_kills": false
+  },
+  "repository_checks": {
+    "captured_at": "2026-12-14T19:53:17.184354+00:00",
+    "git_diff_check_exit": 0,
+    "pip_check_exit": 0,
+    "pip_check_stdout": "No broken requirements found.",
+    "git_visible_files_scanned_for_actual_private_secret_values": 91,
+    "secret_exposures": [],
+    "phase4_source_files_checked_for_trailing_whitespace": 12,
+    "trailing_whitespace_files": [],
+    "private_env_mode": "0o600",
+    "branch": "architecture",
+    "head": "32736ca28eb9d69b5e6b614fa8aa604bc32f22a6"
+  },
+  "resolved_issue": "Database-wide DBCC error 446 avoided by checking all 46 constraints individually; no schema collation changes.",
+  "outstanding_issues": [
+    "Cold clean-volume end-to-end reproduction including downloads remains unmeasured.",
+    "Forced process-interruption recovery was not injected; identical completed-run reuse was verified."
+  ],
+  "infrastructure_limits": [
+    "Logical regions share one physical host",
+    "SQL Server, mongos and the host remain single points of failure"
+  ],
+  "no_commit_or_push": true
+}

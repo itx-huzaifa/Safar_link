@@ -1,0 +1,2682 @@
+{
+  "baseline": {
+    "plan_capture": {
+      "logical_reads": 1823,
+      "physical_reads": 0,
+      "cpu_ms": 53,
+      "server_elapsed_ms": 52,
+      "table_io": [
+        {
+          "table": "Worktable",
+          "logical_reads": 0,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        },
+        {
+          "table": "Payment",
+          "logical_reads": 1823,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        }
+      ],
+      "raw_messages": [
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "\n SQL Server Execution Times:\n   CPU time = 53 ms,  elapsed time = 52 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+      ],
+      "client_wall_ms": 111.63562200090382,
+      "result_sets": [
+        {
+          "columns": [
+            "payment_id",
+            "booking_id",
+            "operation_kind",
+            "amount",
+            "payment_status",
+            "settled_at"
+          ],
+          "row_count": 2118,
+          "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+          "sample": [
+            [
+              63073,
+              63073,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63074,
+              63074,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63075,
+              63075,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63076,
+              63076,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63077,
+              63077,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63078,
+              63078,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63079,
+              63079,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63080,
+              63080,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63081,
+              63081,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63082,
+              63082,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ]
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "path": "evidence/phase6_workload/q5/correctness_only/baseline.sqlplan",
+          "analysis": {
+            "statements": [
+              {
+                "statement": "SELECT payment_id,booking_id,operation_kind,amount,payment_status,settled_at\nFROM dbo.Payment WHERE DATEDIFF(day,CONVERT(date,'2025-04-01'),settled_at) BETWEEN 0 AND 6\nORDER BY settled_at,payment_id",
+                "estimated_statement_rows": "2386.86",
+                "estimated_subtree_cost": "1.66073",
+                "query_time_stats": {
+                  "ElapsedTime": "51",
+                  "CpuTime": "51"
+                },
+                "operators": [
+                  {
+                    "node_id": 0,
+                    "physical": "Sort",
+                    "logical": "Sort",
+                    "estimated_rows_per_execution": 2386.86,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 2386.86,
+                    "actual_rows": 2118.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0418811,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.0531424,
+                    "estimated_local_cost_from_subtrees": 0.17663000000000006,
+                    "raw_subtree_cost_difference": 0.17663000000000006,
+                    "estimated_subtree_cost": 1.66073,
+                    "actual_cpu_ms_sum_threads": 49.0,
+                    "actual_elapsed_ms_max_thread": 49.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "2118",
+                        "Batches": "0",
+                        "ActualElapsedms": "49",
+                        "ActualCPUms": "49",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1024",
+                        "OutputMemoryGrant": "640",
+                        "UsedMemoryGrant": "216",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 2,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 2386.86,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 2386.86,
+                    "actual_rows": 2118.0,
+                    "actual_rows_read": 126000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.138757,
+                    "estimated_io_cost": 1.34535,
+                    "estimated_operator_cost": 1.484107,
+                    "estimated_local_cost_from_subtrees": 1.4841,
+                    "raw_subtree_cost_difference": 1.4841,
+                    "estimated_subtree_cost": 1.4841,
+                    "actual_cpu_ms_sum_threads": 46.0,
+                    "actual_elapsed_ms_max_thread": 46.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Payment]",
+                        "Index": "[PK_Payment]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "2118",
+                        "Batches": "0",
+                        "ActualElapsedms": "46",
+                        "ActualCPUms": "46",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1823",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "126000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "most_expensive_estimated_operators": [
+                  {
+                    "node_id": 2,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 2386.86,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 2386.86,
+                    "actual_rows": 2118.0,
+                    "actual_rows_read": 126000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.138757,
+                    "estimated_io_cost": 1.34535,
+                    "estimated_operator_cost": 1.484107,
+                    "estimated_local_cost_from_subtrees": 1.4841,
+                    "raw_subtree_cost_difference": 1.4841,
+                    "estimated_subtree_cost": 1.4841,
+                    "actual_cpu_ms_sum_threads": 46.0,
+                    "actual_elapsed_ms_max_thread": 46.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Payment]",
+                        "Index": "[PK_Payment]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "2118",
+                        "Batches": "0",
+                        "ActualElapsedms": "46",
+                        "ActualCPUms": "46",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1823",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "126000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 0,
+                    "physical": "Sort",
+                    "logical": "Sort",
+                    "estimated_rows_per_execution": 2386.86,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 2386.86,
+                    "actual_rows": 2118.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0418811,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.0531424,
+                    "estimated_local_cost_from_subtrees": 0.17663000000000006,
+                    "raw_subtree_cost_difference": 0.17663000000000006,
+                    "estimated_subtree_cost": 1.66073,
+                    "actual_cpu_ms_sum_threads": 49.0,
+                    "actual_elapsed_ms_max_thread": 49.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "2118",
+                        "Batches": "0",
+                        "ActualElapsedms": "49",
+                        "ActualCPUms": "49",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1024",
+                        "OutputMemoryGrant": "640",
+                        "UsedMemoryGrant": "216",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "largest_observed_inclusive_cpu_operators": [
+                  {
+                    "node_id": 0,
+                    "physical": "Sort",
+                    "logical": "Sort",
+                    "estimated_rows_per_execution": 2386.86,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 2386.86,
+                    "actual_rows": 2118.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0418811,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.0531424,
+                    "estimated_local_cost_from_subtrees": 0.17663000000000006,
+                    "raw_subtree_cost_difference": 0.17663000000000006,
+                    "estimated_subtree_cost": 1.66073,
+                    "actual_cpu_ms_sum_threads": 49.0,
+                    "actual_elapsed_ms_max_thread": 49.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "2118",
+                        "Batches": "0",
+                        "ActualElapsedms": "49",
+                        "ActualCPUms": "49",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1024",
+                        "OutputMemoryGrant": "640",
+                        "UsedMemoryGrant": "216",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 2,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 2386.86,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 2386.86,
+                    "actual_rows": 2118.0,
+                    "actual_rows_read": 126000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.138757,
+                    "estimated_io_cost": 1.34535,
+                    "estimated_operator_cost": 1.484107,
+                    "estimated_local_cost_from_subtrees": 1.4841,
+                    "raw_subtree_cost_difference": 1.4841,
+                    "estimated_subtree_cost": 1.4841,
+                    "actual_cpu_ms_sum_threads": 46.0,
+                    "actual_elapsed_ms_max_thread": 46.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Payment]",
+                        "Index": "[PK_Payment]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "2118",
+                        "Batches": "0",
+                        "ActualElapsedms": "46",
+                        "ActualCPUms": "46",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1823",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "126000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "statistics_used": [
+                  {
+                    "LastUpdate": "2026-12-14T19:44:57.42",
+                    "ModificationCount": "468",
+                    "SamplingPercent": "65.6246",
+                    "Statistics": "[_WA_Sys_0000000A_787EE5A0]",
+                    "Table": "[Payment]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  }
+                ],
+                "partitions_accessed": [],
+                "warnings": []
+              }
+            ],
+            "interpretation": "Costs are optimizer estimates, not milliseconds. Estimated ranking uses subtree cost minus immediate child subtree costs (negative residuals clamped, raw residual preserved); reported CPU+IO costs are also retained. Runtime node CPU/elapsed can include descendants and are not additive across operators. Actual rows sum threads/all executions; compare estimated total rows as well as per-execution estimates. Null counters mean SQL Server did not instrument that metric/operator, not measured zero."
+          }
+        }
+      ]
+    },
+    "samples": [
+      {
+        "logical_reads": 1823,
+        "physical_reads": 0,
+        "cpu_ms": 42,
+        "server_elapsed_ms": 41,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 42 ms,  elapsed time = 41 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 98.72129598807078,
+        "result_sets": [
+          {
+            "columns": [
+              "payment_id",
+              "booking_id",
+              "operation_kind",
+              "amount",
+              "payment_status",
+              "settled_at"
+            ],
+            "row_count": 2118,
+            "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+            "sample": [
+              [
+                63073,
+                63073,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63074,
+                63074,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63075,
+                63075,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63076,
+                63076,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63077,
+                63077,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63078,
+                63078,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63079,
+                63079,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63080,
+                63080,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63081,
+                63081,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63082,
+                63082,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 0
+      },
+      {
+        "logical_reads": 1823,
+        "physical_reads": 0,
+        "cpu_ms": 54,
+        "server_elapsed_ms": 56,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 54 ms,  elapsed time = 56 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 125.82845200086012,
+        "result_sets": [
+          {
+            "columns": [
+              "payment_id",
+              "booking_id",
+              "operation_kind",
+              "amount",
+              "payment_status",
+              "settled_at"
+            ],
+            "row_count": 2118,
+            "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+            "sample": [
+              [
+                63073,
+                63073,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63074,
+                63074,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63075,
+                63075,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63076,
+                63076,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63077,
+                63077,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63078,
+                63078,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63079,
+                63079,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63080,
+                63080,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63081,
+                63081,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63082,
+                63082,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 1
+      },
+      {
+        "logical_reads": 1823,
+        "physical_reads": 0,
+        "cpu_ms": 32,
+        "server_elapsed_ms": 31,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 32 ms,  elapsed time = 31 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 94.91627399984282,
+        "result_sets": [
+          {
+            "columns": [
+              "payment_id",
+              "booking_id",
+              "operation_kind",
+              "amount",
+              "payment_status",
+              "settled_at"
+            ],
+            "row_count": 2118,
+            "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+            "sample": [
+              [
+                63073,
+                63073,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63074,
+                63074,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63075,
+                63075,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63076,
+                63076,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63077,
+                63077,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63078,
+                63078,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63079,
+                63079,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63080,
+                63080,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63081,
+                63081,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63082,
+                63082,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 2
+      },
+      {
+        "logical_reads": 1823,
+        "physical_reads": 0,
+        "cpu_ms": 64,
+        "server_elapsed_ms": 67,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 64 ms,  elapsed time = 67 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 131.2840030004736,
+        "result_sets": [
+          {
+            "columns": [
+              "payment_id",
+              "booking_id",
+              "operation_kind",
+              "amount",
+              "payment_status",
+              "settled_at"
+            ],
+            "row_count": 2118,
+            "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+            "sample": [
+              [
+                63073,
+                63073,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63074,
+                63074,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63075,
+                63075,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63076,
+                63076,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63077,
+                63077,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63078,
+                63078,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63079,
+                63079,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63080,
+                63080,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63081,
+                63081,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63082,
+                63082,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 3
+      },
+      {
+        "logical_reads": 1823,
+        "physical_reads": 0,
+        "cpu_ms": 56,
+        "server_elapsed_ms": 57,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 56 ms,  elapsed time = 57 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 137.83850299660116,
+        "result_sets": [
+          {
+            "columns": [
+              "payment_id",
+              "booking_id",
+              "operation_kind",
+              "amount",
+              "payment_status",
+              "settled_at"
+            ],
+            "row_count": 2118,
+            "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+            "sample": [
+              [
+                63073,
+                63073,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63074,
+                63074,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63075,
+                63075,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63076,
+                63076,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63077,
+                63077,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63078,
+                63078,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63079,
+                63079,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63080,
+                63080,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63081,
+                63081,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63082,
+                63082,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 4
+      },
+      {
+        "logical_reads": 1823,
+        "physical_reads": 0,
+        "cpu_ms": 60,
+        "server_elapsed_ms": 61,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 60 ms,  elapsed time = 61 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 132.84661699435674,
+        "result_sets": [
+          {
+            "columns": [
+              "payment_id",
+              "booking_id",
+              "operation_kind",
+              "amount",
+              "payment_status",
+              "settled_at"
+            ],
+            "row_count": 2118,
+            "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+            "sample": [
+              [
+                63073,
+                63073,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63074,
+                63074,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63075,
+                63075,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63076,
+                63076,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63077,
+                63077,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63078,
+                63078,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63079,
+                63079,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63080,
+                63080,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63081,
+                63081,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63082,
+                63082,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 5
+      },
+      {
+        "logical_reads": 1823,
+        "physical_reads": 0,
+        "cpu_ms": 55,
+        "server_elapsed_ms": 57,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 55 ms,  elapsed time = 57 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 142.78368699888233,
+        "result_sets": [
+          {
+            "columns": [
+              "payment_id",
+              "booking_id",
+              "operation_kind",
+              "amount",
+              "payment_status",
+              "settled_at"
+            ],
+            "row_count": 2118,
+            "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+            "sample": [
+              [
+                63073,
+                63073,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63074,
+                63074,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63075,
+                63075,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63076,
+                63076,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63077,
+                63077,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63078,
+                63078,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63079,
+                63079,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63080,
+                63080,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63081,
+                63081,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63082,
+                63082,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 6
+      }
+    ],
+    "summary": {
+      "runs": 7,
+      "median_client_wall_ms": 131.2840030004736,
+      "median_server_elapsed_ms": 57,
+      "median_cpu_ms": 55,
+      "median_logical_reads": 1823,
+      "median_physical_reads": 0
+    }
+  },
+  "rewrite": {
+    "plan_capture": {
+      "logical_reads": 1823,
+      "physical_reads": 0,
+      "cpu_ms": 34,
+      "server_elapsed_ms": 35,
+      "table_io": [
+        {
+          "table": "Worktable",
+          "logical_reads": 0,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        },
+        {
+          "table": "Payment",
+          "logical_reads": 1823,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        }
+      ],
+      "raw_messages": [
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "\n SQL Server Execution Times:\n   CPU time = 34 ms,  elapsed time = 35 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+      ],
+      "client_wall_ms": 74.0651169908233,
+      "result_sets": [
+        {
+          "columns": [
+            "payment_id",
+            "booking_id",
+            "operation_kind",
+            "amount",
+            "payment_status",
+            "settled_at"
+          ],
+          "row_count": 2118,
+          "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+          "sample": [
+            [
+              63073,
+              63073,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63074,
+              63074,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63075,
+              63075,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63076,
+              63076,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63077,
+              63077,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63078,
+              63078,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63079,
+              63079,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63080,
+              63080,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63081,
+              63081,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ],
+            [
+              63082,
+              63082,
+              "CHARGE",
+              "6500",
+              "SUCCEEDED",
+              "2025-04-01T06:02:00.000"
+            ]
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "path": "evidence/phase6_workload/q5/correctness_only/rewrite.sqlplan",
+          "analysis": {
+            "statements": [
+              {
+                "statement": "SELECT [payment_id],[booking_id],[operation_kind],[amount],[payment_status],[settled_at] FROM [dbo].[Payment] WHERE [settled_at]>=@1 AND [settled_at]<@2 ORDER BY [settled_at] ASC,[payment_id] ASC",
+                "estimated_statement_rows": "2351",
+                "estimated_subtree_cost": "1.64742",
+                "query_time_stats": {
+                  "ElapsedTime": "33",
+                  "CpuTime": "33"
+                },
+                "operators": [
+                  {
+                    "node_id": 0,
+                    "physical": "Sort",
+                    "logical": "Sort",
+                    "estimated_rows_per_execution": 2351.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 2351.0,
+                    "actual_rows": 2118.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0411734,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.0524347,
+                    "estimated_local_cost_from_subtrees": 0.16332000000000013,
+                    "raw_subtree_cost_difference": 0.16332000000000013,
+                    "estimated_subtree_cost": 1.64742,
+                    "actual_cpu_ms_sum_threads": 30.0,
+                    "actual_elapsed_ms_max_thread": 30.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "2118",
+                        "Batches": "0",
+                        "ActualElapsedms": "30",
+                        "ActualCPUms": "30",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1024",
+                        "OutputMemoryGrant": "640",
+                        "UsedMemoryGrant": "216",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 1,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 2351.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 2351.0,
+                    "actual_rows": 2118.0,
+                    "actual_rows_read": 126000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.138757,
+                    "estimated_io_cost": 1.34535,
+                    "estimated_operator_cost": 1.484107,
+                    "estimated_local_cost_from_subtrees": 1.4841,
+                    "raw_subtree_cost_difference": 1.4841,
+                    "estimated_subtree_cost": 1.4841,
+                    "actual_cpu_ms_sum_threads": 27.0,
+                    "actual_elapsed_ms_max_thread": 27.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Payment]",
+                        "Index": "[PK_Payment]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "2118",
+                        "Batches": "0",
+                        "ActualElapsedms": "27",
+                        "ActualCPUms": "27",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1823",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "126000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "most_expensive_estimated_operators": [
+                  {
+                    "node_id": 1,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 2351.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 2351.0,
+                    "actual_rows": 2118.0,
+                    "actual_rows_read": 126000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.138757,
+                    "estimated_io_cost": 1.34535,
+                    "estimated_operator_cost": 1.484107,
+                    "estimated_local_cost_from_subtrees": 1.4841,
+                    "raw_subtree_cost_difference": 1.4841,
+                    "estimated_subtree_cost": 1.4841,
+                    "actual_cpu_ms_sum_threads": 27.0,
+                    "actual_elapsed_ms_max_thread": 27.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Payment]",
+                        "Index": "[PK_Payment]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "2118",
+                        "Batches": "0",
+                        "ActualElapsedms": "27",
+                        "ActualCPUms": "27",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1823",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "126000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 0,
+                    "physical": "Sort",
+                    "logical": "Sort",
+                    "estimated_rows_per_execution": 2351.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 2351.0,
+                    "actual_rows": 2118.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0411734,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.0524347,
+                    "estimated_local_cost_from_subtrees": 0.16332000000000013,
+                    "raw_subtree_cost_difference": 0.16332000000000013,
+                    "estimated_subtree_cost": 1.64742,
+                    "actual_cpu_ms_sum_threads": 30.0,
+                    "actual_elapsed_ms_max_thread": 30.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "2118",
+                        "Batches": "0",
+                        "ActualElapsedms": "30",
+                        "ActualCPUms": "30",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1024",
+                        "OutputMemoryGrant": "640",
+                        "UsedMemoryGrant": "216",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "largest_observed_inclusive_cpu_operators": [
+                  {
+                    "node_id": 0,
+                    "physical": "Sort",
+                    "logical": "Sort",
+                    "estimated_rows_per_execution": 2351.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 2351.0,
+                    "actual_rows": 2118.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0411734,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.0524347,
+                    "estimated_local_cost_from_subtrees": 0.16332000000000013,
+                    "raw_subtree_cost_difference": 0.16332000000000013,
+                    "estimated_subtree_cost": 1.64742,
+                    "actual_cpu_ms_sum_threads": 30.0,
+                    "actual_elapsed_ms_max_thread": 30.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "2118",
+                        "Batches": "0",
+                        "ActualElapsedms": "30",
+                        "ActualCPUms": "30",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1024",
+                        "OutputMemoryGrant": "640",
+                        "UsedMemoryGrant": "216",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 1,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 2351.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 2351.0,
+                    "actual_rows": 2118.0,
+                    "actual_rows_read": 126000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.138757,
+                    "estimated_io_cost": 1.34535,
+                    "estimated_operator_cost": 1.484107,
+                    "estimated_local_cost_from_subtrees": 1.4841,
+                    "raw_subtree_cost_difference": 1.4841,
+                    "estimated_subtree_cost": 1.4841,
+                    "actual_cpu_ms_sum_threads": 27.0,
+                    "actual_elapsed_ms_max_thread": 27.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Payment]",
+                        "Index": "[PK_Payment]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "2118",
+                        "Batches": "0",
+                        "ActualElapsedms": "27",
+                        "ActualCPUms": "27",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1823",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "126000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "statistics_used": [
+                  {
+                    "LastUpdate": "2026-12-14T19:44:57.42",
+                    "ModificationCount": "468",
+                    "SamplingPercent": "65.6246",
+                    "Statistics": "[_WA_Sys_0000000A_787EE5A0]",
+                    "Table": "[Payment]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  }
+                ],
+                "partitions_accessed": [],
+                "warnings": []
+              }
+            ],
+            "interpretation": "Costs are optimizer estimates, not milliseconds. Estimated ranking uses subtree cost minus immediate child subtree costs (negative residuals clamped, raw residual preserved); reported CPU+IO costs are also retained. Runtime node CPU/elapsed can include descendants and are not additive across operators. Actual rows sum threads/all executions; compare estimated total rows as well as per-execution estimates. Null counters mean SQL Server did not instrument that metric/operator, not measured zero."
+          }
+        }
+      ]
+    },
+    "samples": [
+      {
+        "logical_reads": 1823,
+        "physical_reads": 0,
+        "cpu_ms": 28,
+        "server_elapsed_ms": 32,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 28 ms,  elapsed time = 32 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 90.45214801153634,
+        "result_sets": [
+          {
+            "columns": [
+              "payment_id",
+              "booking_id",
+              "operation_kind",
+              "amount",
+              "payment_status",
+              "settled_at"
+            ],
+            "row_count": 2118,
+            "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+            "sample": [
+              [
+                63073,
+                63073,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63074,
+                63074,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63075,
+                63075,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63076,
+                63076,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63077,
+                63077,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63078,
+                63078,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63079,
+                63079,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63080,
+                63080,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63081,
+                63081,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63082,
+                63082,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 0
+      },
+      {
+        "logical_reads": 1823,
+        "physical_reads": 0,
+        "cpu_ms": 35,
+        "server_elapsed_ms": 35,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 35 ms,  elapsed time = 35 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 136.7770950018894,
+        "result_sets": [
+          {
+            "columns": [
+              "payment_id",
+              "booking_id",
+              "operation_kind",
+              "amount",
+              "payment_status",
+              "settled_at"
+            ],
+            "row_count": 2118,
+            "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+            "sample": [
+              [
+                63073,
+                63073,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63074,
+                63074,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63075,
+                63075,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63076,
+                63076,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63077,
+                63077,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63078,
+                63078,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63079,
+                63079,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63080,
+                63080,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63081,
+                63081,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63082,
+                63082,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 1
+      },
+      {
+        "logical_reads": 1823,
+        "physical_reads": 0,
+        "cpu_ms": 26,
+        "server_elapsed_ms": 26,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 26 ms,  elapsed time = 26 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 76.67708498775028,
+        "result_sets": [
+          {
+            "columns": [
+              "payment_id",
+              "booking_id",
+              "operation_kind",
+              "amount",
+              "payment_status",
+              "settled_at"
+            ],
+            "row_count": 2118,
+            "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+            "sample": [
+              [
+                63073,
+                63073,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63074,
+                63074,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63075,
+                63075,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63076,
+                63076,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63077,
+                63077,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63078,
+                63078,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63079,
+                63079,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63080,
+                63080,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63081,
+                63081,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63082,
+                63082,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 2
+      },
+      {
+        "logical_reads": 1823,
+        "physical_reads": 0,
+        "cpu_ms": 23,
+        "server_elapsed_ms": 23,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 23 ms,  elapsed time = 23 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 81.23642799910158,
+        "result_sets": [
+          {
+            "columns": [
+              "payment_id",
+              "booking_id",
+              "operation_kind",
+              "amount",
+              "payment_status",
+              "settled_at"
+            ],
+            "row_count": 2118,
+            "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+            "sample": [
+              [
+                63073,
+                63073,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63074,
+                63074,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63075,
+                63075,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63076,
+                63076,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63077,
+                63077,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63078,
+                63078,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63079,
+                63079,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63080,
+                63080,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63081,
+                63081,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63082,
+                63082,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 3
+      },
+      {
+        "logical_reads": 1823,
+        "physical_reads": 0,
+        "cpu_ms": 38,
+        "server_elapsed_ms": 42,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 38 ms,  elapsed time = 42 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 121.35292601305991,
+        "result_sets": [
+          {
+            "columns": [
+              "payment_id",
+              "booking_id",
+              "operation_kind",
+              "amount",
+              "payment_status",
+              "settled_at"
+            ],
+            "row_count": 2118,
+            "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+            "sample": [
+              [
+                63073,
+                63073,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63074,
+                63074,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63075,
+                63075,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63076,
+                63076,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63077,
+                63077,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63078,
+                63078,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63079,
+                63079,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63080,
+                63080,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63081,
+                63081,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63082,
+                63082,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 4
+      },
+      {
+        "logical_reads": 1823,
+        "physical_reads": 0,
+        "cpu_ms": 48,
+        "server_elapsed_ms": 54,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 48 ms,  elapsed time = 54 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 126.30926999554504,
+        "result_sets": [
+          {
+            "columns": [
+              "payment_id",
+              "booking_id",
+              "operation_kind",
+              "amount",
+              "payment_status",
+              "settled_at"
+            ],
+            "row_count": 2118,
+            "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+            "sample": [
+              [
+                63073,
+                63073,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63074,
+                63074,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63075,
+                63075,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63076,
+                63076,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63077,
+                63077,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63078,
+                63078,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63079,
+                63079,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63080,
+                63080,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63081,
+                63081,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63082,
+                63082,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 5
+      },
+      {
+        "logical_reads": 1823,
+        "physical_reads": 0,
+        "cpu_ms": 24,
+        "server_elapsed_ms": 23,
+        "table_io": [
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 24 ms,  elapsed time = 23 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 112.51180799445137,
+        "result_sets": [
+          {
+            "columns": [
+              "payment_id",
+              "booking_id",
+              "operation_kind",
+              "amount",
+              "payment_status",
+              "settled_at"
+            ],
+            "row_count": 2118,
+            "sha256": "54c7fd94662daa962e5b5e34a7cf3e0ee7ddfa23700264dd5574c24ff4811a4e",
+            "sample": [
+              [
+                63073,
+                63073,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63074,
+                63074,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63075,
+                63075,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63076,
+                63076,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63077,
+                63077,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63078,
+                63078,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63079,
+                63079,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63080,
+                63080,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63081,
+                63081,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ],
+              [
+                63082,
+                63082,
+                "CHARGE",
+                "6500",
+                "SUCCEEDED",
+                "2025-04-01T06:02:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 6
+      }
+    ],
+    "summary": {
+      "runs": 7,
+      "median_client_wall_ms": 112.51180799445137,
+      "median_server_elapsed_ms": 32,
+      "median_cpu_ms": 28,
+      "median_logical_reads": 1823,
+      "median_physical_reads": 0
+    }
+  }
+}

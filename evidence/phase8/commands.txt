@@ -1,0 +1,7 @@
+# Executed from repository root; no credentials are included.
+python -m scripts.verify_infrastructure --output evidence/phase8/infrastructure_before.json
+python -m distributed_testing.phase8
+python -m pytest -q tests/test_phase8_evidence.py tests/test_phase7_evidence.py
+# The pre-existing TestClient health test was also attempted but timed out in this environment.
+# Direct async handler check: python3 -c ... (captured in work session; returned {'status': 'ok'}).
+git diff --check

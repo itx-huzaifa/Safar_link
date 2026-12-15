@@ -1,0 +1,182 @@
+[
+  {
+    "table_name": "Booking",
+    "name": "PK_Booking",
+    "type_desc": "CLUSTERED",
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  },
+  {
+    "table_name": "Booking",
+    "name": "UQ_Booking_Reference",
+    "type_desc": "NONCLUSTERED",
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  },
+  {
+    "table_name": "Booking",
+    "name": "UX_Booking_ActiveSeat",
+    "type_desc": "NONCLUSTERED",
+    "is_primary_key": false,
+    "is_unique_constraint": false,
+    "is_unique": true,
+    "has_filter": true,
+    "filter_definition": "([released_at] IS NULL)"
+  },
+  {
+    "table_name": "Bus",
+    "name": "PK_Bus",
+    "type_desc": "CLUSTERED",
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  },
+  {
+    "table_name": "Bus",
+    "name": "UQ_Bus_Registration",
+    "type_desc": "NONCLUSTERED",
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  },
+  {
+    "table_name": "Passenger",
+    "name": "PK_Passenger",
+    "type_desc": "CLUSTERED",
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  },
+  {
+    "table_name": "Passenger",
+    "name": "UX_Passenger_Email",
+    "type_desc": "NONCLUSTERED",
+    "is_primary_key": false,
+    "is_unique_constraint": false,
+    "is_unique": true,
+    "has_filter": true,
+    "filter_definition": "([email] IS NOT NULL)"
+  },
+  {
+    "table_name": "Payment",
+    "name": "PK_Payment",
+    "type_desc": "CLUSTERED",
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  },
+  {
+    "table_name": "Payment",
+    "name": "UX_Payment_GatewayEvent",
+    "type_desc": "NONCLUSTERED",
+    "is_primary_key": false,
+    "is_unique_constraint": false,
+    "is_unique": true,
+    "has_filter": true,
+    "filter_definition": "([gateway_event_id] IS NOT NULL)"
+  },
+  {
+    "table_name": "Route",
+    "name": "PK_Route",
+    "type_desc": "CLUSTERED",
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  },
+  {
+    "table_name": "Route",
+    "name": "UQ_Route_Code",
+    "type_desc": "NONCLUSTERED",
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  },
+  {
+    "table_name": "Route_Segment",
+    "name": "PK_Route_Segment",
+    "type_desc": "CLUSTERED",
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  },
+  {
+    "table_name": "Terminal",
+    "name": "PK_Terminal",
+    "type_desc": "CLUSTERED",
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  },
+  {
+    "table_name": "Terminal",
+    "name": "UQ_Terminal_Code",
+    "type_desc": "NONCLUSTERED",
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  },
+  {
+    "table_name": "Trip",
+    "name": "PK_Trip",
+    "type_desc": "CLUSTERED",
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  },
+  {
+    "table_name": "Trip",
+    "name": "UQ_Trip_BusDeparture",
+    "type_desc": "NONCLUSTERED",
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  },
+  {
+    "table_name": "Trip_Seat",
+    "name": "PK_Trip_Seat",
+    "type_desc": "CLUSTERED",
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  },
+  {
+    "table_name": "Trip_Seat",
+    "name": "UQ_TripSeat_Label",
+    "type_desc": "NONCLUSTERED",
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "is_unique": true,
+    "has_filter": false,
+    "filter_definition": null
+  }
+]

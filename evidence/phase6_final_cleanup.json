@@ -1,0 +1,36 @@
+{
+  "captured_at": "2026-12-14T21:19:28.188058+00:00",
+  "remaining_lab_schemas": 0,
+  "remaining_lab_partition_functions": 0,
+  "remaining_lab_partition_schemes": 0,
+  "filegroups": [
+    [
+      "PRIMARY",
+      "ROWS_FILEGROUP"
+    ]
+  ],
+  "base_auto_stats_flags": [
+    true,
+    true,
+    false
+  ],
+  "base_statistics_with_norecompute": 0,
+  "indexes": {
+    "total": 18,
+    "correctness": 18,
+    "retained_performance": 0
+  },
+  "project_container_ids_unchanged": true,
+  "all_11_healthy": true,
+  "unrelated_containers": {
+    "trusted-web-redis": "running",
+    "trusted-web-arangodb": "running",
+    "trustly-web-mongodb": "running",
+    "trustly-web-mailpit": "running",
+    "trusted-web-tor": "running",
+    "trusted-crawler-celery": "running",
+    "trusted-crawler-redis": "running"
+  },
+  "all_original_volumes_retained": true,
+  "current_volume_count": 65
+}

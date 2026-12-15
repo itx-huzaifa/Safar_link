@@ -1,0 +1,25 @@
+{
+  "captured_at": "2026-12-15T02:30:58.451088+00:00",
+  "sql_counts": {
+    "Passenger": 50000,
+    "Bus": 120,
+    "Terminal": 9,
+    "Route": 15,
+    "Route_Segment": 40,
+    "Trip": 5000,
+    "Trip_Seat": 200000,
+    "Booking": 120000,
+    "Payment": 126000
+  },
+  "sql_total": 501184,
+  "mongo_counts": {
+    "Booking_Activity": 200000,
+    "Payment_Event": 100000,
+    "Passenger_Review": 20000
+  },
+  "mongo_total": 320000,
+  "total": 821184,
+  "unsynced_outbox_events": 0,
+  "matches_phase4_counts": true,
+  "credentials_recorded": false
+}

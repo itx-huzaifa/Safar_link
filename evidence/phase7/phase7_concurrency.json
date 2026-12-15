@@ -1,0 +1,195 @@
+{
+  "database": "SafarLinkP7C_13335049",
+  "application_database_before": {
+    "sql_counts": {
+      "Passenger": 50000,
+      "Bus": 120,
+      "Terminal": 9,
+      "Route": 15,
+      "Route_Segment": 40,
+      "Trip": 5000,
+      "Trip_Seat": 200000,
+      "Booking": 120000,
+      "Payment": 126000
+    },
+    "sql_total": 501184,
+    "mongo_counts": {
+      "Booking_Activity": 200000,
+      "Payment_Event": 100000,
+      "Passenger_Review": 20000
+    },
+    "mongo_total": 320000,
+    "total": 821184
+  },
+  "application_database_after": {
+    "sql_counts": {
+      "Passenger": 50000,
+      "Bus": 120,
+      "Terminal": 9,
+      "Route": 15,
+      "Route_Segment": 40,
+      "Trip": 5000,
+      "Trip_Seat": 200000,
+      "Booking": 120000,
+      "Payment": 126000
+    },
+    "sql_total": 501184,
+    "mongo_counts": {
+      "Booking_Activity": 200000,
+      "Payment_Event": 100000,
+      "Passenger_Review": 20000
+    },
+    "mongo_total": 320000,
+    "total": 821184
+  },
+  "application_dataset_unchanged": true,
+  "concurrency": {
+    "lost_update": {
+      "both_read": [
+        0,
+        0
+      ],
+      "final": 2,
+      "expected_if_both_increments_preserved": 3
+    },
+    "lost_update_prevention": {
+      "final": 2,
+      "expected": 2
+    },
+    "dirty_read": {
+      "read_uncommitted_value": 999,
+      "after_writer_rollback": 2
+    },
+    "dirty_read_prevention": {
+      "read_committed_value": 2,
+      "blocked_ms": 204.266
+    },
+    "non_repeatable_read": {
+      "first": 2,
+      "second": 3
+    },
+    "non_repeatable_prevention": {
+      "first": 3,
+      "reread": 3,
+      "writer_lock_timeout_error": 1222,
+      "writer_blocked_ms": 502.928,
+      "value_during_reader_transaction": 3,
+      "writer_succeeds_after_reader_commit": true
+    },
+    "phantom_read": {
+      "first_count": 2,
+      "second_count": 3
+    },
+    "phantom_prevention": {
+      "first_count": 3,
+      "reread_before_writer_commit": 3,
+      "insert_lock_timeout_error": 1222,
+      "insert_blocked_ms": 502.844,
+      "insert_succeeds_after_reader_commit": true
+    },
+    "isolation_cost": {
+      "READ COMMITTED": {
+        "median_wall_ms": 93.334,
+        "rounds": [
+          {
+            "wall_ms": 102.788,
+            "workers": 4,
+            "committed": 4,
+            "aborts": 0,
+            "errors": []
+          },
+          {
+            "wall_ms": 93.334,
+            "workers": 4,
+            "committed": 4,
+            "aborts": 0,
+            "errors": []
+          },
+          {
+            "wall_ms": 60.067,
+            "workers": 4,
+            "committed": 4,
+            "aborts": 0,
+            "errors": []
+          }
+        ],
+        "operation": "four concurrent read-then-no-op fare update transactions on one real Trip_Seat key; SERIALIZABLE retains shared locks and can deadlock on lock conversion"
+      },
+      "SERIALIZABLE": {
+        "median_wall_ms": 3416.876,
+        "rounds": [
+          {
+            "wall_ms": 3416.876,
+            "workers": 4,
+            "committed": 1,
+            "aborts": 3,
+            "errors": [
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 52) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 52) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              },
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 69) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 69) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              },
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 71) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 71) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              }
+            ]
+          },
+          {
+            "wall_ms": 5022.784,
+            "workers": 4,
+            "committed": 1,
+            "aborts": 3,
+            "errors": [
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 69) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 69) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              },
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 71) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 71) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              },
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 52) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 52) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              }
+            ]
+          },
+          {
+            "wall_ms": 2540.545,
+            "workers": 4,
+            "committed": 1,
+            "aborts": 3,
+            "errors": [
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 71) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 71) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              },
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 70) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 70) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              },
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 52) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 52) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              }
+            ]
+          }
+        ],
+        "operation": "four concurrent read-then-no-op fare update transactions on one real Trip_Seat key; SERIALIZABLE retains shared locks and can deadlock on lock conversion"
+      }
+    }
+  }
+}

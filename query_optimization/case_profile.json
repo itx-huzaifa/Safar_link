@@ -1,0 +1,29 @@
+{
+  "profile_type": "operation_level_workload",
+  "source": "Original SafarLink proposal, as supplied and authorized by the team in this conversation on 2026-12-15",
+  "scope": "Peak Eid traffic: the two specified operations only; not the complete workload or physical database reads/writes",
+  "trip_search_requests_per_second": 2000,
+  "seat_hold_attempts_per_second": 150,
+  "documented_rounded_read_write_ratio": "13.33:1",
+  "documented_rounded_read_percent": 93.02,
+  "documented_rounded_write_percent": 6.98,
+  "candidate_read_operation": "Latest twenty detailed bookings for one passenger, not a trip search",
+  "candidate_maintained_by": [
+    "Successful seat-hold INSERTs",
+    "Confirmation, cancellation and expiry updates to included lifecycle columns"
+  ],
+  "unspecified_rates": {
+    "passenger_history_requests_per_second": null,
+    "successful_hold_inserts_per_second": null,
+    "lifecycle_status_row_updates_per_second": null,
+    "additional_insert_cost_ms": null
+  },
+  "retention_assumption": {
+    "credited_history_requests_per_second": 0,
+    "reason": "Passenger-history demand is absent from the specified two-operation mix. Zero is a conservative attribution for this decision, not a claim about the complete workload. No measured history-read saving is credited to trip searches."
+  },
+  "sensitivity_scenario": {
+    "status_row_updates_per_second": 150,
+    "interpretation": "Hypothetical one indexed status-row update per hold attempt, solely to scale the measured update break-even. A hold itself INSERTs; its success rate, subsequent updates and insert overhead were not measured."
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "error_type": "OperationalError",
+  "message": "Read-only verification failed; inspect the recorded checks and database state privately."
+}

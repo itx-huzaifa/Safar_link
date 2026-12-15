@@ -1,0 +1,66 @@
+{
+  "captured_at": "2026-12-14T21:30:24.028588+00:00",
+  "profile": {
+    "profile_type": "operation_level_workload",
+    "source": "Original SafarLink proposal, as supplied and authorized by the team in this conversation on 2026-12-15",
+    "scope": "Peak Eid traffic: the two specified operations only; not the complete workload or physical database reads/writes",
+    "trip_search_requests_per_second": 2000,
+    "seat_hold_attempts_per_second": 150,
+    "documented_rounded_read_write_ratio": "13.33:1",
+    "documented_rounded_read_percent": 93.02,
+    "documented_rounded_write_percent": 6.98,
+    "candidate_read_operation": "Latest twenty detailed bookings for one passenger, not a trip search",
+    "candidate_maintained_by": [
+      "Successful seat-hold INSERTs",
+      "Confirmation, cancellation and expiry updates to included lifecycle columns"
+    ],
+    "unspecified_rates": {
+      "passenger_history_requests_per_second": null,
+      "successful_hold_inserts_per_second": null,
+      "lifecycle_status_row_updates_per_second": null,
+      "additional_insert_cost_ms": null
+    },
+    "retention_assumption": {
+      "credited_history_requests_per_second": 0,
+      "reason": "Passenger-history demand is absent from the specified two-operation mix. Zero is a conservative attribution for this decision, not a claim about the complete workload. No measured history-read saving is credited to trip searches."
+    },
+    "sensitivity_scenario": {
+      "status_row_updates_per_second": 150,
+      "interpretation": "Hypothetical one indexed status-row update per hold attempt, solely to scale the measured update break-even. A hold itself INSERTs; its success rate, subsequent updates and insert overhead were not measured."
+    }
+  },
+  "operation_ratio": {
+    "reads_per_write_attempt": 13.333333333333334,
+    "read_percent": 93.02325581395348,
+    "write_attempt_percent": 6.976744186046512,
+    "used_as_history_read_to_status_update_ratio": false
+  },
+  "measured_cost_model": {
+    "read_request_unit": "one latest-20 history request",
+    "write_unit": "one status/timestamp row update, amortized from the 20,000-row batch",
+    "read_saving_ms": 13.74152401695028,
+    "extra_write_ms_per_row": 0.01990398894995451,
+    "break_even_reads_per_write": 0.001448455711710199,
+    "limitations": "Batch-amortized write cost is not a single-row transactional latency; cache contention and trigger overhead differ in the real workload."
+  },
+  "general_break_even": {
+    "formula": "H * 13.74152401695 > U * 0.019903988949955 + I * delta_insert_cost_ms",
+    "H": "Additional passenger-history requests/sec; unspecified",
+    "U": "Qualifying status/timestamp row updates/sec; unspecified",
+    "I": "Successful hold INSERTs/sec, at most 150 for the specified stream; unspecified",
+    "delta_insert_cost_ms": "Not measured; cannot be inferred from the update batch",
+    "history_reads_per_status_update_ignoring_unmeasured_insert_cost": 0.001448455711710199
+  },
+  "update_only_sensitivity": {
+    "assumed_status_row_updates_per_second": 150,
+    "extra_update_ms_per_second": 2.9855983424931765,
+    "required_history_requests_per_second": 0.21726835675652983,
+    "required_history_requests_per_minute": 13.036101405391792,
+    "scenario_is_actual_hold_insert_cost": false
+  },
+  "credited_measured_history_read_saving_ms_per_second": 0.0,
+  "decision": "reject_live_peak_deployment_limit_to_demand_validated_history_reporting",
+  "installed": false,
+  "reason": "The measured history-read benefit has no documented request rate in the two-operation proposal. Trip searches do not establish demand for this passenger-leading key; successful hold INSERTs and later lifecycle updates maintain it. Measured updates are substantially slower and storage increases. Keep it off the live peak path; reconsider only with history demand and actual insert/transition costs.",
+  "limits": "No production net-savings or hold TPS is inferred. The 150-update calculation is a labelled sensitivity scenario, not a measured write rate or insert benchmark."
+}

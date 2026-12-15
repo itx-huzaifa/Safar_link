@@ -1,0 +1,1045 @@
+{
+  "captured_at": "2026-12-14T20:11:47.966228+00:00",
+  "region": null,
+  "as_of_utc": "2026-01-01T00:00:00",
+  "currency": "PKR",
+  "queries": [
+    {
+      "file": "sqlserver/queries/01_route_revenue.sql",
+      "rows": [
+        {
+          "route_code": "SYN-R02",
+          "owner_region": "Islamabad",
+          "origin_terminal": "Islamabad Faizabad",
+          "destination_terminal": "Karachi Sohrab Goth",
+          "completed_trips": 334,
+          "buses": 8,
+          "seats": 13360,
+          "confirmed_seats": 6012,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 8016,
+          "successful_charges": "46893600.00",
+          "refunded": "0.00",
+          "net_revenue": "46893600.00"
+        },
+        {
+          "route_code": "SYN-R06",
+          "owner_region": "Karachi",
+          "origin_terminal": "Karachi Saddar",
+          "destination_terminal": "Islamabad I-11",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "54545400.00",
+          "refunded": "7792200.00",
+          "net_revenue": "46753200.00"
+        },
+        {
+          "route_code": "SYN-R08",
+          "owner_region": "Islamabad",
+          "origin_terminal": "Islamabad G-9",
+          "destination_terminal": "Karachi Cantt",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "51948000.00",
+          "refunded": "5194800.00",
+          "net_revenue": "46753200.00"
+        },
+        {
+          "route_code": "SYN-R12",
+          "owner_region": "Karachi",
+          "origin_terminal": "Karachi Sohrab Goth",
+          "destination_terminal": "Islamabad Faizabad",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "46753200.00",
+          "refunded": "0.00",
+          "net_revenue": "46753200.00"
+        },
+        {
+          "route_code": "SYN-R14",
+          "owner_region": "Islamabad",
+          "origin_terminal": "Islamabad I-11",
+          "destination_terminal": "Karachi Saddar",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "49350600.00",
+          "refunded": "2597400.00",
+          "net_revenue": "46753200.00"
+        },
+        {
+          "route_code": "SYN-R03",
+          "owner_region": "Karachi",
+          "origin_terminal": "Karachi Sohrab Goth",
+          "destination_terminal": "Lahore Thokar Niaz Baig",
+          "completed_trips": 334,
+          "buses": 8,
+          "seats": 13360,
+          "confirmed_seats": 6012,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 8016,
+          "successful_charges": "43420000.00",
+          "refunded": "4342000.00",
+          "net_revenue": "39078000.00"
+        },
+        {
+          "route_code": "SYN-R04",
+          "owner_region": "Lahore",
+          "origin_terminal": "Lahore Band Road",
+          "destination_terminal": "Karachi Saddar",
+          "completed_trips": 334,
+          "buses": 8,
+          "seats": 13360,
+          "confirmed_seats": 6012,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 8016,
+          "successful_charges": "41249000.00",
+          "refunded": "2171000.00",
+          "net_revenue": "39078000.00"
+        },
+        {
+          "route_code": "SYN-R09",
+          "owner_region": "Karachi",
+          "origin_terminal": "Karachi Cantt",
+          "destination_terminal": "Lahore Kalma Chowk",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "41125500.00",
+          "refunded": "2164500.00",
+          "net_revenue": "38961000.00"
+        },
+        {
+          "route_code": "SYN-R10",
+          "owner_region": "Lahore",
+          "origin_terminal": "Lahore Thokar Niaz Baig",
+          "destination_terminal": "Karachi Sohrab Goth",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "38961000.00",
+          "refunded": "0.00",
+          "net_revenue": "38961000.00"
+        },
+        {
+          "route_code": "SYN-R15",
+          "owner_region": "Karachi",
+          "origin_terminal": "Karachi Saddar",
+          "destination_terminal": "Lahore Band Road",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "38961000.00",
+          "refunded": "0.00",
+          "net_revenue": "38961000.00"
+        },
+        {
+          "route_code": "SYN-R01",
+          "owner_region": "Lahore",
+          "origin_terminal": "Lahore Thokar Niaz Baig",
+          "destination_terminal": "Islamabad Faizabad",
+          "completed_trips": 334,
+          "buses": 8,
+          "seats": 13360,
+          "confirmed_seats": 6012,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 8016,
+          "successful_charges": "15430800.00",
+          "refunded": "2204400.00",
+          "net_revenue": "13226400.00"
+        },
+        {
+          "route_code": "SYN-R05",
+          "owner_region": "Islamabad",
+          "origin_terminal": "Islamabad I-11",
+          "destination_terminal": "Lahore Band Road",
+          "completed_trips": 334,
+          "buses": 8,
+          "seats": 13360,
+          "confirmed_seats": 6012,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 8016,
+          "successful_charges": "13226400.00",
+          "refunded": "0.00",
+          "net_revenue": "13226400.00"
+        },
+        {
+          "route_code": "SYN-R07",
+          "owner_region": "Lahore",
+          "origin_terminal": "Lahore Kalma Chowk",
+          "destination_terminal": "Islamabad G-9",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "13186800.00",
+          "refunded": "0.00",
+          "net_revenue": "13186800.00"
+        },
+        {
+          "route_code": "SYN-R11",
+          "owner_region": "Islamabad",
+          "origin_terminal": "Islamabad Faizabad",
+          "destination_terminal": "Lahore Thokar Niaz Baig",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "15384600.00",
+          "refunded": "2197800.00",
+          "net_revenue": "13186800.00"
+        },
+        {
+          "route_code": "SYN-R13",
+          "owner_region": "Lahore",
+          "origin_terminal": "Lahore Band Road",
+          "destination_terminal": "Islamabad I-11",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "14652000.00",
+          "refunded": "1465200.00",
+          "net_revenue": "13186800.00"
+        }
+      ],
+      "row_count": 15,
+      "seconds": 0.6985701129888184
+    },
+    {
+      "file": "sqlserver/queries/02_monthly_cashflow.sql",
+      "rows": [
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2024-08-01",
+          "charged": "3152400.00",
+          "refunded": "300000.00",
+          "successful_operations": 630,
+          "unsuccessful_operations": 270,
+          "net_cash": "2852400.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "9.52"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2024-08-01",
+          "charged": "4018300.00",
+          "refunded": "465400.00",
+          "successful_operations": 637,
+          "unsuccessful_operations": 268,
+          "net_cash": "3552900.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "11.58"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2024-08-01",
+          "charged": "2159300.00",
+          "refunded": "188100.00",
+          "successful_operations": 637,
+          "unsuccessful_operations": 267,
+          "net_cash": "1971200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "8.71"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2024-09-01",
+          "charged": "12729600.00",
+          "refunded": "720000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "12009600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.66"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2024-09-01",
+          "charged": "16192800.00",
+          "refunded": "1029600.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "15163200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.36"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2024-09-01",
+          "charged": "8887200.00",
+          "refunded": "420000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "8467200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.73"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2024-10-01",
+          "charged": "13119600.00",
+          "refunded": "750000.00",
+          "successful_operations": 2532,
+          "unsuccessful_operations": 594,
+          "net_cash": "12369600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.72"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2024-10-01",
+          "charged": "16737500.00",
+          "refunded": "1049100.00",
+          "successful_operations": 2527,
+          "unsuccessful_operations": 596,
+          "net_cash": "15688400.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.27"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2024-10-01",
+          "charged": "9211300.00",
+          "refunded": "431000.00",
+          "successful_operations": 2528,
+          "unsuccessful_operations": 597,
+          "net_cash": "8780300.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.68"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2024-11-01",
+          "charged": "12729600.00",
+          "refunded": "720000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "12009600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.66"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2024-11-01",
+          "charged": "16192800.00",
+          "refunded": "1029600.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "15163200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.36"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2024-11-01",
+          "charged": "8887200.00",
+          "refunded": "420000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "8467200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.73"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2024-12-01",
+          "charged": "13212600.00",
+          "refunded": "750000.00",
+          "successful_operations": 2531,
+          "unsuccessful_operations": 595,
+          "net_cash": "12462600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.68"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2024-12-01",
+          "charged": "16727100.00",
+          "refunded": "1059500.00",
+          "successful_operations": 2530,
+          "unsuccessful_operations": 594,
+          "net_cash": "15667600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.33"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2024-12-01",
+          "charged": "9136100.00",
+          "refunded": "430900.00",
+          "successful_operations": 2527,
+          "unsuccessful_operations": 596,
+          "net_cash": "8705200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.72"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-01-01",
+          "charged": "13113000.00",
+          "refunded": "742200.00",
+          "successful_operations": 2528,
+          "unsuccessful_operations": 597,
+          "net_cash": "12370800.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.66"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-01-01",
+          "charged": "16750500.00",
+          "refunded": "1072500.00",
+          "successful_operations": 2532,
+          "unsuccessful_operations": 594,
+          "net_cash": "15678000.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.40"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-01-01",
+          "charged": "9217900.00",
+          "refunded": "433100.00",
+          "successful_operations": 2530,
+          "unsuccessful_operations": 594,
+          "net_cash": "8784800.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.70"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-02-01",
+          "charged": "11863200.00",
+          "refunded": "667800.00",
+          "successful_operations": 2285,
+          "unsuccessful_operations": 536,
+          "net_cash": "11195400.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.63"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-02-01",
+          "charged": "15100800.00",
+          "refunded": "956800.00",
+          "successful_operations": 2282,
+          "unsuccessful_operations": 540,
+          "net_cash": "14144000.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.34"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-02-01",
+          "charged": "8307600.00",
+          "refunded": "396000.00",
+          "successful_operations": 2287,
+          "unsuccessful_operations": 538,
+          "net_cash": "7911600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.77"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-03-01",
+          "charged": "13212600.00",
+          "refunded": "750000.00",
+          "successful_operations": 2531,
+          "unsuccessful_operations": 595,
+          "net_cash": "12462600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.68"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-03-01",
+          "charged": "16727100.00",
+          "refunded": "1059500.00",
+          "successful_operations": 2530,
+          "unsuccessful_operations": 594,
+          "net_cash": "15667600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.33"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-03-01",
+          "charged": "9136100.00",
+          "refunded": "430900.00",
+          "successful_operations": 2527,
+          "unsuccessful_operations": 596,
+          "net_cash": "8705200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.72"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-04-01",
+          "charged": "12729600.00",
+          "refunded": "720000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "12009600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.66"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-04-01",
+          "charged": "16192800.00",
+          "refunded": "1029600.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "15163200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.36"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-04-01",
+          "charged": "8887200.00",
+          "refunded": "420000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "8467200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.73"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-05-01",
+          "charged": "13113000.00",
+          "refunded": "742200.00",
+          "successful_operations": 2528,
+          "unsuccessful_operations": 597,
+          "net_cash": "12370800.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.66"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-05-01",
+          "charged": "16750500.00",
+          "refunded": "1072500.00",
+          "successful_operations": 2532,
+          "unsuccessful_operations": 594,
+          "net_cash": "15678000.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.40"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-05-01",
+          "charged": "9217900.00",
+          "refunded": "433100.00",
+          "successful_operations": 2530,
+          "unsuccessful_operations": 594,
+          "net_cash": "8784800.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.70"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-06-01",
+          "charged": "12729600.00",
+          "refunded": "720000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "12009600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.66"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-06-01",
+          "charged": "16192800.00",
+          "refunded": "1029600.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "15163200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.36"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-06-01",
+          "charged": "8887200.00",
+          "refunded": "420000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "8467200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.73"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-07-01",
+          "charged": "13104000.00",
+          "refunded": "743400.00",
+          "successful_operations": 2527,
+          "unsuccessful_operations": 596,
+          "net_cash": "12360600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.67"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-07-01",
+          "charged": "16744000.00",
+          "refunded": "1072500.00",
+          "successful_operations": 2531,
+          "unsuccessful_operations": 595,
+          "net_cash": "15671500.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.41"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-07-01",
+          "charged": "9217900.00",
+          "refunded": "437500.00",
+          "successful_operations": 2532,
+          "unsuccessful_operations": 594,
+          "net_cash": "8780400.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.75"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-08-01",
+          "charged": "13220400.00",
+          "refunded": "734400.00",
+          "successful_operations": 2530,
+          "unsuccessful_operations": 594,
+          "net_cash": "12486000.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.56"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-08-01",
+          "charged": "16703700.00",
+          "refunded": "1066000.00",
+          "successful_operations": 2528,
+          "unsuccessful_operations": 597,
+          "net_cash": "15637700.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.38"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-08-01",
+          "charged": "9134000.00",
+          "refunded": "437500.00",
+          "successful_operations": 2531,
+          "unsuccessful_operations": 595,
+          "net_cash": "8696500.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.79"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-09-01",
+          "charged": "12729600.00",
+          "refunded": "720000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "12009600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.66"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-09-01",
+          "charged": "16192800.00",
+          "refunded": "1029600.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "15163200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.36"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-09-01",
+          "charged": "8887200.00",
+          "refunded": "420000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "8467200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.73"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-10-01",
+          "charged": "6044400.00",
+          "refunded": "210000.00",
+          "successful_operations": 1140,
+          "unsuccessful_operations": 150,
+          "net_cash": "5834400.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "3.47"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-10-01",
+          "charged": "7581600.00",
+          "refunded": "276900.00",
+          "successful_operations": 1119,
+          "unsuccessful_operations": 144,
+          "net_cash": "7304700.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "3.65"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-10-01",
+          "charged": "4305500.00",
+          "refunded": "122500.00",
+          "successful_operations": 1141,
+          "unsuccessful_operations": 149,
+          "net_cash": "4183000.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "2.85"
+        }
+      ],
+      "row_count": 45,
+      "seconds": 0.5644737800030271
+    },
+    {
+      "file": "sqlserver/queries/03_high_value_passengers.sql",
+      "rows": [
+        {
+          "passenger_id": 71,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "405500.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 215,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "405500.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 359,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "405500.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 11,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 19,
+          "home_region": "Islamabad",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9845.24",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 87,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 95,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 155,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 163,
+          "home_region": "Islamabad",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9845.24",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 231,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 239,
+          "home_region": "Islamabad",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9845.24",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 299,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 307,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 375,
+          "home_region": "Islamabad",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9845.24",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 383,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 443,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 451,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 27,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "402900.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 35,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "402900.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 103,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "402900.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        }
+      ],
+      "row_count": 20,
+      "seconds": 0.8189199039916275
+    },
+    {
+      "file": "sqlserver/queries/04_above_average_routes.sql",
+      "rows": [
+        {
+          "route_code": "SYN-R02",
+          "owner_region": "Islamabad",
+          "bookings": 8016,
+          "net_revenue": "46893600.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R06",
+          "owner_region": "Karachi",
+          "bookings": 7992,
+          "net_revenue": "46753200.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R08",
+          "owner_region": "Islamabad",
+          "bookings": 7992,
+          "net_revenue": "46753200.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R12",
+          "owner_region": "Karachi",
+          "bookings": 7992,
+          "net_revenue": "46753200.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R14",
+          "owner_region": "Islamabad",
+          "bookings": 7992,
+          "net_revenue": "46753200.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R03",
+          "owner_region": "Karachi",
+          "bookings": 8016,
+          "net_revenue": "39078000.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R04",
+          "owner_region": "Lahore",
+          "bookings": 8016,
+          "net_revenue": "39078000.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R09",
+          "owner_region": "Karachi",
+          "bookings": 7992,
+          "net_revenue": "38961000.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R10",
+          "owner_region": "Lahore",
+          "bookings": 7992,
+          "net_revenue": "38961000.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R15",
+          "owner_region": "Karachi",
+          "bookings": 7992,
+          "net_revenue": "38961000.00",
+          "cohort_route_average": "32997240.00"
+        }
+      ],
+      "row_count": 10,
+      "seconds": 0.46166058199014515
+    },
+    {
+      "file": "sqlserver/queries/05_regional_conversion.sql",
+      "rows": [
+        {
+          "owner_region": "Islamabad",
+          "booking_attempts": 40008,
+          "confirmed_bookings": 30006,
+          "cancellations": 6668,
+          "expirations": 3334,
+          "successful_charges": "176803200.00",
+          "successful_refunds": "9990000.00",
+          "net_revenue": "166813200.00",
+          "refunds_still_due": "0.00",
+          "seats": 66680,
+          "confirmed_seats": 30006,
+          "unreleased_expired_holds": 0,
+          "confirmation_percent": "75.00",
+          "occupancy_percent": "45.00",
+          "refund_action": "NO_REFUND_BALANCE_DUE"
+        },
+        {
+          "owner_region": "Karachi",
+          "booking_attempts": 39984,
+          "confirmed_bookings": 29988,
+          "cancellations": 6664,
+          "expirations": 3332,
+          "successful_charges": "224805100.00",
+          "successful_refunds": "14298700.00",
+          "net_revenue": "210506400.00",
+          "refunds_still_due": "0.00",
+          "seats": 66640,
+          "confirmed_seats": 29988,
+          "unreleased_expired_holds": 0,
+          "confirmation_percent": "75.00",
+          "occupancy_percent": "45.00",
+          "refund_action": "NO_REFUND_BALANCE_DUE"
+        },
+        {
+          "owner_region": "Lahore",
+          "booking_attempts": 40008,
+          "confirmed_bookings": 30006,
+          "cancellations": 6668,
+          "expirations": 3334,
+          "successful_charges": "123479600.00",
+          "successful_refunds": "5840600.00",
+          "net_revenue": "117639000.00",
+          "refunds_still_due": "0.00",
+          "seats": 66680,
+          "confirmed_seats": 30006,
+          "unreleased_expired_holds": 0,
+          "confirmation_percent": "75.00",
+          "occupancy_percent": "45.00",
+          "refund_action": "NO_REFUND_BALANCE_DUE"
+        }
+      ],
+      "row_count": 3,
+      "seconds": 0.3982993560057366
+    }
+  ],
+  "status": "passed"
+}

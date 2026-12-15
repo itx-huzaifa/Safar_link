@@ -1,0 +1,12 @@
+{
+  "captured_at": "2026-12-14T21:19:29.137179+00:00",
+  "git_diff_check_exit": 0,
+  "pip_check_exit": 0,
+  "pip_check_stdout": "No broken requirements found.",
+  "git_visible_files_scanned": 259,
+  "secret_exposures": [],
+  "source_files_checked_for_trailing_whitespace": 41,
+  "trailing_whitespace_files": [],
+  "head": "32736ca28eb9d69b5e6b614fa8aa604bc32f22a6",
+  "branch": "architecture"
+}

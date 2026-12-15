@@ -1,0 +1,77 @@
+{
+  "captured_at": "2026-12-14T19:49:47.046568+00:00",
+  "group_number": 3,
+  "artifact_fingerprint": "c152ffb6acf1c9a669f5f23e7b3bed6daa500c229fada9a66c590e10b9b14597",
+  "sql": {
+    "Passenger": {
+      "mode": "verified_existing",
+      "count": 50000,
+      "seconds": 0.6740498290018877
+    },
+    "Bus": {
+      "mode": "verified_existing",
+      "count": 120,
+      "seconds": 0.00316666899016127
+    },
+    "Terminal": {
+      "mode": "verified_existing",
+      "count": 9,
+      "seconds": 0.0011668809893308207
+    },
+    "Route": {
+      "mode": "verified_existing",
+      "count": 15,
+      "seconds": 0.0014027949946466833
+    },
+    "Route_Segment": {
+      "mode": "verified_existing",
+      "count": 40,
+      "seconds": 0.0016470190021209419
+    },
+    "Trip": {
+      "mode": "verified_existing",
+      "count": 5000,
+      "seconds": 0.06582952199096326
+    },
+    "Trip_Seat": {
+      "mode": "verified_existing",
+      "count": 200000,
+      "seconds": 2.3309462549950695
+    },
+    "Booking": {
+      "mode": "verified_existing",
+      "count": 120000,
+      "seconds": 2.640687478997279
+    },
+    "Payment": {
+      "mode": "verified_existing",
+      "count": 126000,
+      "seconds": 2.1963375890045427
+    }
+  },
+  "mongo": {
+    "Booking_Activity": {
+      "inserted": 0,
+      "verified_existing": 200000,
+      "count": 200000,
+      "seconds": 13.963914323991048
+    },
+    "Payment_Event": {
+      "inserted": 0,
+      "verified_existing": 100000,
+      "count": 100000,
+      "seconds": 10.832667698996374
+    },
+    "Passenger_Review": {
+      "inserted": 0,
+      "verified_existing": 20000,
+      "count": 20000,
+      "seconds": 1.5573592640139395
+    }
+  },
+  "status": "passed",
+  "load_seconds": 35.48185669400846,
+  "generation_seconds": 14.074792865998461,
+  "artifact_bytes": 208864545,
+  "method": "SQL multi-row INSERT <=500 rows, one transaction per table; Mongo insert_many <=1000 majority writes; timings include parsing, hashes and resume checks"
+}

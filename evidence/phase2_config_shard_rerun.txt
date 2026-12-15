@@ -1,0 +1,90 @@
+Idempotent startup rerun at 2026-12-14T18:21:24.301891+00:00
+$ .venv/bin/python -m scripts.start_infrastructure
+{
+  "dockerCPUs": 8,
+  "dockerMemoryGiB": 15.368,
+  "unrelatedContainerMemoryGiB": 3.216,
+  "configuredClusterMemoryCeilingGiB": 7.375,
+  "requiredDockerMemoryGiBIncludingHeadroom": 11.591,
+  "workspaceFreeDiskGiB": 21.143,
+  "capacitySufficient": true,
+  "note": "Ceilings and headroom are planning budgets, not measured cluster consumption",
+  "hostMemoryGiB": 30.534,
+  "hostAvailableMemoryGiB": 7.809
+}
+Pulling the two pinned database images...
+Initialized lahore_rs
+Initialized islamabad_rs
+Initialized karachi_rs
+{
+  "configShardMechanism": "transitionFromDedicatedConfigServer",
+  "transitionApplied": false,
+  "configShardId": "config",
+  "configShardRegion": "Lahore",
+  "shardsRegistered": 3,
+  "zonesConfigured": 3,
+  "reservedZoneRanges": 9
+}
+Startup finished. Run python -m scripts.verify_infrastructure for validation.
+ Image mongo:8.0.16 Skipped Image is already present locally
+ Image mongo:8.0.16 Skipped Image is already present locally
+ Image mongo:8.0.16 Skipped Image is already present locally
+ Image mongo:8.0.16 Skipped Image is already present locally
+ Image mongo:8.0.16 Skipped Image is already present locally
+ Image mongo:8.0.16 Skipped Image is already present locally
+ Image mongo:8.0.16 Skipped Image is already present locally
+ Image mongo:8.0.16 Skipped Image is already present locally
+ Image mcr.microsoft.com/mssql/server:2022-CU22-ubuntu-22.04 Skipped Image is already present locally
+ Image mongo:8.0.16 Skipped Image is already present locally
+ Image mongo:8.0.16 Skipped Image is already present locally
+ Container safarlink-express-sqlserver-1 Running 
+ Container safarlink-express-islamabad2-1 Running 
+ Container safarlink-express-karachi1-1 Running 
+ Container safarlink-express-lahore1-1 Running 
+ Container safarlink-express-karachi2-1 Running 
+ Container safarlink-express-karachi3-1 Running 
+ Container safarlink-express-lahore3-1 Running 
+ Container safarlink-express-islamabad1-1 Running 
+ Container safarlink-express-lahore2-1 Running 
+ Container safarlink-express-islamabad3-1 Running 
+ Container safarlink-express-karachi2-1 Waiting 
+ Container safarlink-express-sqlserver-1 Waiting 
+ Container safarlink-express-karachi1-1 Waiting 
+ Container safarlink-express-lahore3-1 Waiting 
+ Container safarlink-express-islamabad1-1 Waiting 
+ Container safarlink-express-lahore2-1 Waiting 
+ Container safarlink-express-islamabad3-1 Waiting 
+ Container safarlink-express-karachi3-1 Waiting 
+ Container safarlink-express-islamabad2-1 Waiting 
+ Container safarlink-express-lahore1-1 Waiting 
+ Container safarlink-express-karachi1-1 Healthy 
+ Container safarlink-express-sqlserver-1 Healthy 
+ Container safarlink-express-lahore2-1 Healthy 
+ Container safarlink-express-lahore3-1 Healthy 
+ Container safarlink-express-karachi3-1 Healthy 
+ Container safarlink-express-islamabad2-1 Healthy 
+ Container safarlink-express-karachi2-1 Healthy 
+ Container safarlink-express-islamabad3-1 Healthy 
+ Container safarlink-express-islamabad1-1 Healthy 
+ Container safarlink-express-lahore1-1 Healthy 
+ Container safarlink-express-mongos-1 Running 
+ Container safarlink-express-lahore3-1 Running 
+ Container safarlink-express-lahore2-1 Running 
+ Container safarlink-express-lahore1-1 Running 
+ Container safarlink-express-lahore2-1 Waiting 
+ Container safarlink-express-lahore3-1 Waiting 
+ Container safarlink-express-lahore1-1 Waiting 
+ Container safarlink-express-lahore3-1 Healthy 
+ Container safarlink-express-lahore2-1 Healthy 
+ Container safarlink-express-lahore1-1 Healthy 
+ Container safarlink-express-lahore2-1 Waiting 
+ Container safarlink-express-lahore1-1 Waiting 
+ Container safarlink-express-mongos-1 Waiting 
+ Container safarlink-express-lahore3-1 Waiting 
+ Container safarlink-express-mongos-1 Healthy 
+ Container safarlink-express-lahore2-1 Healthy 
+ Container safarlink-express-lahore1-1 Healthy 
+ Container safarlink-express-lahore3-1 Healthy 
+
+Exit code: 0
+All eleven container IDs were preserved during the startup rerun.

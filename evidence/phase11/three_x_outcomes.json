@@ -1,0 +1,16 @@
+{
+  "responses": {
+    "search_200": 830,
+    "search_unexpected": 0,
+    "hold_created_201": 1,
+    "hold_expected_conflict_409": 69,
+    "hold_unexpected": 0
+  },
+  "locust_requests": 900,
+  "locust_failures": 0,
+  "mean_latency_ms": 78.17323462678662,
+  "median_latency_ms": 77,
+  "p95_latency_ms": 110,
+  "max_latency_ms": 154.9598359997617,
+  "locust_achieved_rps": 15.221183009149048
+}

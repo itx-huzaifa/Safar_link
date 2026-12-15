@@ -1,0 +1,14 @@
+{
+  "retained_keys": [],
+  "status": "finalized_no_additional_live_indexes",
+  "reason": "Retain all 18 correctness indexes. The documented 2000 trip searches/sec and 150 hold attempts/sec do not specify the historical-report or passenger-history query frequencies measured here. Do not credit those searches with an unrelated history-read gain or equate hold INSERTs with measured status updates. Candidate indexes remain available as measured reporting options, with no unproven maintenance added to the live peak path.",
+  "workload_source": "query_optimization/case_profile.json",
+  "tradeoff_decision_source": "evidence/phase6_index_decision.json",
+  "candidate_decisions": {
+    "booking_trip": "Not retained: measured historical booking-detail joins benefit; hold INSERT/status maintenance is relevant, but peak trip-search benefit and report frequency are unmeasured. Existing active-seat correctness index already serves the allocation key.",
+    "payment_booking": "Not retained: finance lookup benefit measured; payment creation/settlement maintains it. Payment/trigger workflow frequency and end-to-end benefit are not quantified by the proposal's hold-attempt rate. Reconsider for that workflow separately.",
+    "refund": "Not retained: useful small filtered index for refund-history analytics, whose request and settlement frequencies are unspecified in the peak proposal. Keep as an optional reporting candidate.",
+    "passenger_recent": "Reject on the live peak path; limit to a demand-validated history-reporting workload. Measured read savings do not apply to the stated trip searches; status updates cost 341.07% more time and the warmed index reserves 19.57 MiB. Use the documented break-even model before reconsideration.",
+    "payment_date": "Not retained: strong measured date-audit/report benefit, but audit traffic and payment-settlement frequency are unspecified for the two-operation peak mix. Do not infer deployment value from overall search traffic."
+  }
+}

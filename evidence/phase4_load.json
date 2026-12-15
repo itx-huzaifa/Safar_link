@@ -1,0 +1,77 @@
+{
+  "captured_at": "2026-12-14T19:39:09.135822+00:00",
+  "group_number": 3,
+  "artifact_fingerprint": "c152ffb6acf1c9a669f5f23e7b3bed6daa500c229fada9a66c590e10b9b14597",
+  "sql": {
+    "Passenger": {
+      "mode": "inserted",
+      "count": 50000,
+      "seconds": 12.730685186994378
+    },
+    "Bus": {
+      "mode": "inserted",
+      "count": 120,
+      "seconds": 0.04875653999624774
+    },
+    "Terminal": {
+      "mode": "inserted",
+      "count": 9,
+      "seconds": 0.010957627993775532
+    },
+    "Route": {
+      "mode": "inserted",
+      "count": 15,
+      "seconds": 0.011993676002020948
+    },
+    "Route_Segment": {
+      "mode": "inserted",
+      "count": 40,
+      "seconds": 0.020633271997212432
+    },
+    "Trip": {
+      "mode": "inserted",
+      "count": 5000,
+      "seconds": 1.23914910799067
+    },
+    "Trip_Seat": {
+      "mode": "inserted",
+      "count": 200000,
+      "seconds": 30.00018515100237
+    },
+    "Booking": {
+      "mode": "inserted",
+      "count": 120000,
+      "seconds": 65.10925884199969
+    },
+    "Payment": {
+      "mode": "inserted",
+      "count": 126000,
+      "seconds": 55.73421338701155
+    }
+  },
+  "mongo": {
+    "Booking_Activity": {
+      "inserted": 200000,
+      "verified_existing": 0,
+      "count": 200000,
+      "seconds": 60.04962030801107
+    },
+    "Payment_Event": {
+      "inserted": 100000,
+      "verified_existing": 0,
+      "count": 100000,
+      "seconds": 66.98669447599968
+    },
+    "Passenger_Review": {
+      "inserted": 20000,
+      "verified_existing": 0,
+      "count": 20000,
+      "seconds": 24.934093917006976
+    }
+  },
+  "status": "passed",
+  "load_seconds": 317.8797400159965,
+  "generation_seconds": 14.074792865998461,
+  "artifact_bytes": 208864545,
+  "method": "SQL multi-row INSERT <=500 rows, one transaction per table; Mongo insert_many <=1000 majority writes; timings include parsing, hashes and resume checks"
+}

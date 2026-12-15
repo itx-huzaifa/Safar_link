@@ -1,0 +1,17 @@
+# Focused validation executed from the repository root.
+python -m py_compile backend/app/api.py backend/app/main.py
+node --check frontend/assets/app.js
+python -m pytest -q tests/test_health.py tests/test_api.py tests/test_database.py tests/test_phase8_evidence.py
+git diff --check
+
+# Browser smoke: started uvicorn on 127.0.0.1:8765, ran headless Chrome --dump-dom
+# and --screenshot, then stopped the temporary server.
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8765 --no-access-log
+google-chrome --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --no-first-run --virtual-time-budget=4000 --window-size=1440,1200 --screenshot=evidence/phase10/homepage.png --dump-dom http://127.0.0.1:8765/
+
+# Booking E2E reproduction from Phase 9; it requires valid private SQL/Mongo credentials.
+python -m scripts.verify_api
+
+# Expanded Phase 10 live passenger/admin/review run was attempted but stopped before
+# creating fixtures because SQLSERVER_PASSWORD was unavailable to this process.
+# See evidence/phase10/api_flow_attempt.txt. No records were changed by that attempt.

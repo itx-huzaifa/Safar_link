@@ -1,0 +1,6 @@
+SET NOCOUNT ON;
+BEGIN TRANSACTION;
+UPDATE qp6.WriteBooking SET booking_status='CONFIRMED',confirmed_at=CONVERT(datetime2(3),'2026-01-01T00:00:00')
+WHERE booking_id BETWEEN 1 AND 20000 AND booking_status='HELD';
+SELECT @@ROWCOUNT AS modified_rows;
+COMMIT TRANSACTION;

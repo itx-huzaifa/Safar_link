@@ -1,0 +1,16 @@
+# Runtime
+fastapi==0.168.0
+uvicorn==0.57.0
+
+# Database connectivity and local configuration
+pymongo==4.20.3
+pymssql==2.4.8
+python-dotenv==1.2.4
+
+# Reproducible synthetic data (patch pin is required for seeded Faker output)
+Faker==40.69.0
+locust==2.48.0
+
+# Health endpoint testing
+pytest==9.2.0
+httpx2==2.18.1

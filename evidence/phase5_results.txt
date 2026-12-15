@@ -1,0 +1,39 @@
+SafarLink Express — Phase 5 actual execution results
+Source: phase5_verification.json, phase5_tests_final.xml and phase5_verification_dataset.json.
+
+Final tests: 148 passed in 32.732s; failures/errors/skips: 0/0/0.
+Original 96 tests retained; 52 new live programming cases.
+Default command: 19 passed, 129 skipped in 0.36s
+
+Installed: fn_RefundableAmount, tr_Booking_StatusGuard, tr_Payment_FinancialGuard, usp_ConfirmBooking, usp_HoldSeat, vw_BookingPaymentSummary, vw_TripAvailability
+Base schema: nine tables, nine foreign keys, 37 CHECK constraints, 18 correctness indexes; no additions.
+
+sqlserver/queries/01_route_revenue.sql: 15 returned rows, 4.664s (one actual final execution).
+sqlserver/queries/02_monthly_cashflow.sql: 45 returned rows, 0.366s (one actual final execution).
+sqlserver/queries/03_high_value_passengers.sql: 20 returned rows, 0.414s (one actual final execution).
+sqlserver/queries/04_above_average_routes.sql: 10 returned rows, 0.283s (one actual final execution).
+sqlserver/queries/05_regional_conversion.sql: 3 returned rows, 4.127s (one actual final execution).
+
+Successful charges: PKR 525,087,900.00; successful refunds: PKR 30,129,300.00.
+Net paid: PKR 494,958,600.00; refundable balance still due: PKR 0.00.
+5,000 trips; 200,000 inventory seats; 90,000 confirmed; confirmed occupancy 45.00%.
+110,000 unallocated historical seats; zero currently saleable seats because all seeded trips are completed.
+Route/cash-flow/regional total reconciliations passed.
+
+Expected rejection cases include 51015 occupied seat, 51025 expired hold, 51026 wrong fare,
+51028 simulated decline, 51023 conflicting gateway event, 51041 invalid status transition,
+51044 unfunded confirmation, 51050 rewritten payment, 51051 ineligible refund and 51052 aggregate cap.
+Successful simulated confirmation and matching retry returned one identical payment ID.
+Concurrent seat holds produced one winner and one 51015 rejection.
+Concurrent matching confirmations produced one charge and one idempotent response.
+Direct refund race: one 300 refund committed; error 1205 rolled back the other worker.
+Retry of the rolled-back observation received 51052; remaining refundable amount was 200.
+
+All 63 full-dataset checks passed; original total remains 821,184.
+All eleven project containers healthy, IDs preserved, zero restarts/OOM kills.
+All seven unrelated containers running; all original volumes retained.
+git diff --check: exit 0; pip check: no broken requirements; secret-value scan: no exposures.
+
+Outstanding: direct-DML deadlock/retry boundary; full deadlock/recovery experiments deferred to Phase 7.
+Real gateway integration, SQL-to-Mongo publishing and complimentary booking workflow are deferred.
+No commit or push; stopped after Phase 5.

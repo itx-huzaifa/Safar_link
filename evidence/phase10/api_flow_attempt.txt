@@ -1,0 +1,5 @@
+Phase 10 live passenger/admin/review E2E attempt
+Command: .venv/bin/python -m scripts.verify_api
+Result: blocked before temporary fixture creation. Connection utility raised ValueError because SQLSERVER_PASSWORD was not configured in the environment or private .env for this run.
+No temporary records were created by this attempt. No credential values are included.
+The saved Phase 9 live booking evidence remains at evidence/phase9/api_e2e.json; it covers search, seat availability, hold, simulated confirmation, cancellation and refund, but not review submission or admin UI flows.

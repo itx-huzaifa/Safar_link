@@ -1,0 +1,288 @@
+{
+  "captured_at": "2026-12-14T19:44:46.065442+00:00",
+  "host": {
+    "ram_total_bytes": 32785747968,
+    "ram_available_bytes": 5701210112,
+    "disk_total_bytes": 249792131072,
+    "disk_free_bytes": 22154915840
+  },
+  "docker": {
+    "cores": 8,
+    "ram_bytes": 16501518336
+  },
+  "containers": [
+    {
+      "BlockIO": "0B / 159MB",
+      "CPUPerc": "1.76%",
+      "Container": "ff8436de6b3a57460c87e89b86a0eb6b5c9a6b43d359ea2fa9037ba8133b6160",
+      "ID": "ff8436de6b3a",
+      "MemPerc": "70.94%",
+      "MemUsage": "363.2MiB / 512MiB",
+      "Name": "safarlink-express-islamabad1-1",
+      "NetIO": "62.1MB / 79.7MB",
+      "PIDs": "131"
+    },
+    {
+      "BlockIO": "0B / 156MB",
+      "CPUPerc": "1.73%",
+      "Container": "f42207eabe95b780fd9133b1cc8fedb006deb02da36bcc67cfb7aaf8418d8948",
+      "ID": "f42207eabe95",
+      "MemPerc": "69.62%",
+      "MemUsage": "356.5MiB / 512MiB",
+      "Name": "safarlink-express-islamabad2-1",
+      "NetIO": "46.1MB / 29.6MB",
+      "PIDs": "131"
+    },
+    {
+      "BlockIO": "0B / 156MB",
+      "CPUPerc": "3.75%",
+      "Container": "04f1186fe9b3de9c20bfb79479658edafdd7e0640d435f3b351cdd2ed9b9fa9a",
+      "ID": "04f1186fe9b3",
+      "MemPerc": "70.44%",
+      "MemUsage": "360.6MiB / 512MiB",
+      "Name": "safarlink-express-islamabad3-1",
+      "NetIO": "46.2MB / 30.3MB",
+      "PIDs": "133"
+    },
+    {
+      "BlockIO": "0B / 162MB",
+      "CPUPerc": "1.81%",
+      "Container": "25b130aaca210e292b25125cb7b289a7e8422bb612b6880c662ce135bec44614",
+      "ID": "25b130aaca21",
+      "MemPerc": "71.67%",
+      "MemUsage": "366.9MiB / 512MiB",
+      "Name": "safarlink-express-karachi1-1",
+      "NetIO": "68.8MB / 86.1MB",
+      "PIDs": "131"
+    },
+    {
+      "BlockIO": "0B / 160MB",
+      "CPUPerc": "1.57%",
+      "Container": "aef5558ad97a2ed5f6ae2adc788757c1eca68d814f0bff37bee0f4968c6c1d4e",
+      "ID": "aef5558ad97a",
+      "MemPerc": "71.14%",
+      "MemUsage": "364.2MiB / 512MiB",
+      "Name": "safarlink-express-karachi2-1",
+      "NetIO": "49.5MB / 33.1MB",
+      "PIDs": "135"
+    },
+    {
+      "BlockIO": "0B / 156MB",
+      "CPUPerc": "1.44%",
+      "Container": "4fcbb9860026cc938d16f6310e3452235f3fb60946b48d715c5ae8eb67a1d87b",
+      "ID": "4fcbb9860026",
+      "MemPerc": "71.20%",
+      "MemUsage": "364.6MiB / 512MiB",
+      "Name": "safarlink-express-karachi3-1",
+      "NetIO": "46.8MB / 30.6MB",
+      "PIDs": "133"
+    },
+    {
+      "BlockIO": "0B / 199MB",
+      "CPUPerc": "2.15%",
+      "Container": "80fd4f3ea2acef2cf0385337ea5b7c96641440e78d0f36b382e1acce0455978f",
+      "ID": "80fd4f3ea2ac",
+      "MemPerc": "73.55%",
+      "MemUsage": "376.6MiB / 512MiB",
+      "Name": "safarlink-express-lahore1-1",
+      "NetIO": "90.3MB / 110MB",
+      "PIDs": "160"
+    },
+    {
+      "BlockIO": "0B / 195MB",
+      "CPUPerc": "1.75%",
+      "Container": "057993e940c7832174d77cb9a7b2b2a9735230f77ed16a6ea94879af1537b5ac",
+      "ID": "057993e940c7",
+      "MemPerc": "72.03%",
+      "MemUsage": "368.8MiB / 512MiB",
+      "Name": "safarlink-express-lahore2-1",
+      "NetIO": "61MB / 43.4MB",
+      "PIDs": "143"
+    },
+    {
+      "BlockIO": "0B / 200MB",
+      "CPUPerc": "1.61%",
+      "Container": "50cb24cd80c0cf4601a6350fdbed26d10bda97326283b0ecd4e6558afab1d755",
+      "ID": "50cb24cd80c0",
+      "MemPerc": "71.71%",
+      "MemUsage": "367.2MiB / 512MiB",
+      "Name": "safarlink-express-lahore3-1",
+      "NetIO": "59.6MB / 42.2MB",
+      "PIDs": "142"
+    },
+    {
+      "BlockIO": "0B / 4.1kB",
+      "CPUPerc": "0.32%",
+      "Container": "0e865111302b3ab40a35d1a2deb0416c6897a9dc3a11fbf1963c01eb33cb3b0b",
+      "ID": "0e865111302b",
+      "MemPerc": "12.42%",
+      "MemUsage": "47.69MiB / 384MiB",
+      "Name": "safarlink-express-mongos-1",
+      "NetIO": "158MB / 59.3MB",
+      "PIDs": "31"
+    },
+    {
+      "BlockIO": "50.3MB / 574MB",
+      "CPUPerc": "1.60%",
+      "Container": "ccc8cc22ea24145ec401f57b1e31616e669a0237563c3eddf886ccaf22d9235c",
+      "ID": "ccc8cc22ea24",
+      "MemPerc": "61.39%",
+      "MemUsage": "1.535GiB / 2.5GiB",
+      "Name": "safarlink-express-sqlserver-1",
+      "NetIO": "110MB / 43.4MB",
+      "PIDs": "183"
+    }
+  ],
+  "container_memory_bytes": 5146547318,
+  "persistent_volume_allocated_bytes": {
+    "lahore1": 256950272,
+    "lahore2": 259035136,
+    "lahore3": 260911104,
+    "islamabad1": 259055616,
+    "islamabad2": 260030464,
+    "islamabad3": 259809280,
+    "karachi1": 262615040,
+    "karachi2": 262844416,
+    "karachi3": 263286784,
+    "sqlserver": 494272512
+  },
+  "all_project_volumes_allocated_bytes": 2838810624,
+  "sql_files": [
+    {
+      "name": "safarlink",
+      "type_desc": "ROWS",
+      "allocated_bytes": 142606336,
+      "used_bytes": 82640896
+    },
+    {
+      "name": "safarlink_log",
+      "type_desc": "LOG",
+      "allocated_bytes": 209715200,
+      "used_bytes": 127492096
+    }
+  ],
+  "sql_log": {
+    "total_log_size_in_bytes": 209707008,
+    "used_log_space_in_bytes": 127492096,
+    "used_log_space_in_percent": 60.795345306396484
+  },
+  "sql_tables_including_indexes": [
+    {
+      "name": "Booking",
+      "reserved_bytes": 21585920,
+      "used_bytes": 21495808
+    },
+    {
+      "name": "Bus",
+      "reserved_bytes": 147456,
+      "used_bytes": 49152
+    },
+    {
+      "name": "Passenger",
+      "reserved_bytes": 13713408,
+      "used_bytes": 10633216
+    },
+    {
+      "name": "Payment",
+      "reserved_bytes": 27475968,
+      "used_bytes": 25534464
+    },
+    {
+      "name": "Route",
+      "reserved_bytes": 147456,
+      "used_bytes": 32768
+    },
+    {
+      "name": "Route_Segment",
+      "reserved_bytes": 73728,
+      "used_bytes": 16384
+    },
+    {
+      "name": "Terminal",
+      "reserved_bytes": 147456,
+      "used_bytes": 32768
+    },
+    {
+      "name": "Trip",
+      "reserved_bytes": 671744,
+      "used_bytes": 606208
+    },
+    {
+      "name": "Trip_Seat",
+      "reserved_bytes": 13778944,
+      "used_bytes": 13713408
+    }
+  ],
+  "mongo_collections": {
+    "Booking_Activity": [
+      {
+        "shard": "islamabad_rs",
+        "count": 66672,
+        "logical_bytes": 29455459,
+        "allocated_bytes": 5537792,
+        "index_bytes": 13180928
+      },
+      {
+        "shard": "config",
+        "count": 66680,
+        "logical_bytes": 29258951,
+        "allocated_bytes": 5693440,
+        "index_bytes": 10940416
+      },
+      {
+        "shard": "karachi_rs",
+        "count": 66648,
+        "logical_bytes": 29311650,
+        "allocated_bytes": 5410816,
+        "index_bytes": 15941632
+      }
+    ],
+    "Payment_Event": [
+      {
+        "shard": "karachi_rs",
+        "count": 33317,
+        "logical_bytes": 16128330,
+        "allocated_bytes": 4489216,
+        "index_bytes": 8032256
+      },
+      {
+        "shard": "islamabad_rs",
+        "count": 33334,
+        "logical_bytes": 16203305,
+        "allocated_bytes": 4767744,
+        "index_bytes": 6885376
+      },
+      {
+        "shard": "config",
+        "count": 33349,
+        "logical_bytes": 16110858,
+        "allocated_bytes": 4616192,
+        "index_bytes": 5558272
+      }
+    ],
+    "Passenger_Review": [
+      {
+        "shard": "config",
+        "count": 6668,
+        "logical_bytes": 2503062,
+        "allocated_bytes": 294912,
+        "index_bytes": 544768
+      },
+      {
+        "shard": "islamabad_rs",
+        "count": 6668,
+        "logical_bytes": 2522890,
+        "allocated_bytes": 335872,
+        "index_bytes": 942080
+      },
+      {
+        "shard": "karachi_rs",
+        "count": 6664,
+        "logical_bytes": 2507884,
+        "allocated_bytes": 598016,
+        "index_bytes": 1044480
+      }
+    ]
+  },
+  "measurement_limits": "Point-in-time snapshots; docker stats excludes reclaimable cache, not peak RSS. Volume du includes all replicas/system databases/journals/oplogs. Mongo logical collection bytes count one primary copy, not replication overhead. No volume compaction or checkpoint forced."
+}

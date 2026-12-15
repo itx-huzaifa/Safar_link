@@ -1,0 +1,16 @@
+{
+  "source": "evidence/phase8/phase8_results.json",
+  "logical_region": "Karachi",
+  "controlled_partition_seconds": 51.038,
+  "partitioned_region_read": "failed as expected",
+  "karachi_majority_write_during_partition": "failed",
+  "unaffected_region_read_available": false,
+  "unaffected_region_read_error": {
+    "type": "NetworkTimeout",
+    "code": null
+  },
+  "uncertain_write_outcome_after_healing": 1,
+  "cluster_restored_healthy": true,
+  "dataset_preserved": true,
+  "limitation": "Phase 8 used discrete requests during the partition, not a continuous availability probe; an availability percentage is unavailable."
+}

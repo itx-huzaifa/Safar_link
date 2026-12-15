@@ -1,0 +1,14 @@
+{
+  "initial_attempt": {
+    "status": "failed",
+    "operation": "DBCC CHECKCONSTRAINTS WITH ALL_CONSTRAINTS, ALL_ERRORMSGS",
+    "sql_server_version": "16.0.4225.2",
+    "error_number": 446,
+    "message": "Cannot resolve collation conflict between Latin1_General_100_BIN2 and SQL_Latin1_General_CP1_CI_AS in CASE operator for DISTINCT operation."
+  },
+  "diagnosis": "All thirteen independent SQL integrity queries returned zero violations. Individually scoped DBCC probes succeeded for CK_Passenger_Region, CK_Booking_Lifecycle, CK_Payment_Event and FK_Booking_Seat.",
+  "resolution": "Verifier checks all 37 CHECK and nine foreign-key constraints individually using DBCC CHECKCONSTRAINTS (constraint_name) WITH ALL_ERRORMSGS. The final full-dataset verification passed all 46 constraints with zero violations.",
+  "schema_changed": false,
+  "historical_failure_file": "evidence/phase4_verification_failure.json",
+  "final_result_file": "evidence/phase4_verification.json"
+}

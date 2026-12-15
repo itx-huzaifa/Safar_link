@@ -1,0 +1,34 @@
+Phase 3 source and evidence inventory
+
+Created source files:
+sqlserver/schema.sql
+mongodb/validators.json
+scripts/initialize_schema.py
+scripts/verify_schema.py
+tests/integration/test_schema.py
+pytest.ini
+docs/phase3.md
+docs/fragmentation.md
+docs/mongodb_examples.json
+
+Modified source files:
+backend/app/database.py
+.env.example
+mongodb/topology.json
+mongodb/verify-cluster.js
+scripts/verify_infrastructure.py
+README.md
+docs/phase2.md
+
+Actual evidence:
+evidence/phase3_initialization.txt
+evidence/phase3_verification_initial.json
+evidence/phase3_verification.json
+evidence/phase3_tests.xml
+evidence/phase3_commands.txt
+evidence/phase3_infrastructure.json
+evidence/phase3_preservation.json
+evidence/phase3_status.json
+evidence/phase3_changes.txt
+
+The private .env, Phase 1 app/health test, and historical evidence were preserved. No commit or push was performed.

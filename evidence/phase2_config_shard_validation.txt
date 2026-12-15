@@ -1,0 +1,71 @@
+11-container implementation validation at 2026-12-14T17:59:20.004624+00:00
+
+$ docker compose config --quiet
+Exit code: 0
+
+$ bash -n mongodb/start.sh
+Exit code: 0
+
+$ node --check mongodb/configure-sharding.js
+Exit code: 0
+
+$ node --check mongodb/create-admin.js
+Exit code: 0
+
+$ node --check mongodb/helpers.js
+Exit code: 0
+
+$ node --check mongodb/init-replica.js
+Exit code: 0
+
+$ node --check mongodb/verify-cluster.js
+Exit code: 0
+
+$ node --check mongodb/verify-replica.js
+Exit code: 0
+
+$ .venv/bin/python -m pytest -q tests
+....                                                                     [100%]
+4 passed in 0.35s
+Exit code: 0
+
+$ .venv/bin/python -m pip --no-cache-dir check
+No broken requirements found.
+Exit code: 0
+
+$ git diff --check
+Exit code: 0
+
+Sanitized architecture checks PASSED: 11 services, 3 three-member regional sets, Lahore config role, 10 named volumes, 7.375 GiB memory ceilings, preserved regional volume names, private member ports and loopback SQL/router ports.
+
+Final validation after live initialization and lag-measurement refinement: 2026-12-14T18:23:07.545198+00:00
+Host registry diagnostic: curl fetched a 1 MiB range of the same official SQL Server image layer; HTTP 206. The normal Docker pull was retained.
+$ .venv/bin/python -m scripts.verify_infrastructure --output evidence/phase2_cluster.json
+Exit code: 0; detailed actual results saved in phase2_cluster.json
+
+$ docker compose config --quiet
+Exit code: 0
+
+$ node --check mongodb/verify-cluster.js
+Exit code: 0
+
+$ node --check mongodb/verify-replica.js
+Exit code: 0
+
+$ .venv/bin/python -m pytest -q tests
+....                                                                     [100%]
+4 passed in 0.25s
+Exit code: 0
+
+$ .venv/bin/python -m pip --no-cache-dir check
+No broken requirements found.
+Exit code: 0
+
+$ git diff --check
+Exit code: 0
+
+
+Final documentation/status check at 2026-12-14T18:27:00.896415+00:00
+$ git diff --check
+Exit code: 0
+Credential scan PASSED for 46 Git-visible files. Private .env remains ignored and mode 0600. Actual secrets were not displayed.

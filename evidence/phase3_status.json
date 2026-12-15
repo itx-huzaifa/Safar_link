@@ -1,0 +1,85 @@
+{
+  "capturedAt": "2026-12-14T19:09:23.683496+00:00",
+  "phase": 3,
+  "complete": true,
+  "status": "verified",
+  "schema": {
+    "sqlDatabase": "safarlink",
+    "tables": [
+      "Passenger",
+      "Bus",
+      "Terminal",
+      "Route",
+      "Route_Segment",
+      "Trip",
+      "Trip_Seat",
+      "Booking",
+      "Payment"
+    ],
+    "foreignKeys": 9,
+    "checks": 37,
+    "correctnessIndexes": 18,
+    "defaults": 10,
+    "mongoCollections": [
+      "Booking_Activity",
+      "Payment_Event",
+      "Passenger_Review"
+    ],
+    "shardKey": {
+      "region": 1,
+      "_id": 1
+    },
+    "allocation": {
+      "Lahore": "config",
+      "Islamabad": "islamabad_rs",
+      "Karachi": "karachi_rs"
+    },
+    "relationalFragmentation": "Conceptual; physically central SQL Server",
+    "mongoFragmentation": "Physically implemented and routed probes verified"
+  },
+  "tests": {
+    "summary": "81 passed in 6.21s",
+    "offlineSummary": "4 passed, 77 skipped in 0.27s",
+    "temporaryRecordsCleaned": true,
+    "concurrentSeatClaim": "Exactly one success and one database uniqueness rejection",
+    "regionalProbeCombinations": 9
+  },
+  "schemaRowsAfterVerification": {
+    "Passenger": 0,
+    "Bus": 0,
+    "Terminal": 0,
+    "Route": 0,
+    "Route_Segment": 0,
+    "Trip": 0,
+    "Trip_Seat": 0,
+    "Booking": 0,
+    "Payment": 0
+  },
+  "mongoDocumentsAfterVerification": {
+    "Booking_Activity": 0,
+    "Payment_Event": 0,
+    "Passenger_Review": 0
+  },
+  "infrastructure": {
+    "healthyServices": 11,
+    "unrelatedRunningContainersPreserved": true,
+    "existingVolumesPreserved": true
+  },
+  "programmingObjectsCreated": [],
+  "deferredWork": [
+    "Cross-row route/schedule and financial-total policies",
+    "Guarded business state transitions",
+    "Durable outbox/publisher and cross-store reference/eligibility validation",
+    "Full dataset and business APIs"
+  ],
+  "operationalIssues": [],
+  "evidence": [
+    "evidence/phase3_initialization.txt",
+    "evidence/phase3_verification_initial.json",
+    "evidence/phase3_verification.json",
+    "evidence/phase3_tests.xml",
+    "evidence/phase3_commands.txt",
+    "evidence/phase3_infrastructure.json",
+    "evidence/phase3_preservation.json"
+  ]
+}

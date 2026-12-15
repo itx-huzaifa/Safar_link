@@ -1,0 +1,86 @@
+{
+  "capturedAt": "2026-12-14T18:25:40.647963+00:00",
+  "phase": 2,
+  "complete": true,
+  "status": "verified_running",
+  "topology": {
+    "regionalReplicaSets": 3,
+    "dataBearingMembers": 9,
+    "configShardRegion": "Lahore",
+    "configShardId": "config",
+    "configRoleMembersIncludedInDataMembers": 3,
+    "mongos": 1,
+    "sqlserver": 1,
+    "totalContainers": 11,
+    "persistentVolumes": 10
+  },
+  "officialInitialization": "transitionFromDedicatedConfigServer",
+  "liveChecks": {
+    "sqlserverConnectivity": "passed",
+    "authenticatedMongosConnectivity": "passed",
+    "exactlyThreeShards": "passed",
+    "threeHealthyReplicaSets": "passed",
+    "regionalZonesAndNineReservedRanges": "passed",
+    "majorityWriteConcern": "passed",
+    "absenceOfApplicationSchemas": "passed",
+    "allElevenContainerHealthChecks": "passed"
+  },
+  "measured": {
+    "containerMemoryGiB": 2.394,
+    "projectVolumeAllocatedGiB": 1.907,
+    "directReferenceLagSecondsByReplicaSet": {
+      "lahore_rs": [
+        0,
+        0,
+        0
+      ],
+      "islamabad_rs": [
+        0,
+        0,
+        0
+      ],
+      "karachi_rs": [
+        0,
+        0,
+        0
+      ]
+    },
+    "containerRestartCount": 0,
+    "oomKillsObserved": false
+  },
+  "unitTests": {
+    "summary": "4 passed in 0.25s",
+    "passed": true
+  },
+  "dependencyCheck": "passed",
+  "gitDiffCheck": "passed",
+  "idempotentStartupRerun": {
+    "passed": true,
+    "allContainerIdsPreserved": true
+  },
+  "preservation": {
+    "allPreExistingVolumesPresent": true,
+    "previouslyRunningUnrelatedContainersPreserved": true,
+    "dockerMemoryAllocationChangedByImplementation": false
+  },
+  "planningBudget": {
+    "containerMemoryCeilingGiB": 7.375,
+    "note": "Configured limits, not measured minimum requirements"
+  },
+  "limitations": [
+    "All regions share one physical host",
+    "SQL Server and mongos are single points of failure",
+    "Memory and lag observations are snapshots, not workload benchmarks",
+    "Cross-shard data transactions and failure/partition experiments await later phases"
+  ],
+  "outstandingIssues": [],
+  "evidence": [
+    "phase2_cluster.json",
+    "phase2_cluster_initial.json",
+    "phase2_resources_after.json",
+    "phase2_config_shard_environment.json",
+    "phase2_config_shard_startup.txt",
+    "phase2_config_shard_rerun.txt",
+    "phase2_config_shard_validation.txt"
+  ]
+}

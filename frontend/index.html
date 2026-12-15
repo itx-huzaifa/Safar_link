@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <title>SafarLink Express</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/assets/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark app-navbar sticky-top">
+    <div class="container-xl">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home" aria-label="SafarLink Express home">
+        <span class="brand-mark">S</span><span>SafarLink <small>EXPRESS</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><button class="nav-link active" data-page="passenger">Book a trip</button></li>
+          <li class="nav-item"><button class="nav-link" data-page="admin">Admin dashboard</button></li>
+          <li class="nav-item"><button class="nav-link" data-page="lab">Database lab</button></li>
+          <li class="nav-item ms-lg-2"><button id="authToggle" class="btn btn-nav-login">Demo access</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-xl py-4 py-lg-5">
+    <div id="notice" class="alert d-none" role="status" aria-live="polite"></div>
+    <section id="authPanel" class="access-panel card d-none mb-4">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+          <div><p class="eyebrow mb-1">DEMONSTRATION ACCESS</p><h2 class="h5 mb-1">Connect to your SafarLink role</h2><p class="text-secondary mb-0 small">Paste a bearer token from your private local environment. Tokens stay in this browser tab only.</p></div>
+          <button id="closeAuth" class="btn-close" aria-label="Close access panel"></button>
+        </div>
+        <form id="authForm" class="row g-2 align-items-end">
+          <div class="col-md-3"><label class="form-label" for="authRole">Role</label><select class="form-select" id="authRole"><option value="passenger">Passenger demo</option><option value="admin">Administrator</option></select></div>
+          <div class="col-md-7"><label class="form-label" for="authToken">Bearer token</label><input class="form-control" type="password" id="authToken" autocomplete="off" required></div>
+          <div class="col-md-2 d-grid"><button class="btn btn-teal" type="submit">Connect</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="passengerPage" class="page-section">
+      <div class="hero-panel mb-4 mb-lg-5">
+        <div class="hero-copy">
+          <p class="eyebrow text-teal-light">INTERCITY TRAVEL, SIMPLIFIED</p>
+          <h1>Your next journey<br><span>starts here.</span></h1>
+          <p class="hero-subtitle">Find your route, choose your seat and travel with confidence across Pakistan.</p>
+          <div class="hero-regions"><span>LAHORE</span><i></i><span>ISLAMABAD</span><i></i><span>KARACHI</span></div>
+        </div>
+        <div class="hero-decoration" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="route-line"></div><div class="route-dot dot-a"></div><div class="route-dot dot-b"></div><div class="route-dot dot-c"></div><div class="hero-stamp">SAFE<br>JOURNEYS</div></div>
+      </div>
+
+      <section class="card surface-card search-card mb-4">
+        <div class="card-body p-3 p-lg-4">
+          <div class="section-heading mb-3"><div><p class="eyebrow mb-1">PLAN YOUR JOURNEY</p><h2 class="h4 mb-0">Where would you like to go?</h2></div><span class="soft-badge">Search live schedules</span></div>
+          <form id="searchForm" class="row g-3 align-items-end">
+            <div class="col-lg-4"><label class="form-label" for="origin">From</label><div class="input-icon"><span>↗</span><input class="form-control" id="origin" name="origin" placeholder="City or terminal" required maxlength="120"></div></div>
+            <div class="col-lg-4"><label class="form-label" for="destination">To</label><div class="input-icon"><span>↘</span><input class="form-control" id="destination" name="destination" placeholder="City or terminal" required maxlength="120"></div></div>
+            <div class="col-md-7 col-lg-2"><label class="form-label" for="departureDate">Travel date</label><input class="form-control" id="departureDate" name="departure_date" type="date" required></div>
+            <div class="col-md-5 col-lg-2 d-grid"><button class="btn btn-teal btn-lg" id="searchButton" type="submit">Search trips <span aria-hidden="true">→</span></button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="resultsSection" class="d-none mb-5">
+        <div class="section-heading mb-3"><div><p class="eyebrow mb-1">AVAILABLE DEPARTURES</p><h2 class="h4 mb-0">Choose your trip</h2></div><span id="resultCount" class="text-secondary small"></span></div>
+        <div id="tripResults" class="row g-3"></div>
+      </section>
+
+      <section id="seatSection" class="card surface-card d-none mb-5">
+        <div class="card-body p-3 p-lg-4">
+          <div class="section-heading mb-4"><div><p class="eyebrow mb-1">YOUR SEAT, YOUR CHOICE</p><h2 class="h4 mb-1">Select a seat</h2><p id="selectedTripMeta" class="text-secondary mb-0"></p></div><button id="refreshSeats" class="btn btn-outline-secondary btn-sm">Refresh availability</button></div>
+          <div class="seat-legend mb-3"><span><i class="seat-legend-dot available"></i>Available</span><span><i class="seat-legend-dot held"></i>On hold</span><span><i class="seat-legend-dot booked"></i>Booked</span><span><i class="seat-legend-dot selected"></i>Selected</span></div>
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-7"><div class="bus-cabin"><div class="driver-row"><span>FRONT</span><div class="steering">◉</div></div><div id="seatGrid" class="seat-grid" aria-label="Bus seats"></div></div></div>
+            <div class="col-lg-5"><div class="booking-box">
+              <div id="seatSelectionSummary" class="text-secondary">Select an available seat to continue.</div>
+              <button id="holdButton" class="btn btn-teal w-100 mt-3" disabled>Hold selected seat</button>
+              <div id="holdPanel" class="hold-panel d-none mt-3"><div class="d-flex justify-content-between"><span class="fw-semibold">Seat held</span><span id="holdCountdown" class="countdown">15:00</span></div><p id="holdReference" class="small text-secondary mt-1 mb-3"></p><label for="paymentAmount" class="form-label small">Simulated payment amount (PKR)</label><input id="paymentAmount" class="form-control mb-2" inputmode="decimal"><button id="confirmButton" class="btn btn-navy w-100">Confirm &amp; pay</button><p class="small text-secondary mt-2 mb-0">Demo payment only. No external gateway is contacted.</p></div>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="historySection" class="card surface-card mb-5">
+        <div class="card-body p-3 p-lg-4">
+          <div class="section-heading mb-3"><div><p class="eyebrow mb-1">YOUR TRAVEL</p><h2 class="h4 mb-0">Bookings &amp; refunds</h2></div><button id="refreshBookings" class="btn btn-outline-secondary btn-sm">Refresh</button></div>
+          <div id="bookingHistory" class="empty-state">Connect as a passenger and refresh to view your bookings.</div>
+          <div id="bookingPager" class="d-none d-flex justify-content-between align-items-center mt-3"><button id="bookingPrev" class="btn btn-sm btn-outline-secondary">Previous</button><span id="bookingPageLabel" class="small text-secondary"></span><button id="bookingNext" class="btn btn-sm btn-outline-secondary">Next</button></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="adminPage" class="page-section d-none">
+      <div class="page-title-row mb-4"><div><p class="eyebrow mb-1">OPERATIONS CONSOLE</p><h1 class="h2 mb-1">Admin dashboard</h1><p class="text-secondary mb-0">Live operational data from SQL Server and MongoDB.</p></div><button id="refreshAdmin" class="btn btn-teal">Refresh dashboard</button></div>
+      <div class="row g-3 mb-4" id="analyticsCards"><div class="col-12"><div class="loading-card">Connect as an administrator to load live analytics.</div></div></div>
+      <div class="row g-3 mb-4">
+        <div class="col-lg-7"><div class="card surface-card h-100"><div class="card-body p-3 p-lg-4"><div class="section-heading mb-3"><div><p class="eyebrow mb-1">REVENUE BY REGION</p><h2 class="h5 mb-0">Recorded net revenue</h2></div><span class="soft-badge">SQL view</span></div><div class="chart-wrap"><canvas id="revenueChart" aria-label="Revenue by region"></canvas></div><div id="revenueFallback" class="chart-fallback d-none"></div></div></div></div>
+        <div class="col-lg-5"><div class="card surface-card h-100"><div class="card-body p-3 p-lg-4"><div class="section-heading mb-3"><div><p class="eyebrow mb-1">TRIP UTILIZATION</p><h2 class="h5 mb-0">Average occupancy</h2></div><span class="soft-badge">SQL view</span></div><div class="chart-wrap"><canvas id="occupancyChart" aria-label="Average occupancy by region"></canvas></div><div id="occupancyFallback" class="chart-fallback d-none"></div></div></div></div>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-lg-7"><div class="card surface-card h-100"><div class="card-body p-3 p-lg-4"><div class="section-heading mb-3"><div><p class="eyebrow mb-1">REGIONAL DATA</p><h2 class="h5 mb-0">MongoDB cluster health</h2></div><button id="refreshMongo" class="btn btn-sm btn-outline-secondary">Check health</button></div><div id="mongoHealth" class="empty-state">Connect as admin to inspect mongos and regional document counts.</div></div></div></div>
+        <div class="col-lg-5"><div class="card surface-card h-100"><div class="card-body p-3 p-lg-4"><div class="section-heading mb-3"><div><p class="eyebrow mb-1">EVENT DELIVERY</p><h2 class="h5 mb-0">SQL → MongoDB outbox</h2></div><button id="retryOutbox" class="btn btn-sm btn-outline-secondary">Retry pending</button></div><div id="outboxStatus" class="empty-state">Connect as admin to view synchronization status.</div></div></div></div>
+      </div>
+      <div class="card surface-card mb-5"><div class="card-body p-3 p-lg-4"><div class="section-heading flex-wrap mb-3"><div><p class="eyebrow mb-1">FLEET &amp; CUSTOMER OPERATIONS</p><h2 class="h5 mb-0">Manage records</h2></div><div class="d-flex gap-2"><select id="adminTable" class="form-select form-select-sm"><option value="buses">Buses</option><option value="routes">Routes</option><option value="trips">Trips</option><option value="passengers">Passengers</option><option value="bookings">Bookings</option></select><button id="loadAdminTable" class="btn btn-sm btn-outline-secondary">Load</button></div></div><div class="table-responsive"><table class="table align-middle admin-table"><thead id="adminTableHead"></thead><tbody id="adminTableBody"><tr><td class="text-secondary">Select a table to load live records.</td></tr></tbody></table></div><div class="d-flex justify-content-between align-items-center"><button id="adminPrev" class="btn btn-sm btn-outline-secondary">Previous</button><span id="adminPageLabel" class="small text-secondary">Page 1</span><button id="adminNext" class="btn btn-sm btn-outline-secondary">Next</button></div></div></div>
+    </section>
+
+    <section id="labPage" class="page-section d-none">
+      <div class="page-title-row mb-4"><div><p class="eyebrow mb-1">ADVANCED DATABASES</p><h1 class="h2 mb-1">Database lab</h1><p class="text-secondary mb-0">Verified experiment outputs saved by the project team.</p></div><button id="refreshLab" class="btn btn-teal">Load recorded results</button></div>
+      <div class="alert alert-info lab-banner"><strong>Recorded measurements.</strong> These values come from saved Phase 4–8 evidence files. They are historical experiment results, not live measurements.</div>
+      <div id="labContent" class="row g-3"><div class="col-12"><div class="loading-card">Connect as an administrator to view saved lab results.</div></div></div>
+    </section>
+  </main>
+  <footer class="app-footer"><div class="container-xl d-flex flex-column flex-md-row justify-content-between gap-2"><span>SafarLink Express <span class="footer-separator">/</span> Advanced Databases Project</span><span>Logical regions: Lahore · Islamabad · Karachi</span></div></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

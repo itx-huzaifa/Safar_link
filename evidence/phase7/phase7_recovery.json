@@ -1,0 +1,65 @@
+{
+  "transactions_and_checkpoint": [
+    "T1 commit value(1)=10",
+    "T2 commit value(2)=20",
+    "T3 commit value(1)=11",
+    "T4 commit value(2)=22",
+    "CHECKPOINT after T1\u2013T4",
+    "T5 commit value(1)=15",
+    "T6 writes value(2)=999 and remains uncommitted at log-backup boundary",
+    "T7 commits value(1)=115 after captured log backup; excluded from restore"
+  ],
+  "crash_recovery_analysis": {
+    "crash_method": "Simulated by restoring the full backup and captured log with RECOVERY into an isolated database; no SQL Server process/container was killed.",
+    "redo": {
+      "transactions": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "final_values": {
+        "1": 15,
+        "2": 22
+      }
+    },
+    "undo": {
+      "transactions": [
+        "T6"
+      ],
+      "restored_value_2": 22
+    },
+    "not_in_recovery_point": [
+      "T7"
+    ],
+    "observed_source_after_later_commit": {
+      "1": 115,
+      "2": 22
+    },
+    "restored_final_values": [
+      15,
+      22
+    ],
+    "log_rows_restored": 5,
+    "wal_explanation": "WAL requires corresponding log records to be durable before data pages; a violated WAL could lose committed changes or make recovery unable to redo/undo consistently."
+  },
+  "backup_restore": {
+    "full_backup_path": "evidence/phase7/full_backup.bak",
+    "log_backup_path": "evidence/phase7/log_backup.trn",
+    "restore_database": "SafarLinkP7R_2f90043eRestore",
+    "recovery_model": "FULL",
+    "restore_elapsed_ms": 939.565,
+    "RPO_target_minutes": 5,
+    "RTO_target_minutes": 15,
+    "recovery_point": "end of captured log backup",
+    "log_backup_completed_at": "2026-12-14T22:02:44.868087+00:00",
+    "simulated_crash_at": "2026-12-14T22:02:44.885812+00:00",
+    "RPO_observed_seconds": 0.018,
+    "RPO_observed_minutes": 0.0003,
+    "RTO_observed_seconds": 0.94,
+    "rto_target_met": true,
+    "rpo_target_met": true
+  },
+  "source_lab_database": "SafarLinkP7R_2f90043e"
+}

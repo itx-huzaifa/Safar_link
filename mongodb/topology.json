@@ -1,0 +1,42 @@
+{
+  "shards": [
+    {
+      "name": "lahore_rs",
+      "zone": "Lahore",
+      "members": [
+        "lahore1",
+        "lahore2",
+        "lahore3"
+      ],
+      "configServer": true,
+      "shardId": "config"
+    },
+    {
+      "name": "islamabad_rs",
+      "zone": "Islamabad",
+      "members": [
+        "islamabad1",
+        "islamabad2",
+        "islamabad3"
+      ],
+      "configServer": false,
+      "shardId": "islamabad_rs"
+    },
+    {
+      "name": "karachi_rs",
+      "zone": "Karachi",
+      "members": [
+        "karachi1",
+        "karachi2",
+        "karachi3"
+      ],
+      "configServer": false,
+      "shardId": "karachi_rs"
+    }
+  ],
+  "collections": [
+    "Booking_Activity",
+    "Payment_Event",
+    "Passenger_Review"
+  ]
+}

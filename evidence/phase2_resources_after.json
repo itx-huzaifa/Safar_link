@@ -1,0 +1,129 @@
+{
+  "capturedAt": "2026-12-14T18:23:05.905153+00:00",
+  "previouslyRunningUnrelatedContainers": {
+    "trusted-web-redis": {
+      "sameContainerPresent": true,
+      "currentState": "running"
+    },
+    "trusted-web-arangodb": {
+      "sameContainerPresent": true,
+      "currentState": "running"
+    },
+    "trustly-web-mongodb": {
+      "sameContainerPresent": true,
+      "currentState": "running"
+    },
+    "trustly-web-mailpit": {
+      "sameContainerPresent": true,
+      "currentState": "running"
+    },
+    "trusted-web-tor": {
+      "sameContainerPresent": true,
+      "currentState": "running"
+    },
+    "trusted-crawler-celery": {
+      "sameContainerPresent": true,
+      "currentState": "running"
+    },
+    "trusted-crawler-redis": {
+      "sameContainerPresent": true,
+      "currentState": "running"
+    }
+  },
+  "allPreviousVolumesStillPresent": true,
+  "previousVolumeCount": 55,
+  "currentVolumeCount": 65,
+  "hostMemory": {
+    "command": [
+      "free",
+      "-b"
+    ],
+    "exitCode": 0,
+    "output": "               total        used        free      shared  buff/cache   available\nMem:     32785747968 24493281280   394371072 14669697024 23052267520  8292466688\nSwap:     8589930496  5110415360  3479515136\n"
+  },
+  "hostDisk": {
+    "command": [
+      "df",
+      "-B1",
+      "."
+    ],
+    "exitCode": 0,
+    "output": "Filesystem        1B-blocks         Used   Available Use% Mounted on\n/dev/nvme0n1p2 249792131072 214328487936 22700326912  91% /\n"
+  },
+  "docker": {
+    "command": [
+      "docker",
+      "info",
+      "--format",
+      "Server={{.ServerVersion}} CPUs={{.NCPU}} MemoryBytes={{.MemTotal}} Running={{.ContainersRunning}}"
+    ],
+    "exitCode": 0,
+    "output": "Server=29.7.2 CPUs=8 MemoryBytes=16501518336 Running=18\n"
+  },
+  "projectState": {
+    "command": [
+      "docker",
+      "compose",
+      "--project-directory",
+      "/home/fix-it/Documents/Safar_link",
+      "-f",
+      "/home/fix-it/Documents/Safar_link/compose.yaml",
+      "ps"
+    ],
+    "exitCode": 0,
+    "output": "NAME                             IMAGE                                                   COMMAND                  SERVICE      CREATED         STATUS                   PORTS\nsafarlink-express-islamabad1-1   mongo:8.0.16                                            \"bash /opt/safarlink\u2026\"   islamabad1   8 minutes ago   Up 8 minutes (healthy)   27017/tcp\nsafarlink-express-islamabad2-1   mongo:8.0.16                                            \"bash /opt/safarlink\u2026\"   islamabad2   8 minutes ago   Up 8 minutes (healthy)   27017/tcp\nsafarlink-express-islamabad3-1   mongo:8.0.16                                            \"bash /opt/safarlink\u2026\"   islamabad3   8 minutes ago   Up 8 minutes (healthy)   27017/tcp\nsafarlink-express-karachi1-1     mongo:8.0.16                                            \"bash /opt/safarlink\u2026\"   karachi1     8 minutes ago   Up 8 minutes (healthy)   27017/tcp\nsafarlink-express-karachi2-1     mongo:8.0.16                                            \"bash /opt/safarlink\u2026\"   karachi2     8 minutes ago   Up 8 minutes (healthy)   27017/tcp\nsafarlink-express-karachi3-1     mongo:8.0.16                                            \"bash /opt/safarlink\u2026\"   karachi3     8 minutes ago   Up 8 minutes (healthy)   27017/tcp\nsafarlink-express-lahore1-1      mongo:8.0.16                                            \"bash /opt/safarlink\u2026\"   lahore1      8 minutes ago   Up 8 minutes (healthy)   27017/tcp\nsafarlink-express-lahore2-1      mongo:8.0.16                                            \"bash /opt/safarlink\u2026\"   lahore2      8 minutes ago   Up 8 minutes (healthy)   27017/tcp\nsafarlink-express-lahore3-1      mongo:8.0.16                                            \"bash /opt/safarlink\u2026\"   lahore3      8 minutes ago   Up 8 minutes (healthy)   27017/tcp\nsafarlink-express-mongos-1       mongo:8.0.16                                            \"bash /opt/safarlink\u2026\"   mongos       7 minutes ago   Up 7 minutes (healthy)   127.0.0.1:27027->27017/tcp\nsafarlink-express-sqlserver-1    mcr.microsoft.com/mssql/server:2022-CU22-ubuntu-22.04   \"/opt/mssql/bin/laun\u2026\"   sqlserver    8 minutes ago   Up 8 minutes (healthy)   127.0.0.1:1433->1433/tcp\n"
+  },
+  "projectVolumes": {
+    "command": [
+      "docker",
+      "volume",
+      "ls",
+      "--filter",
+      "label=com.docker.compose.project=safarlink-express",
+      "--format",
+      "{{.Name}}"
+    ],
+    "exitCode": 0,
+    "output": "safarlink-express_islamabad1_data\nsafarlink-express_islamabad2_data\nsafarlink-express_islamabad3_data\nsafarlink-express_karachi1_data\nsafarlink-express_karachi2_data\nsafarlink-express_karachi3_data\nsafarlink-express_lahore1_data\nsafarlink-express_lahore2_data\nsafarlink-express_lahore3_data\nsafarlink-express_sqlserver_data\n"
+  },
+  "images": [
+    {
+      "Id": "sha256:4b58ebcb1dc7a7b4e84cd8ce9098d48764ae4478876898ff9551acf2ac4a6a6d",
+      "RepoTags": [
+        "mongo:8.0.16"
+      ],
+      "RepoDigests": [
+        "mongo@sha256:4b58ebcb1dc7a7b4e84cd8ce9098d48764ae4478876898ff9551acf2ac4a6a6d"
+      ],
+      "Size": 298755771,
+      "Architecture": "amd64",
+      "Os": "linux"
+    },
+    {
+      "Id": "sha256:db9a8fe3098b7e8bbde41106bdc7caee942e97124e5fdb71b872ca208de3092d",
+      "RepoTags": [
+        "mcr.microsoft.com/mssql/server:2022-CU22-ubuntu-22.04"
+      ],
+      "RepoDigests": [
+        "mcr.microsoft.com/mssql/server@sha256:db9a8fe3098b7e8bbde41106bdc7caee942e97124e5fdb71b872ca208de3092d"
+      ],
+      "Size": 593161866,
+      "Architecture": "amd64",
+      "Os": "linux"
+    }
+  ],
+  "projectVolumeAllocatedKiB": {
+    "sqlserver": 138104,
+    "lahore1": 207988,
+    "lahore2": 207700,
+    "lahore3": 207724,
+    "islamabad1": 206480,
+    "islamabad2": 206368,
+    "islamabad3": 206368,
+    "karachi1": 206508,
+    "karachi2": 206388,
+    "karachi3": 206376
+  },
+  "projectVolumeAllocatedGiB": 1.907,
+  "volumeMeasurementMethod": "du -sk inside each project data volume; excludes image layers; filesystem allocation snapshot, not dataset size"
+}

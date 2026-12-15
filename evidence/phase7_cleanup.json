@@ -1,0 +1,7 @@
+{
+  "checked_after_final_recovery_run": true,
+  "remaining_phase7_lab_databases": [],
+  "count": 0,
+  "application_database_restored_or_modified": false,
+  "unrelated_containers_or_volumes_changed": false
+}

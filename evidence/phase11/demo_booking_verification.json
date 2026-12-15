@@ -1,0 +1,176 @@
+{
+  "status": "passed",
+  "trip": {
+    "trip_id": 5620,
+    "route_code": "SYN-R01",
+    "route_name": "Lahore to Islamabad service 1",
+    "origin": "Lahore Thokar Niaz Baig",
+    "destination": "Islamabad Faizabad",
+    "region": "Lahore",
+    "departure_utc": "2026-12-16T12:00:00Z",
+    "arrival_utc": "2026-12-16T18:50:00Z",
+    "departure_date": "2026-12-16",
+    "bus_id": 1,
+    "seat_count": 40,
+    "minimum_fare_pkr": "2200.00",
+    "maximum_fare_pkr": "2200.00",
+    "created_by_this_run": false
+  },
+  "booking_flow": {
+    "all_twelve_searches_found_trip": true,
+    "search_checks": [
+      {
+        "trip_id": 5620,
+        "origin": "Lahore Thokar Niaz Baig",
+        "destination": "Islamabad Faizabad",
+        "departure_date": "2026-12-16",
+        "search_status": 200,
+        "trip_found": true
+      },
+      {
+        "trip_id": 5621,
+        "origin": "Islamabad Faizabad",
+        "destination": "Karachi Sohrab Goth",
+        "departure_date": "2026-12-16",
+        "search_status": 200,
+        "trip_found": true
+      },
+      {
+        "trip_id": 5622,
+        "origin": "Karachi Sohrab Goth",
+        "destination": "Lahore Thokar Niaz Baig",
+        "departure_date": "2026-12-17",
+        "search_status": 200,
+        "trip_found": true
+      },
+      {
+        "trip_id": 5623,
+        "origin": "Lahore Band Road",
+        "destination": "Karachi Saddar",
+        "departure_date": "2026-12-17",
+        "search_status": 200,
+        "trip_found": true
+      },
+      {
+        "trip_id": 5624,
+        "origin": "Islamabad I-11",
+        "destination": "Lahore Band Road",
+        "departure_date": "2026-12-18",
+        "search_status": 200,
+        "trip_found": true
+      },
+      {
+        "trip_id": 5625,
+        "origin": "Karachi Saddar",
+        "destination": "Islamabad I-11",
+        "departure_date": "2026-12-18",
+        "search_status": 200,
+        "trip_found": true
+      },
+      {
+        "trip_id": 5626,
+        "origin": "Lahore Kalma Chowk",
+        "destination": "Islamabad G-9",
+        "departure_date": "2026-12-19",
+        "search_status": 200,
+        "trip_found": true
+      },
+      {
+        "trip_id": 5627,
+        "origin": "Islamabad G-9",
+        "destination": "Karachi Cantt",
+        "departure_date": "2026-12-19",
+        "search_status": 200,
+        "trip_found": true
+      },
+      {
+        "trip_id": 5628,
+        "origin": "Karachi Cantt",
+        "destination": "Lahore Kalma Chowk",
+        "departure_date": "2026-12-20",
+        "search_status": 200,
+        "trip_found": true
+      },
+      {
+        "trip_id": 5629,
+        "origin": "Lahore Thokar Niaz Baig",
+        "destination": "Karachi Sohrab Goth",
+        "departure_date": "2026-12-21",
+        "search_status": 200,
+        "trip_found": true
+      },
+      {
+        "trip_id": 5630,
+        "origin": "Islamabad Faizabad",
+        "destination": "Lahore Thokar Niaz Baig",
+        "departure_date": "2026-12-22",
+        "search_status": 200,
+        "trip_found": true
+      },
+      {
+        "trip_id": 5631,
+        "origin": "Karachi Sohrab Goth",
+        "destination": "Islamabad Faizabad",
+        "departure_date": "2026-12-22",
+        "search_status": 200,
+        "trip_found": true
+      }
+    ],
+    "trip_id": 5620,
+    "available_seat": "01",
+    "fare_pkr": "2200.0",
+    "hold_status": 201,
+    "confirm_status": 200,
+    "booking_id": 120523,
+    "booking_visible_in_history": true,
+    "mongo_events": {
+      "booking_activity": 2,
+      "payment_event": 1
+    },
+    "cancel_status": 200,
+    "refund_status": "SUCCEEDED"
+  },
+  "records_before_test": {
+    "sql": {
+      "Passenger": 50000,
+      "Bus": 120,
+      "Terminal": 9,
+      "Route": 15,
+      "Route_Segment": 40,
+      "Trip": 5012,
+      "Trip_Seat": 200480,
+      "Booking": 120000,
+      "Payment": 126000
+    },
+    "sql_total": 501676,
+    "mongo": {
+      "Booking_Activity": 200002,
+      "Payment_Event": 100000,
+      "Passenger_Review": 20000
+    },
+    "mongo_total": 320002,
+    "total": 821678
+  },
+  "records_after_test": {
+    "sql": {
+      "Passenger": 50000,
+      "Bus": 120,
+      "Terminal": 9,
+      "Route": 15,
+      "Route_Segment": 40,
+      "Trip": 5012,
+      "Trip_Seat": 200480,
+      "Booking": 120000,
+      "Payment": 126000
+    },
+    "sql_total": 501676,
+    "mongo": {
+      "Booking_Activity": 200002,
+      "Payment_Event": 100000,
+      "Passenger_Review": 20000
+    },
+    "mongo_total": 320002,
+    "total": 821678
+  },
+  "temporary_booking_removed": true
+}

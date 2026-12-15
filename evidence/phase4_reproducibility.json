@@ -1,0 +1,35 @@
+{
+  "group_number": 3,
+  "all_12_file_hashes_identical": true,
+  "first_generation_seconds": 14.074792865998461,
+  "second_generation_seconds": 18.214390264998656,
+  "sha256": {
+    "Passenger.jsonl": "8a2c7b27f135e75edf9a6eb4c3b1837b1f9fa023cbd7a19ce390b041e43f9708",
+    "Bus.jsonl": "46cb98ccf7743fca626e0486f8015ea628feca46a28bad16e1ace492ae9dd85b",
+    "Terminal.jsonl": "138af6c75fbc2f44964349398fcf1b2a7509f697a6ffac7beeb3c9c55bc7c263",
+    "Route.jsonl": "b3485814e4776c440dadfdc50732a447f37b4b954ef4b902e0aba06ff54212c0",
+    "Route_Segment.jsonl": "077ec3532d5f10ec3f7e4766353059ead30715b006bca3d6c839a480a7e258f5",
+    "Trip.jsonl": "24d1ecd837c4b19e8efcd41e7f763b21c4e7dd2ec668905574190c7ef8aa9851",
+    "Trip_Seat.jsonl": "ee8ddac2d7d8294ad87229b537866b1f616993ee3bebcf1c83c22338777094f3",
+    "Booking.jsonl": "decf71cca48edd81eea4f12c7b25a3aa7361b0b58fdc741b9a4103bb589cf868",
+    "Payment.jsonl": "e6d92597cb65225993e06896959bbec0ee50ff70054ed0ae531a9639c9f1e959",
+    "Booking_Activity.jsonl": "d03b4ebdce62950c3c002a305182b9f07b8e4ed34d4c5e415418a73847fafd60",
+    "Payment_Event.jsonl": "a62c984108b0121bf5a86aef5bde820a8644df456e0f5b52befc80240c503867",
+    "Passenger_Review.jsonl": "55e3bcab37a2376a4718893c7274a1a5ab79d3c81e4abda696e65a3ab0eb9f20"
+  },
+  "artifact_bytes": 208864545,
+  "counts": {
+    "Passenger": 50000,
+    "Bus": 120,
+    "Terminal": 9,
+    "Route": 15,
+    "Route_Segment": 40,
+    "Trip": 5000,
+    "Trip_Seat": 200000,
+    "Booking": 120000,
+    "Payment": 126000,
+    "Booking_Activity": 200000,
+    "Payment_Event": 100000,
+    "Passenger_Review": 20000
+  }
+}

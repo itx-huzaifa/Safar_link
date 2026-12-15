@@ -1,0 +1,1318 @@
+{
+  "captured_at": "2026-12-14T21:03:28.558837+00:00",
+  "timing_scope": "Representative actual UPDATE plans only; excluded from seven-run write medians",
+  "plans": {
+    "unindexed": {
+      "logical_reads": 274,
+      "physical_reads": 0,
+      "cpu_ms": 127,
+      "server_elapsed_ms": 135,
+      "table_io": [
+        {
+          "table": "WriteBooking",
+          "logical_reads": 274,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        }
+      ],
+      "raw_messages": [
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "Table 'WriteBooking'. Scan count 1, logical reads 274, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "\n SQL Server Execution Times:\n   CPU time = 126 ms,  elapsed time = 127 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 1 ms,  elapsed time = 8 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+      ],
+      "client_wall_ms": 252.76533199939877,
+      "result_sets": [
+        {
+          "columns": [
+            "modified_rows"
+          ],
+          "row_count": 1,
+          "sha256": "95de90f8d46656862035af66c4ed52fd2b4d10c0790e3d02b9eaa1f0ab5838e5",
+          "sample": [
+            [
+              20000
+            ]
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "path": "/home/fix-it/Documents/Safar_link/evidence/phase6_experiments/write_tradeoff/update_unindexed.sqlplan",
+          "analysis": {
+            "statements": [
+              {
+                "statement": "UPDATE [qp6].[WriteBooking] set [booking_status] = @1,[confirmed_at] = CONVERT([datetime2](3),@2)  WHERE [booking_id]>=@3 AND [booking_id]<=@4 AND [booking_status]=@5",
+                "estimated_statement_rows": "7495.05",
+                "estimated_subtree_cost": "0.92615",
+                "query_time_stats": {
+                  "ElapsedTime": "126",
+                  "CpuTime": "126"
+                },
+                "operators": [
+                  {
+                    "node_id": 0,
+                    "physical": "Clustered Index Update",
+                    "logical": "Update",
+                    "estimated_rows_per_execution": 7495.05,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 7495.05,
+                    "actual_rows": 20000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.00749505,
+                    "estimated_io_cost": 0.689023,
+                    "estimated_operator_cost": 0.69651805,
+                    "estimated_local_cost_from_subtrees": 0.696518,
+                    "raw_subtree_cost_difference": 0.696518,
+                    "estimated_subtree_cost": 0.92615,
+                    "actual_cpu_ms_sum_threads": 123.0,
+                    "actual_elapsed_ms_max_thread": 123.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[qp6]",
+                        "Table": "[WriteBooking]",
+                        "Index": "[CX_P6_WriteBooking]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20000",
+                        "Batches": "0",
+                        "ActualElapsedms": "123",
+                        "ActualCPUms": "123",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 1,
+                    "physical": "Compute Scalar",
+                    "logical": "Compute Scalar",
+                    "estimated_rows_per_execution": 7495.05,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 7495.05,
+                    "actual_rows": null,
+                    "actual_rows_read": null,
+                    "actual_executions": null,
+                    "estimated_cpu_cost": 0.000749505,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.000749505,
+                    "estimated_local_cost_from_subtrees": 0.004349999999999993,
+                    "raw_subtree_cost_difference": 0.004349999999999993,
+                    "estimated_subtree_cost": 0.229632,
+                    "actual_cpu_ms_sum_threads": null,
+                    "actual_elapsed_ms_max_thread": null,
+                    "objects": [],
+                    "thread_counters": []
+                  },
+                  {
+                    "node_id": 2,
+                    "physical": "Clustered Index Seek",
+                    "logical": "Clustered Index Seek",
+                    "estimated_rows_per_execution": 7495.05,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 7495.05,
+                    "actual_rows": 20000.0,
+                    "actual_rows_read": 20000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.022157,
+                    "estimated_io_cost": 0.203125,
+                    "estimated_operator_cost": 0.225282,
+                    "estimated_local_cost_from_subtrees": 0.225282,
+                    "raw_subtree_cost_difference": 0.225282,
+                    "estimated_subtree_cost": 0.225282,
+                    "actual_cpu_ms_sum_threads": 15.0,
+                    "actual_elapsed_ms_max_thread": 15.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[qp6]",
+                        "Table": "[WriteBooking]",
+                        "Index": "[CX_P6_WriteBooking]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20000",
+                        "Batches": "0",
+                        "ActualElapsedms": "15",
+                        "ActualCPUms": "15",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "274",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "20000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "most_expensive_estimated_operators": [
+                  {
+                    "node_id": 0,
+                    "physical": "Clustered Index Update",
+                    "logical": "Update",
+                    "estimated_rows_per_execution": 7495.05,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 7495.05,
+                    "actual_rows": 20000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.00749505,
+                    "estimated_io_cost": 0.689023,
+                    "estimated_operator_cost": 0.69651805,
+                    "estimated_local_cost_from_subtrees": 0.696518,
+                    "raw_subtree_cost_difference": 0.696518,
+                    "estimated_subtree_cost": 0.92615,
+                    "actual_cpu_ms_sum_threads": 123.0,
+                    "actual_elapsed_ms_max_thread": 123.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[qp6]",
+                        "Table": "[WriteBooking]",
+                        "Index": "[CX_P6_WriteBooking]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20000",
+                        "Batches": "0",
+                        "ActualElapsedms": "123",
+                        "ActualCPUms": "123",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 2,
+                    "physical": "Clustered Index Seek",
+                    "logical": "Clustered Index Seek",
+                    "estimated_rows_per_execution": 7495.05,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 7495.05,
+                    "actual_rows": 20000.0,
+                    "actual_rows_read": 20000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.022157,
+                    "estimated_io_cost": 0.203125,
+                    "estimated_operator_cost": 0.225282,
+                    "estimated_local_cost_from_subtrees": 0.225282,
+                    "raw_subtree_cost_difference": 0.225282,
+                    "estimated_subtree_cost": 0.225282,
+                    "actual_cpu_ms_sum_threads": 15.0,
+                    "actual_elapsed_ms_max_thread": 15.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[qp6]",
+                        "Table": "[WriteBooking]",
+                        "Index": "[CX_P6_WriteBooking]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20000",
+                        "Batches": "0",
+                        "ActualElapsedms": "15",
+                        "ActualCPUms": "15",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "274",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "20000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 1,
+                    "physical": "Compute Scalar",
+                    "logical": "Compute Scalar",
+                    "estimated_rows_per_execution": 7495.05,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 7495.05,
+                    "actual_rows": null,
+                    "actual_rows_read": null,
+                    "actual_executions": null,
+                    "estimated_cpu_cost": 0.000749505,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.000749505,
+                    "estimated_local_cost_from_subtrees": 0.004349999999999993,
+                    "raw_subtree_cost_difference": 0.004349999999999993,
+                    "estimated_subtree_cost": 0.229632,
+                    "actual_cpu_ms_sum_threads": null,
+                    "actual_elapsed_ms_max_thread": null,
+                    "objects": [],
+                    "thread_counters": []
+                  }
+                ],
+                "largest_observed_inclusive_cpu_operators": [
+                  {
+                    "node_id": 0,
+                    "physical": "Clustered Index Update",
+                    "logical": "Update",
+                    "estimated_rows_per_execution": 7495.05,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 7495.05,
+                    "actual_rows": 20000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.00749505,
+                    "estimated_io_cost": 0.689023,
+                    "estimated_operator_cost": 0.69651805,
+                    "estimated_local_cost_from_subtrees": 0.696518,
+                    "raw_subtree_cost_difference": 0.696518,
+                    "estimated_subtree_cost": 0.92615,
+                    "actual_cpu_ms_sum_threads": 123.0,
+                    "actual_elapsed_ms_max_thread": 123.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[qp6]",
+                        "Table": "[WriteBooking]",
+                        "Index": "[CX_P6_WriteBooking]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20000",
+                        "Batches": "0",
+                        "ActualElapsedms": "123",
+                        "ActualCPUms": "123",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 2,
+                    "physical": "Clustered Index Seek",
+                    "logical": "Clustered Index Seek",
+                    "estimated_rows_per_execution": 7495.05,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 7495.05,
+                    "actual_rows": 20000.0,
+                    "actual_rows_read": 20000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.022157,
+                    "estimated_io_cost": 0.203125,
+                    "estimated_operator_cost": 0.225282,
+                    "estimated_local_cost_from_subtrees": 0.225282,
+                    "raw_subtree_cost_difference": 0.225282,
+                    "estimated_subtree_cost": 0.225282,
+                    "actual_cpu_ms_sum_threads": 15.0,
+                    "actual_elapsed_ms_max_thread": 15.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[qp6]",
+                        "Table": "[WriteBooking]",
+                        "Index": "[CX_P6_WriteBooking]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20000",
+                        "Batches": "0",
+                        "ActualElapsedms": "15",
+                        "ActualCPUms": "15",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "274",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "20000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 1,
+                    "physical": "Compute Scalar",
+                    "logical": "Compute Scalar",
+                    "estimated_rows_per_execution": 7495.05,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 7495.05,
+                    "actual_rows": null,
+                    "actual_rows_read": null,
+                    "actual_executions": null,
+                    "estimated_cpu_cost": 0.000749505,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.000749505,
+                    "estimated_local_cost_from_subtrees": 0.004349999999999993,
+                    "raw_subtree_cost_difference": 0.004349999999999993,
+                    "estimated_subtree_cost": 0.229632,
+                    "actual_cpu_ms_sum_threads": null,
+                    "actual_elapsed_ms_max_thread": null,
+                    "objects": [],
+                    "thread_counters": []
+                  }
+                ],
+                "statistics_used": [
+                  {
+                    "LastUpdate": "2026-12-14T21:03:28.54",
+                    "ModificationCount": "0",
+                    "SamplingPercent": "100",
+                    "Statistics": "[CX_P6_WriteBooking]",
+                    "Table": "[WriteBooking]",
+                    "Schema": "[qp6]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T21:03:28.75",
+                    "ModificationCount": "0",
+                    "SamplingPercent": "71.4525",
+                    "Statistics": "[_WA_Sys_00000007_0D7A0286]",
+                    "Table": "[WriteBooking]",
+                    "Schema": "[qp6]",
+                    "Database": "[safarlink]"
+                  }
+                ],
+                "partitions_accessed": [],
+                "warnings": []
+              }
+            ],
+            "interpretation": "Costs are optimizer estimates, not milliseconds. Estimated ranking uses subtree cost minus immediate child subtree costs (negative residuals clamped, raw residual preserved); reported CPU+IO costs are also retained. Runtime node CPU/elapsed can include descendants and are not additive across operators. Actual rows sum threads/all executions; compare estimated total rows as well as per-execution estimates. Null counters mean SQL Server did not instrument that metric/operator, not measured zero."
+          }
+        }
+      ]
+    },
+    "indexed": {
+      "logical_reads": 132657,
+      "physical_reads": 0,
+      "cpu_ms": 344,
+      "server_elapsed_ms": 361,
+      "table_io": [
+        {
+          "table": "WriteBooking",
+          "logical_reads": 132657,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        },
+        {
+          "table": "Worktable",
+          "logical_reads": 0,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        }
+      ],
+      "raw_messages": [
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "SQL Server parse and compile time: \n   CPU time = 208 ms, elapsed time = 208 ms.",
+        "SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "Table 'WriteBooking'. Scan count 1, logical reads 132657, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "\n SQL Server Execution Times:\n   CPU time = 343 ms,  elapsed time = 354 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 1 ms,  elapsed time = 7 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+      ],
+      "client_wall_ms": 574.1408379981294,
+      "result_sets": [
+        {
+          "columns": [
+            "modified_rows"
+          ],
+          "row_count": 1,
+          "sha256": "95de90f8d46656862035af66c4ed52fd2b4d10c0790e3d02b9eaa1f0ab5838e5",
+          "sample": [
+            [
+              20000
+            ]
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "path": "/home/fix-it/Documents/Safar_link/evidence/phase6_experiments/write_tradeoff/update_indexed.sqlplan",
+          "analysis": {
+            "statements": [
+              {
+                "statement": "UPDATE [qp6].[WriteBooking] set [booking_status] = @1,[confirmed_at] = CONVERT([datetime2](3),@2)  WHERE [booking_id]>=@3 AND [booking_id]<=@4 AND [booking_status]=@5",
+                "estimated_statement_rows": "16429",
+                "estimated_subtree_cost": "3.55579",
+                "query_time_stats": {
+                  "ElapsedTime": "351",
+                  "CpuTime": "351"
+                },
+                "operators": [
+                  {
+                    "node_id": 1,
+                    "physical": "Index Update",
+                    "logical": "Update",
+                    "estimated_rows_per_execution": 16429.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 16429.0,
+                    "actual_rows": 40000.0,
+                    "actual_rows_read": 20000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.016429,
+                    "estimated_io_cost": 1.45373,
+                    "estimated_operator_cost": 1.470159,
+                    "estimated_local_cost_from_subtrees": 1.47016,
+                    "raw_subtree_cost_difference": 1.47016,
+                    "estimated_subtree_cost": 3.55579,
+                    "actual_cpu_ms_sum_threads": 346.0,
+                    "actual_elapsed_ms_max_thread": 346.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[qp6]",
+                        "Table": "[WriteBooking]",
+                        "Index": "[IX_P6_Booking_PassengerRecent]",
+                        "IndexKind": "NonClustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "40000",
+                        "Batches": "0",
+                        "ActualElapsedms": "346",
+                        "ActualCPUms": "346",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "124856",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "20000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 3,
+                    "physical": "Sort",
+                    "logical": "Sort",
+                    "estimated_rows_per_execution": 16429.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 16429.0,
+                    "actual_rows": 40000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 1.05612,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 1.0673812999999999,
+                    "estimated_local_cost_from_subtrees": 1.06738,
+                    "raw_subtree_cost_difference": 1.06738,
+                    "estimated_subtree_cost": 2.08563,
+                    "actual_cpu_ms_sum_threads": 187.0,
+                    "actual_elapsed_ms_max_thread": 187.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "40000",
+                        "Batches": "0",
+                        "ActualElapsedms": "187",
+                        "ActualCPUms": "187",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "13464",
+                        "OutputMemoryGrant": "13080",
+                        "UsedMemoryGrant": "5680",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 4,
+                    "physical": "Filter",
+                    "logical": "Filter",
+                    "estimated_rows_per_execution": 16429.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 16429.0,
+                    "actual_rows": 40000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.00624376,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.00624376,
+                    "estimated_local_cost_from_subtrees": 0.006250000000000089,
+                    "raw_subtree_cost_difference": 0.006250000000000089,
+                    "estimated_subtree_cost": 1.01825,
+                    "actual_cpu_ms_sum_threads": 126.0,
+                    "actual_elapsed_ms_max_thread": 126.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "40000",
+                        "Batches": "0",
+                        "ActualElapsedms": "126",
+                        "ActualCPUms": "126",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 5,
+                    "physical": "Split",
+                    "logical": "Split",
+                    "estimated_rows_per_execution": 16431.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 16431.0,
+                    "actual_rows": 40000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0123232,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.0123232,
+                    "estimated_local_cost_from_subtrees": 0.012318000000000051,
+                    "raw_subtree_cost_difference": 0.012318000000000051,
+                    "estimated_subtree_cost": 1.012,
+                    "actual_cpu_ms_sum_threads": 121.0,
+                    "actual_elapsed_ms_max_thread": 121.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "40000",
+                        "Batches": "0",
+                        "ActualElapsedms": "121",
+                        "ActualCPUms": "121",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 6,
+                    "physical": "Clustered Index Update",
+                    "logical": "Update",
+                    "estimated_rows_per_execution": 8215.48,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 8215.48,
+                    "actual_rows": 20000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.00821548,
+                    "estimated_io_cost": 0.754941,
+                    "estimated_operator_cost": 0.76315648,
+                    "estimated_local_cost_from_subtrees": 0.763157,
+                    "raw_subtree_cost_difference": 0.763157,
+                    "estimated_subtree_cost": 0.999682,
+                    "actual_cpu_ms_sum_threads": 119.0,
+                    "actual_elapsed_ms_max_thread": 119.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[qp6]",
+                        "Table": "[WriteBooking]",
+                        "Index": "[CX_P6_WriteBooking]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20000",
+                        "Batches": "0",
+                        "ActualElapsedms": "119",
+                        "ActualCPUms": "119",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 7,
+                    "physical": "Compute Scalar",
+                    "logical": "Compute Scalar",
+                    "estimated_rows_per_execution": 8215.48,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 8215.48,
+                    "actual_rows": 20000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.000821548,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.000821548,
+                    "estimated_local_cost_from_subtrees": 0,
+                    "raw_subtree_cost_difference": 0.0,
+                    "estimated_subtree_cost": 0.236525,
+                    "actual_cpu_ms_sum_threads": 21.0,
+                    "actual_elapsed_ms_max_thread": 21.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20000",
+                        "Batches": "0",
+                        "ActualElapsedms": "21",
+                        "ActualCPUms": "21",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 8,
+                    "physical": "Compute Scalar",
+                    "logical": "Compute Scalar",
+                    "estimated_rows_per_execution": 8215.48,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 8215.48,
+                    "actual_rows": null,
+                    "actual_rows_read": null,
+                    "actual_executions": null,
+                    "estimated_cpu_cost": 0.000821548,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.000821548,
+                    "estimated_local_cost_from_subtrees": 0.0008210000000000162,
+                    "raw_subtree_cost_difference": 0.0008210000000000162,
+                    "estimated_subtree_cost": 0.236525,
+                    "actual_cpu_ms_sum_threads": null,
+                    "actual_elapsed_ms_max_thread": null,
+                    "objects": [],
+                    "thread_counters": []
+                  },
+                  {
+                    "node_id": 9,
+                    "physical": "Compute Scalar",
+                    "logical": "Compute Scalar",
+                    "estimated_rows_per_execution": 8215.48,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 8215.48,
+                    "actual_rows": null,
+                    "actual_rows_read": null,
+                    "actual_executions": null,
+                    "estimated_cpu_cost": 0.000821548,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.000821548,
+                    "estimated_local_cost_from_subtrees": 0.010421999999999987,
+                    "raw_subtree_cost_difference": 0.010421999999999987,
+                    "estimated_subtree_cost": 0.235704,
+                    "actual_cpu_ms_sum_threads": null,
+                    "actual_elapsed_ms_max_thread": null,
+                    "objects": [],
+                    "thread_counters": []
+                  },
+                  {
+                    "node_id": 10,
+                    "physical": "Clustered Index Seek",
+                    "logical": "Clustered Index Seek",
+                    "estimated_rows_per_execution": 8215.48,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 8215.48,
+                    "actual_rows": 20000.0,
+                    "actual_rows_read": 20000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.022157,
+                    "estimated_io_cost": 0.203125,
+                    "estimated_operator_cost": 0.225282,
+                    "estimated_local_cost_from_subtrees": 0.225282,
+                    "raw_subtree_cost_difference": 0.225282,
+                    "estimated_subtree_cost": 0.225282,
+                    "actual_cpu_ms_sum_threads": 18.0,
+                    "actual_elapsed_ms_max_thread": 18.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[qp6]",
+                        "Table": "[WriteBooking]",
+                        "Index": "[CX_P6_WriteBooking]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20000",
+                        "Batches": "0",
+                        "ActualElapsedms": "18",
+                        "ActualCPUms": "18",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "274",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "20000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "most_expensive_estimated_operators": [
+                  {
+                    "node_id": 1,
+                    "physical": "Index Update",
+                    "logical": "Update",
+                    "estimated_rows_per_execution": 16429.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 16429.0,
+                    "actual_rows": 40000.0,
+                    "actual_rows_read": 20000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.016429,
+                    "estimated_io_cost": 1.45373,
+                    "estimated_operator_cost": 1.470159,
+                    "estimated_local_cost_from_subtrees": 1.47016,
+                    "raw_subtree_cost_difference": 1.47016,
+                    "estimated_subtree_cost": 3.55579,
+                    "actual_cpu_ms_sum_threads": 346.0,
+                    "actual_elapsed_ms_max_thread": 346.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[qp6]",
+                        "Table": "[WriteBooking]",
+                        "Index": "[IX_P6_Booking_PassengerRecent]",
+                        "IndexKind": "NonClustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "40000",
+                        "Batches": "0",
+                        "ActualElapsedms": "346",
+                        "ActualCPUms": "346",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "124856",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "20000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 3,
+                    "physical": "Sort",
+                    "logical": "Sort",
+                    "estimated_rows_per_execution": 16429.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 16429.0,
+                    "actual_rows": 40000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 1.05612,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 1.0673812999999999,
+                    "estimated_local_cost_from_subtrees": 1.06738,
+                    "raw_subtree_cost_difference": 1.06738,
+                    "estimated_subtree_cost": 2.08563,
+                    "actual_cpu_ms_sum_threads": 187.0,
+                    "actual_elapsed_ms_max_thread": 187.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "40000",
+                        "Batches": "0",
+                        "ActualElapsedms": "187",
+                        "ActualCPUms": "187",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "13464",
+                        "OutputMemoryGrant": "13080",
+                        "UsedMemoryGrant": "5680",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 6,
+                    "physical": "Clustered Index Update",
+                    "logical": "Update",
+                    "estimated_rows_per_execution": 8215.48,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 8215.48,
+                    "actual_rows": 20000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.00821548,
+                    "estimated_io_cost": 0.754941,
+                    "estimated_operator_cost": 0.76315648,
+                    "estimated_local_cost_from_subtrees": 0.763157,
+                    "raw_subtree_cost_difference": 0.763157,
+                    "estimated_subtree_cost": 0.999682,
+                    "actual_cpu_ms_sum_threads": 119.0,
+                    "actual_elapsed_ms_max_thread": 119.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[qp6]",
+                        "Table": "[WriteBooking]",
+                        "Index": "[CX_P6_WriteBooking]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20000",
+                        "Batches": "0",
+                        "ActualElapsedms": "119",
+                        "ActualCPUms": "119",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 10,
+                    "physical": "Clustered Index Seek",
+                    "logical": "Clustered Index Seek",
+                    "estimated_rows_per_execution": 8215.48,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 8215.48,
+                    "actual_rows": 20000.0,
+                    "actual_rows_read": 20000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.022157,
+                    "estimated_io_cost": 0.203125,
+                    "estimated_operator_cost": 0.225282,
+                    "estimated_local_cost_from_subtrees": 0.225282,
+                    "raw_subtree_cost_difference": 0.225282,
+                    "estimated_subtree_cost": 0.225282,
+                    "actual_cpu_ms_sum_threads": 18.0,
+                    "actual_elapsed_ms_max_thread": 18.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[qp6]",
+                        "Table": "[WriteBooking]",
+                        "Index": "[CX_P6_WriteBooking]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20000",
+                        "Batches": "0",
+                        "ActualElapsedms": "18",
+                        "ActualCPUms": "18",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "274",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "20000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 5,
+                    "physical": "Split",
+                    "logical": "Split",
+                    "estimated_rows_per_execution": 16431.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 16431.0,
+                    "actual_rows": 40000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0123232,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.0123232,
+                    "estimated_local_cost_from_subtrees": 0.012318000000000051,
+                    "raw_subtree_cost_difference": 0.012318000000000051,
+                    "estimated_subtree_cost": 1.012,
+                    "actual_cpu_ms_sum_threads": 121.0,
+                    "actual_elapsed_ms_max_thread": 121.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "40000",
+                        "Batches": "0",
+                        "ActualElapsedms": "121",
+                        "ActualCPUms": "121",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "largest_observed_inclusive_cpu_operators": [
+                  {
+                    "node_id": 1,
+                    "physical": "Index Update",
+                    "logical": "Update",
+                    "estimated_rows_per_execution": 16429.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 16429.0,
+                    "actual_rows": 40000.0,
+                    "actual_rows_read": 20000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.016429,
+                    "estimated_io_cost": 1.45373,
+                    "estimated_operator_cost": 1.470159,
+                    "estimated_local_cost_from_subtrees": 1.47016,
+                    "raw_subtree_cost_difference": 1.47016,
+                    "estimated_subtree_cost": 3.55579,
+                    "actual_cpu_ms_sum_threads": 346.0,
+                    "actual_elapsed_ms_max_thread": 346.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[qp6]",
+                        "Table": "[WriteBooking]",
+                        "Index": "[IX_P6_Booking_PassengerRecent]",
+                        "IndexKind": "NonClustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "40000",
+                        "Batches": "0",
+                        "ActualElapsedms": "346",
+                        "ActualCPUms": "346",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "124856",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "20000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 3,
+                    "physical": "Sort",
+                    "logical": "Sort",
+                    "estimated_rows_per_execution": 16429.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 16429.0,
+                    "actual_rows": 40000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 1.05612,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 1.0673812999999999,
+                    "estimated_local_cost_from_subtrees": 1.06738,
+                    "raw_subtree_cost_difference": 1.06738,
+                    "estimated_subtree_cost": 2.08563,
+                    "actual_cpu_ms_sum_threads": 187.0,
+                    "actual_elapsed_ms_max_thread": 187.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "40000",
+                        "Batches": "0",
+                        "ActualElapsedms": "187",
+                        "ActualCPUms": "187",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "13464",
+                        "OutputMemoryGrant": "13080",
+                        "UsedMemoryGrant": "5680",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 4,
+                    "physical": "Filter",
+                    "logical": "Filter",
+                    "estimated_rows_per_execution": 16429.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 16429.0,
+                    "actual_rows": 40000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.00624376,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.00624376,
+                    "estimated_local_cost_from_subtrees": 0.006250000000000089,
+                    "raw_subtree_cost_difference": 0.006250000000000089,
+                    "estimated_subtree_cost": 1.01825,
+                    "actual_cpu_ms_sum_threads": 126.0,
+                    "actual_elapsed_ms_max_thread": 126.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "40000",
+                        "Batches": "0",
+                        "ActualElapsedms": "126",
+                        "ActualCPUms": "126",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 5,
+                    "physical": "Split",
+                    "logical": "Split",
+                    "estimated_rows_per_execution": 16431.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 16431.0,
+                    "actual_rows": 40000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0123232,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.0123232,
+                    "estimated_local_cost_from_subtrees": 0.012318000000000051,
+                    "raw_subtree_cost_difference": 0.012318000000000051,
+                    "estimated_subtree_cost": 1.012,
+                    "actual_cpu_ms_sum_threads": 121.0,
+                    "actual_elapsed_ms_max_thread": 121.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "40000",
+                        "Batches": "0",
+                        "ActualElapsedms": "121",
+                        "ActualCPUms": "121",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 6,
+                    "physical": "Clustered Index Update",
+                    "logical": "Update",
+                    "estimated_rows_per_execution": 8215.48,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 8215.48,
+                    "actual_rows": 20000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.00821548,
+                    "estimated_io_cost": 0.754941,
+                    "estimated_operator_cost": 0.76315648,
+                    "estimated_local_cost_from_subtrees": 0.763157,
+                    "raw_subtree_cost_difference": 0.763157,
+                    "estimated_subtree_cost": 0.999682,
+                    "actual_cpu_ms_sum_threads": 119.0,
+                    "actual_elapsed_ms_max_thread": 119.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[qp6]",
+                        "Table": "[WriteBooking]",
+                        "Index": "[CX_P6_WriteBooking]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "20000",
+                        "Batches": "0",
+                        "ActualElapsedms": "119",
+                        "ActualCPUms": "119",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "statistics_used": [
+                  {
+                    "LastUpdate": "2026-12-14T21:03:28.54",
+                    "ModificationCount": "0",
+                    "SamplingPercent": "100",
+                    "Statistics": "[CX_P6_WriteBooking]",
+                    "Table": "[WriteBooking]",
+                    "Schema": "[qp6]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T21:03:29.52",
+                    "ModificationCount": "0",
+                    "SamplingPercent": "69.8975",
+                    "Statistics": "[_WA_Sys_00000007_0D7A0286]",
+                    "Table": "[WriteBooking]",
+                    "Schema": "[qp6]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T21:03:29.61",
+                    "ModificationCount": "0",
+                    "SamplingPercent": "69.8975",
+                    "Statistics": "[_WA_Sys_0000000A_0D7A0286]",
+                    "Table": "[WriteBooking]",
+                    "Schema": "[qp6]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T21:03:29.39",
+                    "ModificationCount": "0",
+                    "SamplingPercent": "100",
+                    "Statistics": "[IX_P6_Booking_PassengerRecent]",
+                    "Table": "[WriteBooking]",
+                    "Schema": "[qp6]",
+                    "Database": "[safarlink]"
+                  }
+                ],
+                "partitions_accessed": [],
+                "warnings": []
+              }
+            ],
+            "interpretation": "Costs are optimizer estimates, not milliseconds. Estimated ranking uses subtree cost minus immediate child subtree costs (negative residuals clamped, raw residual preserved); reported CPU+IO costs are also retained. Runtime node CPU/elapsed can include descendants and are not additive across operators. Actual rows sum threads/all executions; compare estimated total rows as well as per-execution estimates. Null counters mean SQL Server did not instrument that metric/operator, not measured zero."
+          }
+        }
+      ]
+    }
+  }
+}

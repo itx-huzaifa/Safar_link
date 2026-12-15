@@ -1,0 +1,153 @@
+Phase 2 code/configuration validation at 2026-12-14T17:37:29.790252+00:00
+Runs outside the restricted sandbox because Phase 1 TestClient timed out inside it.
+Registry manifests for mongo:8.0.16 and mcr.microsoft.com/mssql/server:2022-CU22-ubuntu-22.04 were successfully inspected; both support Linux amd64. Images have not yet been pulled.
+
+$ .venv/bin/python --version
+Python 3.14.4
+Exit code: 0
+
+$ .venv/bin/python -m pip --no-cache-dir freeze
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+dnspython==2.9.2
+fastapi==0.168.0
+h11==0.16.0
+httpcore2==2.18.1
+httpx2==2.18.1
+idna==3.22
+iniconfig==2.3.1
+opentelemetry-api==1.46.1
+packaging==26.4
+pluggy==1.7.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+Pygments==2.21.0
+pymongo==4.20.3
+pymssql==2.4.8
+pytest==9.2.0
+python-dotenv==1.2.4
+starlette==1.10.0
+truststore==0.10.5
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+uvicorn==0.57.0
+Exit code: 0
+
+$ docker compose config --quiet
+Exit code: 0
+
+$ docker compose config --services
+config1
+islamabad1
+islamabad2
+islamabad3
+karachi1
+lahore3
+config2
+config3
+mongos
+sqlserver
+karachi2
+karachi3
+lahore1
+lahore2
+Exit code: 0
+
+$ bash -n mongodb/start.sh
+Exit code: 0
+
+$ node --check mongodb/configure-sharding.js
+Exit code: 0
+
+$ node --check mongodb/create-admin.js
+Exit code: 0
+
+$ node --check mongodb/init-replica.js
+Exit code: 0
+
+$ node --check mongodb/verify-cluster.js
+Exit code: 0
+
+$ node --check mongodb/verify-replica.js
+Exit code: 0
+
+$ .venv/bin/python -m pytest -q tests
+....                                                                     [100%]
+4 passed in 0.35s
+Exit code: 0
+
+$ .venv/bin/python -m pip --no-cache-dir check
+No broken requirements found.
+Exit code: 0
+
+$ git diff --check
+Exit code: 0
+
+The initial extra architecture-check wrapper stopped because Compose serializes mem_limit as strings. No application test failed. The corrected checker converts them to integers.
+
+Sanitized Compose architecture assertions: PASSED
+14 services; 3 regional shards x 3 members; 3 separate config members; 1 mongos; 1 SQL Server.
+13 named volumes; 8.875 GiB configured memory ceilings; only loopback router/SQL host ports.
+Expanded configuration was held in memory and not logged.
+
+$ .venv/bin/python -m scripts.start_infrastructure --check-only
+{
+  "dockerCPUs": 8,
+  "dockerMemoryGiB": 7.388,
+  "unrelatedContainerMemoryGiB": 3.2,
+  "configuredClusterMemoryCeilingGiB": 8.875,
+  "requiredDockerMemoryGiBIncludingHeadroom": 13.075,
+  "workspaceFreeDiskGiB": 21.242,
+  "capacitySufficient": false,
+  "note": "Ceilings and headroom are planning budgets, not measured cluster consumption"
+}
+Infrastructure setup stopped: Insufficient capacity: increase Docker memory or use a sufficiently provisioned Docker host; no services were started
+Exit code: 1
+Resource check rejected startup. No database images were pulled and no project containers were started. Live cluster verification has not been run.
+
+Final checks after deriving budgets from Compose and reducing liveness-probe overhead: 2026-12-14T17:42:04.221677+00:00
+
+$ docker compose config --quiet
+Exit code: 0
+
+$ node --check mongodb/create-admin.js
+Exit code: 0
+
+$ node --check mongodb/verify-cluster.js
+Exit code: 0
+
+$ .venv/bin/python -m pytest -q tests
+....                                                                     [100%]
+4 passed in 0.34s
+Exit code: 0
+
+$ .venv/bin/python -m pip --no-cache-dir check
+No broken requirements found.
+Exit code: 0
+
+$ .venv/bin/python -m scripts.start_infrastructure --check-only
+{
+  "dockerCPUs": 8,
+  "dockerMemoryGiB": 7.388,
+  "unrelatedContainerMemoryGiB": 3.199,
+  "configuredClusterMemoryCeilingGiB": 8.875,
+  "requiredDockerMemoryGiBIncludingHeadroom": 13.074,
+  "workspaceFreeDiskGiB": 21.233,
+  "capacitySufficient": false,
+  "note": "Ceilings and headroom are planning budgets, not measured cluster consumption"
+}
+Infrastructure setup stopped: Insufficient capacity: increase Docker memory or use a sufficiently provisioned Docker host; no services were started
+Exit code: 1
+
+$ docker ps -a --filter label=com.docker.compose.project=safarlink-express --format '{{.Names}}'
+Exit code: 0
+
+$ docker volume ls --filter label=com.docker.compose.project=safarlink-express --format '{{.Name}}'
+Exit code: 0
+
+$ git diff --check
+Exit code: 0
+
+Credential scan: PASSED for 36 Git-visible files. .env is ignored and mode 0600; no credential values were displayed.

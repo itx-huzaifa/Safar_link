@@ -1,0 +1,18 @@
+{
+  "captured_at": "2026-12-14T19:49:16.408426+00:00",
+  "mode": "idempotent replay on existing persistent initialized cluster, cached images; not a clean-volume timing",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m scripts.start_infrastructure",
+      "seconds": 9.630983708993881,
+      "return_code": 0,
+      "stdout": "{\n  \"dockerCPUs\": 8,\n  \"dockerMemoryGiB\": 15.368,\n  \"unrelatedContainerMemoryGiB\": 3.428,\n  \"configuredClusterMemoryCeilingGiB\": 7.375,\n  \"requiredDockerMemoryGiBIncludingHeadroom\": 11.803,\n  \"workspaceFreeDiskGiB\": 20.624,\n  \"capacitySufficient\": true,\n  \"note\": \"Ceilings and headroom are planning budgets, not measured cluster consumption\",\n  \"hostMemoryGiB\": 30.534,\n  \"hostAvailableMemoryGiB\": 5.136\n}\nPulling the two pinned database images...\nInitialized lahore_rs\nInitialized islamabad_rs\nInitialized karachi_rs\n{\n  \"configShardMechanism\": \"transitionFromDedicatedConfigServer\",\n  \"transitionApplied\": false,\n  \"configShardId\": \"config\",\n  \"configShardRegion\": \"Lahore\",\n  \"shardsRegistered\": 3,\n  \"zonesConfigured\": 3,\n  \"reservedZoneRanges\": 9\n}\nStartup finished. Run python -m scripts.verify_infrastructure for validation.\n"
+    },
+    {
+      "command": ".venv/bin/python -m scripts.initialize_schema",
+      "seconds": 0.7431805150117725,
+      "return_code": 0,
+      "stdout": "{\n  \"sqlserver\": {\n    \"database\": \"safarlink\",\n    \"tables\": [\n      \"Booking\",\n      \"Bus\",\n      \"Passenger\",\n      \"Payment\",\n      \"Route\",\n      \"Route_Segment\",\n      \"Terminal\",\n      \"Trip\",\n      \"Trip_Seat\"\n    ],\n    \"mode\": \"create missing objects only; no drop/truncate/reset\"\n  },\n  \"mongodb\": {\n    \"database\": \"safarlink\",\n    \"collections\": [\n      \"Booking_Activity\",\n      \"Payment_Event\",\n      \"Passenger_Review\"\n    ],\n    \"shardKey\": {\n      \"region\": 1,\n      \"_id\": 1\n    },\n    \"zones\": {\n      \"Lahore\": \"config\",\n      \"Islamabad\": \"islamabad_rs\",\n      \"Karachi\": \"karachi_rs\"\n    },\n    \"legacyNamespacePolicy\": \"Earlier metadata and unrelated collections are left unchanged\"\n  },\n  \"status\": \"passed\"\n}\n"
+    }
+  ]
+}

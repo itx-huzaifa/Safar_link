@@ -1,0 +1,195 @@
+Phase 2 environment inspection at 2026-12-14T17:37:26.588790+00:00
+All listed pre-existing services belong to other projects.
+No environment variables or Docker configuration secrets are captured.
+
+$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+Exit code: 0
+
+$ uname -m
+x86_64
+Exit code: 0
+
+$ nproc
+8
+Exit code: 0
+
+$ lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  8
+On-line CPU(s) list:                     0-7
+Vendor ID:                               GenuineIntel
+Model name:                              11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+CPU family:                              6
+Model:                                   140
+Thread(s) per core:                      2
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                1
+CPU(s) scaling MHz:                      30%
+CPU max MHz:                             4200.0000
+CPU min MHz:                             400.0000
+BogoMIPS:                                4838.40
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l2 cdp_l2 ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b fsrm avx512_vp2intersect md_clear ibt flush_l1d arch_capabilities
+Virtualization:                          VT-x
+L1d cache:                               192 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                5 MiB (4 instances)
+L3 cache:                                8 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-7
+Vulnerability Gather data sampling:      Vulnerable
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+Exit code: 0
+
+$ free -b
+               total        used        free      shared  buff/cache   available
+Mem:     32785747968 21946982400   657817600 10384506880 21142200320 10838765568
+Swap:     8589930496  3397623808  5192306688
+Exit code: 0
+
+$ df -B1 .
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/nvme0n1p2 249792131072 214226300928 22802513920  91% /
+Exit code: 0
+
+$ ss -ltn
+State  Recv-Q Send-Q      Local Address:Port  Peer Address:Port
+LISTEN 0      100               0.0.0.0:25         0.0.0.0:*   
+LISTEN 0      4096              0.0.0.0:50891      0.0.0.0:*   
+LISTEN 0      128             127.0.0.1:33617      0.0.0.0:*   
+LISTEN 0      4096            127.0.0.1:631        0.0.0.0:*   
+LISTEN 0      4096            127.0.0.1:34643      0.0.0.0:*   
+LISTEN 0      4096            127.0.0.1:1025       0.0.0.0:*   
+LISTEN 0      511             127.0.0.1:6379       0.0.0.0:*   
+LISTEN 0      4096            127.0.0.1:8080       0.0.0.0:*   
+LISTEN 1      2048            127.0.0.1:8000       0.0.0.0:*   
+LISTEN 0      4096            127.0.0.1:8025       0.0.0.0:*   
+LISTEN 0      511             127.0.0.1:4200       0.0.0.0:*   
+LISTEN 0      128             127.0.0.1:38427      0.0.0.0:*   
+LISTEN 0      511             127.0.0.1:43685      0.0.0.0:*   
+LISTEN 0      10                0.0.0.0:57621      0.0.0.0:*   
+LISTEN 0      4096            127.0.0.1:27020      0.0.0.0:*   
+LISTEN 0      4096            127.0.0.1:27017      0.0.0.0:*   
+LISTEN 0      4096            127.0.0.1:11434      0.0.0.0:*   
+LISTEN 0      4096            127.0.0.1:9050       0.0.0.0:*   
+LISTEN 0      4096           127.0.0.54:53         0.0.0.0:*   
+LISTEN 0      128             127.0.0.1:41381      0.0.0.0:*   
+LISTEN 0      4096            127.0.0.1:8529       0.0.0.0:*   
+LISTEN 0      4096            127.0.0.1:8443       0.0.0.0:*   
+LISTEN 0      128             127.0.0.1:42781      0.0.0.0:*   
+LISTEN 0      4096            127.0.0.1:9400       0.0.0.0:*   
+LISTEN 0      4096            127.0.0.1:45649      0.0.0.0:*   
+LISTEN 0      4096        127.0.0.53%lo:53         0.0.0.0:*   
+LISTEN 0      1024            127.0.0.1:30000      0.0.0.0:*   
+LISTEN 0      4096            127.0.0.1:46091      0.0.0.0:*   
+LISTEN 0      100                  [::]:25            [::]:*   
+LISTEN 0      511    [::ffff:127.0.0.1]:35521            *:*   
+LISTEN 0      4096                [::1]:631           [::]:*   
+LISTEN 0      511                 [::1]:6379          [::]:*   
+LISTEN 0      4096   [::ffff:127.0.0.1]:20581            *:*   
+LISTEN 0      4096   [::ffff:127.0.0.1]:43221            *:*   
+LISTEN 0      4096   [::ffff:127.0.0.1]:63342            *:*   
+LISTEN 0      50     [::ffff:127.0.0.1]:30001            *:*   
+Exit code: 0
+
+$ docker --version
+Docker version 29.9.3, build 5457199
+Exit code: 0
+
+$ docker compose version
+Docker Compose version v5.5.1
+Exit code: 0
+
+$ docker info --format 'Server={{.ServerVersion}} OS={{.OperatingSystem}} Architecture={{.Architecture}} CPUs={{.NCPU}} MemoryBytes={{.MemTotal}} Root={{.DockerRootDir}} Running={{.ContainersRunning}}'
+Server=29.7.2 OS=Docker Desktop Architecture=x86_64 CPUs=8 MemoryBytes=7932567552 Root=/var/lib/docker Running=9
+Exit code: 0
+
+$ docker ps -a --format 'table {{.Names}}	{{.Image}}	{{.Status}}	{{.Ports}}'
+NAMES                             IMAGE                                                  STATUS                      PORTS
+trusted-web-main                  trusted-search-web                                     Up 7 hours (healthy)        8070/tcp
+trusted-web-redis                 redis:7.4.0                                            Up 7 hours (healthy)        6379/tcp
+trusted-search-documentation-1    5e4b16bad4d9                                           Up 9 hours (healthy)        80/tcp
+trusted-web-arangodb              arangodb:3.11                                          Up 23 hours (healthy)       127.0.0.1:8529->8529/tcp
+trusted-web-nginx                 fholzer/nginx-brotli:latest                            Up 5 days (healthy)         127.0.0.1:8080->8080/tcp, 127.0.0.1:8443->8443/tcp
+trustly-web-mongodb               mongo:7.0                                              Up 5 days (healthy)         127.0.0.1:27020->27017/tcp
+trusted-web-elastic               docker.elastic.co/elasticsearch/elasticsearch:8.19.2   Up 5 days (healthy)         127.0.0.1:9400->9400/tcp
+trustly-web-mailpit               axllent/mailpit:latest                                 Up 5 days (healthy)         127.0.0.1:1025->1025/tcp, 127.0.0.1:8025->8025/tcp
+trusted-web-tor                   d4f3c0b97523                                           Up 5 days                   
+trusted-crawler-interface-nginx   nginx:1.27-alpine                                      Exited (0) 3 weeks ago      
+trusted-crawler-interface-web     0baa95ac6ae4                                           Exited (0) 3 weeks ago      
+claimora-postgres-1               postgres:17-alpine                                     Exited (0) 23 hours ago     
+trusted-crawler_tor_instace_1     trusted-crawler-tor:local                              Exited (0) 3 weeks ago      
+trusted-crawler_tor_instace_8     trusted-crawler-tor:local                              Exited (0) 3 weeks ago      
+trusted-crawler_tor_instace_6     trusted-crawler-tor:local                              Exited (0) 3 weeks ago      
+trusted-crawler_tor_instace_4     trusted-crawler-tor:local                              Exited (0) 3 weeks ago      
+trusted-crawler_tor_instace_5     trusted-crawler-tor:local                              Exited (0) 3 weeks ago      
+trusted-crawler_tor_instace_7     trusted-crawler-tor:local                              Exited (0) 3 weeks ago      
+trusted-crawler_tor_instace_9     trusted-crawler-tor:local                              Exited (0) 3 weeks ago      
+trusted-crawler_tor_instace_3     trusted-crawler-tor:local                              Exited (0) 3 weeks ago      
+trusted-crawler_tor_instace_10    trusted-crawler-tor:local                              Exited (0) 3 weeks ago      
+trusted-crawler_tor_instace_2     trusted-crawler-tor:local                              Exited (139) 3 weeks ago    
+trusted-crawler-celery            trusted-crawler-celery_worker                          Exited (137) 23 hours ago   
+trusted-crawler-redis             redis:7.4.0                                            Exited (0) 23 hours ago     
+trusted-crawler-flaresolverr      ghcr.io/flaresolverr/flaresolverr:latest               Exited (143) 3 weeks ago    
+trusted-crawler-i2p               geti2p/i2p:latest                                      Exited (143) 3 weeks ago    
+orion-mail-postfix                orion-mail-postfix                                     Exited (0) 2 months ago     
+orion-mail-web                    orion-mail-web                                         Exited (255) 2 months ago   127.0.0.1:8000->8000/tcp
+orion-mail-rspamd                 rspamd/rspamd:3.11.1                                   Exited (0) 2 months ago     
+orion-mail-redis                  redis:7.4-alpine                                       Exited (0) 2 months ago     
+orion-mail-mongodb                mongo:7.0                                              Exited (0) 2 months ago     
+orion-mail-clamav                 clamav/clamav:1.4                                      Exited (143) 2 months ago   
+Exit code: 0
+
+$ docker stats --no-stream --format '{{json .}}'
+{"BlockIO":"35.3MB / 98.3kB","CPUPerc":"18.57%","Container":"b8a1626346459fd83a56df1fddeb08b86ef559ce50440031f6496b42b4f490de","ID":"b8a162634645","MemPerc":"6.17%","MemUsage":"467.1MiB / 7.388GiB","Name":"trusted-web-main","NetIO":"445MB / 544MB","PIDs":"27"}
+{"BlockIO":"10MB / 32.8kB","CPUPerc":"0.64%","Container":"6dbb45de0a0836d74b3fc957b1cc84798bb40f82ce196d4921cf9789df5cd978","ID":"6dbb45de0a08","MemPerc":"3.76%","MemUsage":"19.25MiB / 512MiB","Name":"trusted-web-redis","NetIO":"7.82MB / 4.73MB","PIDs":"6"}
+{"BlockIO":"2.8MB / 12.3kB","CPUPerc":"7.19%","Container":"ff318383a4758e6a4e3971244a61eeccaba19629789f3b5d212a3ea082fa426e","ID":"ff318383a475","MemPerc":"0.12%","MemUsage":"8.715MiB / 7.388GiB","Name":"trusted-search-documentation-1","NetIO":"4.02kB / 126B","PIDs":"9"}
+{"BlockIO":"118MB / 78.9MB","CPUPerc":"8.43%","Container":"d107a81e42471e74697d9e9d60c10c78fe7f3e221a7435a7159d7a6377619d01","ID":"d107a81e4247","MemPerc":"4.13%","MemUsage":"312.2MiB / 7.388GiB","Name":"trusted-web-arangodb","NetIO":"772kB / 1.03MB","PIDs":"63"}
+{"BlockIO":"8.04MB / 4.1kB","CPUPerc":"0.00%","Container":"086b8bdd43d37dc6de3685f64f877af18298f60a5f7865befd5d42588612b801","ID":"086b8bdd43d3","MemPerc":"0.26%","MemUsage":"19.61MiB / 7.388GiB","Name":"trusted-web-nginx","NetIO":"847MB / 1.13GB","PIDs":"9"}
+{"BlockIO":"397MB / 439MB","CPUPerc":"0.72%","Container":"89ddc33f1606c68a5c7e8e56405a3db7fb8330b55d0e733f2efab0fe62606aad","ID":"89ddc33f1606","MemPerc":"38.38%","MemUsage":"196.5MiB / 512MiB","Name":"trustly-web-mongodb","NetIO":"41.5MB / 66.3MB","PIDs":"45"}
+{"BlockIO":"491MB / 214GB","CPUPerc":"0.99%","Container":"e4b34b305d23aa4f4c1ae15ab523684626fcd93721000fc97ee5fadbb0b0d59b","ID":"e4b34b305d23","MemPerc":"43.46%","MemUsage":"2.173GiB / 5GiB","Name":"trusted-web-elastic","NetIO":"88.2GB / 79.6GB","PIDs":"141"}
+{"BlockIO":"32.3MB / 664kB","CPUPerc":"0.00%","Container":"46a6ccefde1b4699ecb8bede8b983e2818b4c1b4f2b4a074a459f101495d6063","ID":"46a6ccefde1b","MemPerc":"0.29%","MemUsage":"21.61MiB / 7.388GiB","Name":"trustly-web-mailpit","NetIO":"11.1kB / 126B","PIDs":"13"}
+{"BlockIO":"11.2MB / 4.1kB","CPUPerc":"0.00%","Container":"564c175ba23ad7af78a0c8f08c7722fae4948af9cbf586911d89541d386b7825","ID":"564c175ba23a","MemPerc":"0.08%","MemUsage":"5.711MiB / 7.388GiB","Name":"trusted-web-tor","NetIO":"970kB / 686kB","PIDs":"10"}
+Exit code: 0
+
+$ docker system df
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          26        21        15.21GB   1.769GB (11%)
+Containers      32        9         123.5MB   60.26MB (48%)
+Local Volumes   55        28        1.709GB   351.1MB (20%)
+Build Cache     217       0         25.81GB   21.32GB
+Exit code: 0
+

@@ -1,0 +1,58 @@
+Phase 4 primary commands actually executed from /home/fix-it/Documents/Safar_link.
+Read-only file inspections and Python catalog/diagnostic snippets accompanied these commands.
+Group number 3 was supplied by the user before any target generation.
+
+git status --short
+git branch --show-current
+git rev-parse HEAD
+docker compose ps --format json
+free -b
+df -B1 .
+.venv/bin/python -m pip install --no-cache-dir Faker
+.venv/bin/python -m data_generation.generate --group-number 3
+.venv/bin/python -m scripts.verify_infrastructure --output evidence/phase4_infrastructure_before.json
+.venv/bin/python -m data_generation.measure --output evidence/phase4_resources_before.json
+.venv/bin/python -m data_generation.load --evidence evidence/phase4_load.json
+.venv/bin/python -m compileall -q data_generation backend/app
+.venv/bin/python -m data_generation.generate --group-number 3 --output data_generation/output/reproducibility
+.venv/bin/python -m pytest -q tests/test_dataset.py
+.venv/bin/python -m data_generation.measure --output evidence/phase4_resources_during_load.json
+.venv/bin/python -m data_generation.measure --output evidence/phase4_resources_after_load.json
+.venv/bin/python -m data_generation.verify --output evidence/phase4_verification.json
+
+The first verification returned OperationalError: database-wide DBCC collation error 446.
+Read-only diagnostic Python snippets ran CHECKS from data_generation/verify.py,
+then database-wide DBCC, then four individually scoped constraints.
+After correcting verification to use all 46 individually scoped constraints,
+the full verification command above succeeded. The failed attempt is retained.
+
+SAFARLINK_INTEGRATION=1 .venv/bin/python -m pytest -q --junitxml=evidence/phase4_tests.xml
+.venv/bin/python -m pytest -q
+.venv/bin/python -m scripts.start_infrastructure
+.venv/bin/python -m scripts.initialize_schema
+
+The previous two commands were timed with subprocess.run/perf_counter in a
+Python wrapper, saved to phase4_initialization_replay.json. Existing services,
+volumes and schema were reused; this was not a clean-volume startup timing.
+
+.venv/bin/python -m data_generation.load --evidence evidence/phase4_idempotent_load.json
+.venv/bin/python -m scripts.verify_infrastructure --output evidence/phase4_infrastructure_after.json
+.venv/bin/python -m data_generation.verify --output evidence/phase4_verification.json
+.venv/bin/python -m data_generation.measure --output evidence/phase4_resources_final.json
+
+Auxiliary read-only Docker commands used by scripts/inspection:
+docker info --format <selected CPU/RAM JSON fields>
+docker stats --no-stream --format '{{json .}}' <project container IDs>
+docker compose exec -T <member> du -sk /data/db
+docker compose exec -T sqlserver du -sk /var/opt/mssql
+docker compose exec -T mongos mongosh --quiet --norc --host 127.0.0.1 --port 27017 --file /opt/safarlink/mongodb/verify-dataset-placement.js
+docker ps -a --format '{{json .}}'
+docker volume ls -q
+
+Actual artifact hashes were compared across the two independent generations.
+Actual SQL row and Mongo document comparisons were performed by load/verify.
+Preservation and summary evidence were assembled from captured JSON/XML results.
+git diff --check
+.venv/bin/python -m pip check
+
+No commit, push, prune, volume deletion, unrelated-container stop or image change occurred.

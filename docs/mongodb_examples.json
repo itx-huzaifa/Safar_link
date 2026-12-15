@@ -1,0 +1,93 @@
+{
+  "Booking_Activity": {
+    "_id": "11111111111141118111111111111111",
+    "region": "Lahore",
+    "schema_version": 1,
+    "booking_id": {
+      "$numberLong": "123"
+    },
+    "source": "SQL_SERVER",
+    "source_version": "0000000000000123",
+    "occurred_at": {
+      "$date": "2030-01-01T10:00:00Z"
+    },
+    "activity_type": "HOLD_CREATED",
+    "actor": {
+      "type": "PASSENGER",
+      "reference": "passenger:42"
+    },
+    "details": {
+      "channel": "WEB",
+      "seat_no": 7,
+      "correlation_id": "illustration-only",
+      "context": {
+        "locale": "en-PK"
+      }
+    }
+  },
+  "Payment_Event": {
+    "_id": "22222222222242228222222222222222",
+    "region": "Islamabad",
+    "schema_version": 1,
+    "booking_id": {
+      "$numberLong": "456"
+    },
+    "payment_id": {
+      "$numberLong": "78"
+    },
+    "source": "SQL_SERVER",
+    "source_version": "0000000000000456",
+    "occurred_at": {
+      "$date": "2030-01-01T10:05:00Z"
+    },
+    "operation_kind": "CHARGE",
+    "status": "SUCCEEDED",
+    "amount": {
+      "$numberDecimal": "2500.00"
+    },
+    "currency": "PKR",
+    "gateway": {
+      "provider": "SANDBOX",
+      "event_id": "illustrative-event-001",
+      "response_code": "APPROVED",
+      "metadata": {
+        "attempt": 1,
+        "channel": "wallet"
+      }
+    }
+  },
+  "Passenger_Review": {
+    "_id": "33333333333343338333333333333333",
+    "region": "Karachi",
+    "schema_version": 1,
+    "booking_id": {
+      "$numberLong": "789"
+    },
+    "passenger_id": {
+      "$numberLong": "42"
+    },
+    "trip_id": {
+      "$numberLong": "12"
+    },
+    "source": "PASSENGER",
+    "created_at": {
+      "$date": "2030-01-02T12:00:00Z"
+    },
+    "revision": 1,
+    "rating": 4,
+    "title": "Illustrative review",
+    "text": "Comfortable journey; this example is not a verification record.",
+    "tags": [
+      "COMFORTABLE",
+      "CLEAN"
+    ],
+    "aspects": {
+      "comfort": 5,
+      "cleanliness": 4,
+      "punctuality": 4
+    },
+    "moderation": {
+      "status": "PENDING"
+    }
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "captured_at": "2026-12-14T20:29:40.177696+00:00",
+  "phase": 5,
+  "complete": true,
+  "installed_objects": {
+    "fn_RefundableAmount": "FN",
+    "tr_Booking_StatusGuard": "TR",
+    "tr_Payment_FinancialGuard": "TR",
+    "usp_ConfirmBooking": "P",
+    "usp_HoldSeat": "P",
+    "vw_BookingPaymentSummary": "V",
+    "vw_TripAvailability": "V"
+  },
+  "analytics": {
+    "source": "evidence/phase5_verification.json",
+    "reporting_cutoff_utc": "2026-01-01T00:00:00",
+    "queries": [
+      {
+        "file": "sqlserver/queries/01_route_revenue.sql",
+        "actual_rows": 15,
+        "seconds": 4.663778355999966
+      },
+      {
+        "file": "sqlserver/queries/02_monthly_cashflow.sql",
+        "actual_rows": 45,
+        "seconds": 0.3662405939976452
+      },
+      {
+        "file": "sqlserver/queries/03_high_value_passengers.sql",
+        "actual_rows": 20,
+        "seconds": 0.4141508070024429
+      },
+      {
+        "file": "sqlserver/queries/04_above_average_routes.sql",
+        "actual_rows": 10,
+        "seconds": 0.2826769829989644
+      },
+      {
+        "file": "sqlserver/queries/05_regional_conversion.sql",
+        "actual_rows": 3,
+        "seconds": 4.1270701400062535
+      }
+    ],
+    "cross_query_reconciliation": {
+      "route_net_equals_booking_view": true,
+      "route_capacity_equals_inventory": true,
+      "cashflow_net_equals_booking_view": true,
+      "ranked_passengers_above_own_region_average": true,
+      "selected_routes_above_global_average": true,
+      "regional_net_equals_booking_view": true,
+      "regional_seats_equal_inventory": true
+    },
+    "trip_view_totals": {
+      "trips": 5000,
+      "capacity": 200000,
+      "confirmed_seats": 90000,
+      "available_inventory_seats": 110000,
+      "saleable_seats": 0,
+      "min_occupancy": "45.00",
+      "max_occupancy": "45.00"
+    },
+    "booking_view_totals": {
+      "bookings": 120000,
+      "charges": "525087900.00",
+      "refunds": "30129300.00",
+      "net_paid": "494958600.00",
+      "refund_balance": "0.00"
+    },
+    "regional_conversion": [
+      {
+        "owner_region": "Islamabad",
+        "booking_attempts": 40008,
+        "confirmed_bookings": 30006,
+        "cancellations": 6668,
+        "expirations": 3334,
+        "successful_charges": "176803200.00",
+        "successful_refunds": "9990000.00",
+        "net_revenue": "166813200.00",
+        "refunds_still_due": "0.00",
+        "seats": 66680,
+        "confirmed_seats": 30006,
+        "unreleased_expired_holds": 0,
+        "confirmation_percent": "75.00",
+        "occupancy_percent": "45.00",
+        "refund_action": "NO_REFUND_BALANCE_DUE"
+      },
+      {
+        "owner_region": "Karachi",
+        "booking_attempts": 39984,
+        "confirmed_bookings": 29988,
+        "cancellations": 6664,
+        "expirations": 3332,
+        "successful_charges": "224805100.00",
+        "successful_refunds": "14298700.00",
+        "net_revenue": "210506400.00",
+        "refunds_still_due": "0.00",
+        "seats": 66640,
+        "confirmed_seats": 29988,
+        "unreleased_expired_holds": 0,
+        "confirmation_percent": "75.00",
+        "occupancy_percent": "45.00",
+        "refund_action": "NO_REFUND_BALANCE_DUE"
+      },
+      {
+        "owner_region": "Lahore",
+        "booking_attempts": 40008,
+        "confirmed_bookings": 30006,
+        "cancellations": 6668,
+        "expirations": 3334,
+        "successful_charges": "123479600.00",
+        "successful_refunds": "5840600.00",
+        "net_revenue": "117639000.00",
+        "refunds_still_due": "0.00",
+        "seats": 66680,
+        "confirmed_seats": 30006,
+        "unreleased_expired_holds": 0,
+        "confirmation_percent": "75.00",
+        "occupancy_percent": "45.00",
+        "refund_action": "NO_REFUND_BALANCE_DUE"
+      }
+    ],
+    "highest_spend_example": {
+      "passenger_id": 71,
+      "home_region": "Karachi",
+      "completed_confirmed_bookings": 72,
+      "net_spend": "405500.00",
+      "home_region_average": "10103.00",
+      "travel_tier": "FREQUENT"
+    }
+  },
+  "tests": {
+    "passed": 148,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 32.732,
+    "old_tests": 96,
+    "new_live_cases": 52,
+    "junit": "evidence/phase5_tests_final.xml",
+    "default_command": "19 passed, 129 skipped in 0.36s",
+    "captured_expected_business_error_counts": {
+      "51011": 1,
+      "51012": 1,
+      "51010": 1,
+      "51015": 1,
+      "51013": 3,
+      "51014": 1,
+      "51044": 2,
+      "51026": 1,
+      "51025": 1,
+      "51021": 1,
+      "51024": 2,
+      "51028": 2,
+      "51020": 4,
+      "51027": 1,
+      "51023": 2,
+      "51041": 1,
+      "51042": 3,
+      "51040": 1,
+      "51052": 5,
+      "51050": 2,
+      "51051": 1,
+      "51060": 5
+    }
+  },
+  "basic_contention": [
+    {
+      "name": "test_concurrent_hold_has_one_winner",
+      "class": "tests.integration.test_programming",
+      "seconds": 0.422,
+      "passed": true,
+      "observations": [
+        {
+          "name": "concurrent_outcomes",
+          "value": "[{\"code\": 51015, \"result\": \"rejected\"}, {\"booking_id\": 120349, \"booking_reference\": \"8335e3e3-8a71-41e3-90fc-8350e7800b85\", \"booking_status\": \"HELD\", \"created_at\": \"2026-12-14 20:22:03.949000\", \"hold_expires_at\": \"2026-12-14 20:37:03.949000\", \"quoted_fare\": \"500.00\", \"result\": \"held\"}]"
+        }
+      ]
+    },
+    {
+      "name": "test_concurrent_confirmation_same_event_creates_one_payment",
+      "class": "tests.integration.test_programming",
+      "seconds": 0.458,
+      "passed": true,
+      "observations": [
+        {
+          "name": "concurrent_outcomes",
+          "value": "[{\"already_processed\": false, \"booking_id\": 120350, \"booking_status\": \"CONFIRMED\", \"payment_id\": 126190}, {\"already_processed\": true, \"booking_id\": 120350, \"booking_status\": \"CONFIRMED\", \"payment_id\": 126190}]"
+        }
+      ]
+    },
+    {
+      "name": "test_two_concurrent_refunds_cannot_overdraw_one_booking",
+      "class": "tests.integration.test_programming",
+      "seconds": 3.818,
+      "passed": true,
+      "observations": [
+        {
+          "name": "rejected_sql_error",
+          "value": "51052"
+        },
+        {
+          "name": "concurrent_outcomes",
+          "value": "[{\"event\": \"336fe716cf0249a2961c5e53ff9d2a56\", \"result\": \"refunded\"}, {\"code\": 1205, \"event\": \"9fcff46019f741acb570e545a8bc501f\", \"result\": \"rejected\"}]"
+        }
+      ]
+    },
+    {
+      "name": "test_concurrent_booking_has_exactly_one_winner",
+      "class": "tests.integration.test_schema",
+      "seconds": 0.176,
+      "passed": true,
+      "observations": []
+    }
+  ],
+  "dataset_preservation": {
+    "source": "evidence/phase5_verification_dataset.json",
+    "status": "passed",
+    "total_records": 821184,
+    "counts": {
+      "Passenger": 50000,
+      "Bus": 120,
+      "Terminal": 9,
+      "Route": 15,
+      "Route_Segment": 40,
+      "Trip": 5000,
+      "Trip_Seat": 200000,
+      "Booking": 120000,
+      "Payment": 126000,
+      "Booking_Activity": 200000,
+      "Payment_Event": 100000,
+      "Passenger_Review": 20000
+    },
+    "passed_checks": 63
+  },
+  "schema_preservation": {
+    "base_tables": 9,
+    "foreign_keys": 9,
+    "check_constraints": 37,
+    "correctness_indexes": 18,
+    "added_base_columns": 0,
+    "added_indexes": 0
+  },
+  "infrastructure": {
+    "all_11_healthy": true,
+    "measured_memory_gib_snapshot": 4.794,
+    "replica_lag_reference_samples_seconds": {
+      "lahore_rs": [
+        0,
+        0,
+        0
+      ],
+      "islamabad_rs": [
+        0,
+        0,
+        0
+      ],
+      "karachi_rs": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "preservation": {
+    "captured_at": "2026-12-14T20:27:36.227393+00:00",
+    "all_55_pre_infrastructure_volumes_retained": true,
+    "current_volume_count": 65,
+    "project_container_ids_unchanged_since_phase4": true,
+    "unrelated_containers": {
+      "trusted-web-redis": "running",
+      "trusted-web-arangodb": "running",
+      "trustly-web-mongodb": "running",
+      "trustly-web-mailpit": "running",
+      "trusted-web-tor": "running",
+      "trusted-crawler-celery": "running",
+      "trusted-crawler-redis": "running"
+    },
+    "all_eleven_project_services_healthy": true,
+    "project_restarts": {
+      "islamabad1": 0,
+      "islamabad2": 0,
+      "islamabad3": 0,
+      "karachi1": 0,
+      "karachi2": 0,
+      "karachi3": 0,
+      "lahore1": 0,
+      "lahore2": 0,
+      "lahore3": 0,
+      "mongos": 0,
+      "sqlserver": 0
+    },
+    "any_project_oom_kill": false
+  },
+  "adjustments": [
+    "New-entry trigger requires HELD; historical Phase 4 imports precede Phase 5 installation.",
+    "Positive-fare procedures preserve the existing Payment.amount>0 constraint; complimentary workflow is deferred.",
+    "Existing tests capture triggered-table inserts with OUTPUT INTO and use funded confirmation / eligible cancelled refunds.",
+    "Caller-owned transactions are not committed by procedures; callers must roll back after errors, including batch-boundary rollback."
+  ],
+  "historical_test_failures": {
+    "initial": "33 failures from unnamed scalar-column test helper; corrected without relaxing SQL rules.",
+    "intermediate": "One assertion assumed uncommittable state -1; actual batch-boundary rollback state was 0; both safe outcomes are now checked."
+  },
+  "outstanding_issues": [
+    "Direct concurrent Payment DML can receive deadlock error 1205; victim rollback was observed and unchanged retry then received cap error 51052. Formal tuning/recovery experiments remain Phase 7.",
+    "Real gateway integration, SQL-to-Mongo event publishing and complimentary travel workflows are outside Phase 5."
+  ],
+  "no_commit_or_push": true,
+  "repository_checks": {
+    "captured_at": "2026-12-14T20:30:55.172571+00:00",
+    "git_diff_check_exit_code": 0,
+    "pip_check_exit_code": 0,
+    "pip_check_stdout": "No broken requirements found.",
+    "git_visible_files_scanned_for_private_secret_values": 123,
+    "secret_exposures": [],
+    "phase5_source_files_checked_for_trailing_whitespace": 16,
+    "trailing_whitespace_files": [],
+    "branch": "architecture",
+    "head": "32736ca28eb9d69b5e6b614fa8aa604bc32f22a6",
+    "private_env_mode": "0o600"
+  }
+}

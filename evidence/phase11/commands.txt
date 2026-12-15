@@ -1,0 +1,11 @@
+# Repository root; .env is private, mode 0600, and must contain the existing credentials.
+# These are reproduction commands; recorded outputs and measurements are in this directory.
+python -m scripts.verify_api
+python -m scripts.phase11_load
+python -m pytest -q tests/test_api.py tests/test_health.py tests/test_database.py tests/test_phase8_evidence.py
+python -m pip check
+git diff --check
+
+# The load orchestrator runs Locust 2.48.0 headless for 60 seconds at 5 users,
+# then 60 seconds at 15 users, preserving the proposed 40:3 search/hold mix.
+# It creates isolated trip/seat fixtures and removes temporary SQL/Mongo records.

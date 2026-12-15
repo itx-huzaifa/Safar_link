@@ -1,0 +1,58 @@
+Phase 5 principal commands actually executed from the repository root.
+Supporting source reads, SQL catalog reads, fixture SQL and report-assembly Python
+snippets are visible in the tool transcript and corresponding source files.
+
+git status --short
+rg --files -g AGENTS.md -g '!data_generation/output/**' -g '!evidence/**'
+cat sqlserver/schema.sql
+sed -n '55,150p' tests/integration/test_schema.py
+sed -n '150,285p' tests/integration/test_schema.py
+sed -n '280,335p' tests/integration/test_schema.py
+
+Read-only Python preflight used existing connection helpers to query:
+sys.databases isolation settings; sys.objects programming inventory;
+all nine SQL table counts; authenticated mongos ping.
+Observed READ_COMMITTED_SNAPSHOT OFF / SNAPSHOT OFF and no prior programming objects.
+
+Initial installation invoked scripts.initialize_programming.initialize() from a
+Python wrapper and saved evidence/phase5_initialization.json.
+
+SAFARLINK_INTEGRATION=1 .venv/bin/python -m pytest -q --tb=short --junitxml=evidence/phase5_existing_tests_initial.xml
+.venv/bin/python -m scripts.run_relational_queries --output evidence/phase5_queries.json
+SAFARLINK_INTEGRATION=1 .venv/bin/python -m pytest -q tests/integration/test_programming.py --tb=short -o junit_family=xunit1 --junitxml=evidence/phase5_programming_tests_initial.xml
+
+Initial new-test run: 33 failures / 18 passed due to unnamed scalar columns with
+as_dict=True. Fixed the Python scalar helper; no business rule was bypassed.
+
+SAFARLINK_INTEGRATION=1 .venv/bin/python -m pytest -q tests/integration/test_programming.py --tb=short -o junit_family=xunit1 --junitxml=evidence/phase5_programming_tests.xml
+
+Intermediate new-test run: 51 passed / one assertion failed. Observed SQL Server
+batch-boundary rollback left XACT_STATE()=0, instead of the test's assumed -1.
+The assertion now verifies either safe outcome and explicitly calls rollback.
+This intermediate XML was copied to phase5_programming_tests_intermediate.xml.
+
+.venv/bin/python -m scripts.initialize_programming
+SAFARLINK_INTEGRATION=1 .venv/bin/python -m pytest -q --tb=short -o junit_family=xunit1 --junitxml=evidence/phase5_tests.xml
+
+The trigger was refined to allow harmless updates of historical successful
+charges after cancellation. The booking view/query then explicitly exposed and
+required COMPLETED trip status for completed-passenger analytics.
+
+.venv/bin/python -m scripts.initialize_programming
+SAFARLINK_INTEGRATION=1 .venv/bin/python -m pytest -q --tb=short -o junit_family=xunit1 --junitxml=evidence/phase5_tests_final.xml
+.venv/bin/python -m scripts.verify_programming --tests-xml evidence/phase5_tests_final.xml --output evidence/phase5_verification.json
+.venv/bin/python -m scripts.verify_infrastructure --output evidence/phase5_infrastructure.json
+.venv/bin/python -m pytest -q
+git diff --check
+.venv/bin/python -m compileall -q scripts tests/integration
+.venv/bin/python -m pip check
+
+The programming verifier ran all five SQL query bodies after all fixture cleanup
+and captured the authoritative final outputs inside phase5_verification.json.
+It ran the full Phase 4 dataset checks into phase5_verification_dataset.json.
+Additional read-only checks used docker ps -a / docker volume ls and compared
+existing project container IDs, unrelated container states and original volumes.
+Repository secret/whitespace checks and summaries read existing evidence files.
+
+No commit, push, database recreation, volume deletion, credential change,
+unrelated-container stop or performance-index creation was performed.

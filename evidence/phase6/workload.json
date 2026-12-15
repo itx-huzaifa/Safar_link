@@ -1,0 +1,910 @@
+{
+  "captured_at": "2026-12-14T20:49:02.238298+00:00",
+  "repeats_per_variant": 7,
+  "queries": {
+    "q1": {
+      "candidate_keys": [
+        "booking_trip",
+        "payment_booking"
+      ],
+      "equivalent_all_variants": true,
+      "comparison": {
+        "baseline": {
+          "runs": 7,
+          "median_client_wall_ms": 64.19578799977899,
+          "median_server_elapsed_ms": 53,
+          "median_cpu_ms": 53,
+          "median_logical_reads": 5332,
+          "median_physical_reads": 0,
+          "wall_improvement_percent": 0.0,
+          "server_elapsed_improvement_percent": 0.0,
+          "logical_read_reduction_percent": 0.0
+        },
+        "rewrite": {
+          "runs": 7,
+          "median_client_wall_ms": 339.6089900052175,
+          "median_server_elapsed_ms": 329,
+          "median_cpu_ms": 353,
+          "median_logical_reads": 343246,
+          "median_physical_reads": 0,
+          "wall_improvement_percent": -429.02067345350866,
+          "server_elapsed_improvement_percent": -520.7547169811321,
+          "logical_read_reduction_percent": -6337.471867966991
+        },
+        "index_only": {
+          "runs": 7,
+          "median_client_wall_ms": 38.09321600419935,
+          "median_server_elapsed_ms": 18,
+          "median_cpu_ms": 18,
+          "median_logical_reads": 3455,
+          "median_physical_reads": 0,
+          "wall_improvement_percent": 40.66087948896196,
+          "server_elapsed_improvement_percent": 66.0377358490566,
+          "logical_read_reduction_percent": 35.202550637659414
+        },
+        "combined": {
+          "runs": 7,
+          "median_client_wall_ms": 38.62379799829796,
+          "median_server_elapsed_ms": 18,
+          "median_cpu_ms": 17,
+          "median_logical_reads": 3455,
+          "median_physical_reads": 0,
+          "wall_improvement_percent": 39.83437355978723,
+          "server_elapsed_improvement_percent": 66.0377358490566,
+          "logical_read_reduction_percent": 35.202550637659414
+        }
+      },
+      "result": [
+        {
+          "columns": [
+            "booking_id",
+            "passenger_id",
+            "full_name",
+            "route_code",
+            "departure_at",
+            "seat_no",
+            "quoted_fare",
+            "net_paid"
+          ],
+          "row_count": 504,
+          "sha256": "2f10891f1de60e45d557b706a736e0890b45e4e2b50a57a8f66f76bce13f6527",
+          "sample": [
+            [
+              61081,
+              433,
+              "Aazim Zahur",
+              "SYN-R11",
+              "2025-04-01T07:00:00.000",
+              1,
+              "2200",
+              "2200"
+            ],
+            [
+              61082,
+              434,
+              "Said Kamran",
+              "SYN-R11",
+              "2025-04-01T07:00:00.000",
+              2,
+              "2200",
+              "2200"
+            ],
+            [
+              61083,
+              37149,
+              "Durab Rohaan",
+              "SYN-R11",
+              "2025-04-01T07:00:00.000",
+              3,
+              "2200",
+              "2200"
+            ],
+            [
+              61084,
+              37150,
+              "Daghfal Qais",
+              "SYN-R11",
+              "2025-04-01T07:00:00.000",
+              4,
+              "2200",
+              "2200"
+            ],
+            [
+              61085,
+              37151,
+              "Tabassum Rabee",
+              "SYN-R11",
+              "2025-04-01T07:00:00.000",
+              5,
+              "2200",
+              "2200"
+            ],
+            [
+              61086,
+              435,
+              "Pervaiz Ghunayn",
+              "SYN-R11",
+              "2025-04-01T07:00:00.000",
+              6,
+              "2200",
+              "2200"
+            ],
+            [
+              61087,
+              436,
+              "Yameen Baaqir",
+              "SYN-R11",
+              "2025-04-01T07:00:00.000",
+              7,
+              "2200",
+              "2200"
+            ],
+            [
+              61088,
+              37152,
+              "Daanish Yaghnam",
+              "SYN-R11",
+              "2025-04-01T07:00:00.000",
+              8,
+              "2200",
+              "2200"
+            ],
+            [
+              61089,
+              37153,
+              "Awlya Baasit",
+              "SYN-R11",
+              "2025-04-01T07:00:00.000",
+              9,
+              "2200",
+              "2200"
+            ],
+            [
+              61090,
+              37154,
+              "Saabir Qaseem",
+              "SYN-R11",
+              "2025-04-01T07:00:00.000",
+              10,
+              "2200",
+              "2200"
+            ]
+          ]
+        }
+      ],
+      "raw_evidence": [
+        "/home/fix-it/Documents/Safar_link/evidence/phase6/q1/correctness_only/measurements.json",
+        "/home/fix-it/Documents/Safar_link/evidence/phase6/q1/with_candidates/measurements.json"
+      ],
+      "index_structure": {
+        "booking_trip": {
+          "table": "Booking",
+          "index": "IX_P6_Booking_TripStatus",
+          "observed_levels": [
+            {
+              "index_level": 0,
+              "index_depth": 3,
+              "page_count": 1146,
+              "record_count": 120000,
+              "avg_record_size_in_bytes": 74.833,
+              "avg_page_space_used_in_percent": 99.37454904867803
+            },
+            {
+              "index_level": 1,
+              "index_depth": 3,
+              "page_count": 8,
+              "record_count": 1146,
+              "avg_record_size_in_bytes": 36.0,
+              "avg_page_space_used_in_percent": 67.22881146528293
+            },
+            {
+              "index_level": 2,
+              "index_depth": 3,
+              "page_count": 1,
+              "record_count": 8,
+              "avg_record_size_in_bytes": 36.0,
+              "avg_page_space_used_in_percent": 3.7311588831233014
+            }
+          ],
+          "columns": [
+            {
+              "name": "booking_reference",
+              "max_length": 16,
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "passenger_id",
+              "max_length": 8,
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "seat_no",
+              "max_length": 2,
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "quoted_fare",
+              "max_length": 9,
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "created_at",
+              "max_length": 7,
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "trip_id",
+              "max_length": 8,
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            },
+            {
+              "name": "booking_status",
+              "max_length": 9,
+              "key_ordinal": 2,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ],
+          "observed_height": 3,
+          "observed_total_pages": 1155,
+          "observed_bytes": 9461760,
+          "theoretical_estimate": {
+            "page_bytes": 8192,
+            "page_header_bytes": 96,
+            "slot_bytes": 2,
+            "declared_max_key_bytes": 17,
+            "implicit_locator_bytes": 8,
+            "assumed_branch_record_overhead_bytes": 9,
+            "child_page_pointer_bytes": 6,
+            "max_fanout": 192,
+            "leaf_records_per_page": 105,
+            "leaf_pages": 1143,
+            "height": 3
+          },
+          "observed_average_nonleaf_records_per_page": [
+            143.25,
+            8.0
+          ],
+          "estimate_limits": "Max-key-width/overhead approximation; variable key lengths, fill, separators, null maps and page splits affect real fan-out. Actual depth is separately observed from the DMV."
+        },
+        "payment_booking": {
+          "table": "Payment",
+          "index": "IX_P6_Payment_BookingStatus",
+          "observed_levels": [
+            {
+              "index_level": 0,
+              "index_depth": 3,
+              "page_count": 924,
+              "record_count": 126000,
+              "avg_record_size_in_bytes": 56.738,
+              "avg_page_space_used_in_percent": 98.93428465530022
+            },
+            {
+              "index_level": 1,
+              "index_depth": 3,
+              "page_count": 8,
+              "record_count": 924,
+              "avg_record_size_in_bytes": 35.766,
+              "avg_page_space_used_in_percent": 53.86706202125031
+            },
+            {
+              "index_level": 2,
+              "index_depth": 3,
+              "page_count": 1,
+              "record_count": 8,
+              "avg_record_size_in_bytes": 36.0,
+              "avg_page_space_used_in_percent": 3.7311588831233014
+            }
+          ],
+          "columns": [
+            {
+              "name": "operation_kind",
+              "max_length": 6,
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "amount",
+              "max_length": 9,
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "settled_at",
+              "max_length": 7,
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "booking_id",
+              "max_length": 8,
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            },
+            {
+              "name": "payment_status",
+              "max_length": 9,
+              "key_ordinal": 2,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ],
+          "observed_height": 3,
+          "observed_total_pages": 933,
+          "observed_bytes": 7643136,
+          "theoretical_estimate": {
+            "page_bytes": 8192,
+            "page_header_bytes": 96,
+            "slot_bytes": 2,
+            "declared_max_key_bytes": 17,
+            "implicit_locator_bytes": 0,
+            "assumed_branch_record_overhead_bytes": 9,
+            "child_page_pointer_bytes": 6,
+            "max_fanout": 238,
+            "leaf_records_per_page": 137,
+            "leaf_pages": 920,
+            "height": 3
+          },
+          "observed_average_nonleaf_records_per_page": [
+            115.5,
+            8.0
+          ],
+          "estimate_limits": "Max-key-width/overhead approximation; variable key lengths, fill, separators, null maps and page splits affect real fan-out. Actual depth is separately observed from the DMV."
+        }
+      }
+    },
+    "q2": {
+      "candidate_keys": [
+        "payment_date"
+      ],
+      "equivalent_all_variants": true,
+      "comparison": {
+        "baseline": {
+          "runs": 7,
+          "median_client_wall_ms": 54.35856300755404,
+          "median_server_elapsed_ms": 52,
+          "median_cpu_ms": 52,
+          "median_logical_reads": 2971,
+          "median_physical_reads": 0,
+          "wall_improvement_percent": 0.0,
+          "server_elapsed_improvement_percent": 0.0,
+          "logical_read_reduction_percent": 0.0
+        },
+        "rewrite": {
+          "runs": 7,
+          "median_client_wall_ms": 52.46716500550974,
+          "median_server_elapsed_ms": 50,
+          "median_cpu_ms": 50,
+          "median_logical_reads": 2943,
+          "median_physical_reads": 0,
+          "wall_improvement_percent": 3.4794849190208654,
+          "server_elapsed_improvement_percent": 3.8461538461538463,
+          "logical_read_reduction_percent": 0.9424436216762033
+        },
+        "index_only": {
+          "runs": 7,
+          "median_client_wall_ms": 84.16480199957732,
+          "median_server_elapsed_ms": 82,
+          "median_cpu_ms": 82,
+          "median_logical_reads": 2080,
+          "median_physical_reads": 0,
+          "wall_improvement_percent": -54.83264704381755,
+          "server_elapsed_improvement_percent": -57.69230769230769,
+          "logical_read_reduction_percent": 29.989902389767757
+        },
+        "combined": {
+          "runs": 7,
+          "median_client_wall_ms": 69.0009829995688,
+          "median_server_elapsed_ms": 64,
+          "median_cpu_ms": 62,
+          "median_logical_reads": 1190,
+          "median_physical_reads": 0,
+          "wall_improvement_percent": -26.936731182500086,
+          "server_elapsed_improvement_percent": -23.076923076923077,
+          "logical_read_reduction_percent": 59.94614607876136
+        }
+      },
+      "result": [
+        {
+          "columns": [
+            "owner_region",
+            "charges",
+            "refunds",
+            "attempts"
+          ],
+          "row_count": 3,
+          "sha256": "179b2093975fb02c65d9a70ade4d574397f208f72a150cd1a5f6221d97514d6e",
+          "sample": [
+            [
+              "Islamabad",
+              "12729600",
+              "720000",
+              3024
+            ],
+            [
+              "Karachi",
+              "16192800",
+              "1029600",
+              3024
+            ],
+            [
+              "Lahore",
+              "8887200",
+              "420000",
+              3024
+            ]
+          ]
+        }
+      ],
+      "raw_evidence": [
+        "/home/fix-it/Documents/Safar_link/evidence/phase6/q2/correctness_only/measurements.json",
+        "/home/fix-it/Documents/Safar_link/evidence/phase6/q2/with_candidates/measurements.json"
+      ],
+      "index_structure": {
+        "payment_date": {
+          "table": "Payment",
+          "index": "IX_P6_Payment_Settled",
+          "observed_levels": [
+            {
+              "index_level": 0,
+              "index_depth": 3,
+              "page_count": 923,
+              "record_count": 126000,
+              "avg_record_size_in_bytes": 56.738,
+              "avg_page_space_used_in_percent": 99.0414998764517
+            },
+            {
+              "index_level": 1,
+              "index_depth": 3,
+              "page_count": 7,
+              "record_count": 923,
+              "avg_record_size_in_bytes": 25.0,
+              "avg_page_space_used_in_percent": 43.96025450951322
+            },
+            {
+              "index_level": 2,
+              "index_depth": 3,
+              "page_count": 1,
+              "record_count": 7,
+              "avg_record_size_in_bytes": 25.0,
+              "avg_page_space_used_in_percent": 2.31035334815913
+            }
+          ],
+          "columns": [
+            {
+              "name": "booking_id",
+              "max_length": 8,
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "operation_kind",
+              "max_length": 6,
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "amount",
+              "max_length": 9,
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "payment_status",
+              "max_length": 9,
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "settled_at",
+              "max_length": 7,
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            },
+            {
+              "name": "payment_id",
+              "max_length": 8,
+              "key_ordinal": 2,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ],
+          "observed_height": 3,
+          "observed_total_pages": 931,
+          "observed_bytes": 7626752,
+          "theoretical_estimate": {
+            "page_bytes": 8192,
+            "page_header_bytes": 96,
+            "slot_bytes": 2,
+            "declared_max_key_bytes": 15,
+            "implicit_locator_bytes": 0,
+            "assumed_branch_record_overhead_bytes": 9,
+            "child_page_pointer_bytes": 6,
+            "max_fanout": 253,
+            "leaf_records_per_page": 137,
+            "leaf_pages": 920,
+            "height": 3
+          },
+          "observed_average_nonleaf_records_per_page": [
+            131.85714285714286,
+            7.0
+          ],
+          "estimate_limits": "Max-key-width/overhead approximation; variable key lengths, fill, separators, null maps and page splits affect real fan-out. Actual depth is separately observed from the DMV."
+        }
+      }
+    },
+    "q3": {
+      "candidate_keys": [
+        "refund"
+      ],
+      "equivalent_all_variants": true,
+      "comparison": {
+        "baseline": {
+          "runs": 7,
+          "median_client_wall_ms": 110.26109900558367,
+          "median_server_elapsed_ms": 47,
+          "median_cpu_ms": 47,
+          "median_logical_reads": 3571,
+          "median_physical_reads": 0,
+          "wall_improvement_percent": 0.0,
+          "server_elapsed_improvement_percent": 0.0,
+          "logical_read_reduction_percent": 0.0
+        },
+        "rewrite": {
+          "runs": 7,
+          "median_client_wall_ms": 105.11576299904846,
+          "median_server_elapsed_ms": 47,
+          "median_cpu_ms": 46,
+          "median_logical_reads": 3571,
+          "median_physical_reads": 0,
+          "wall_improvement_percent": 4.666501651933158,
+          "server_elapsed_improvement_percent": 0.0,
+          "logical_read_reduction_percent": 0.0
+        },
+        "index_only": {
+          "runs": 7,
+          "median_client_wall_ms": 89.26358800090384,
+          "median_server_elapsed_ms": 29,
+          "median_cpu_ms": 28,
+          "median_logical_reads": 1782,
+          "median_physical_reads": 0,
+          "wall_improvement_percent": 19.04344432810026,
+          "server_elapsed_improvement_percent": 38.297872340425535,
+          "logical_read_reduction_percent": 50.09801176141137
+        },
+        "combined": {
+          "runs": 7,
+          "median_client_wall_ms": 79.51668300665915,
+          "median_server_elapsed_ms": 26,
+          "median_cpu_ms": 26,
+          "median_logical_reads": 1782,
+          "median_physical_reads": 0,
+          "wall_improvement_percent": 27.88328456382211,
+          "server_elapsed_improvement_percent": 44.680851063829785,
+          "logical_read_reduction_percent": 50.09801176141137
+        }
+      },
+      "result": [
+        {
+          "columns": [
+            "booking_id",
+            "passenger_id",
+            "quoted_fare",
+            "cancelled_at"
+          ],
+          "row_count": 6000,
+          "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+          "sample": [
+            [
+              19,
+              511,
+              "2200",
+              "2024-08-19T06:00:00.000"
+            ],
+            [
+              20,
+              512,
+              "2200",
+              "2024-08-19T06:00:00.000"
+            ],
+            [
+              21,
+              9,
+              "2200",
+              "2024-08-19T06:00:00.000"
+            ],
+            [
+              69,
+              541,
+              "6500",
+              "2024-08-19T08:00:00.000"
+            ],
+            [
+              70,
+              542,
+              "6500",
+              "2024-08-19T08:00:00.000"
+            ],
+            [
+              91,
+              37,
+              "6500",
+              "2024-08-19T09:00:00.000"
+            ],
+            [
+              139,
+              583,
+              "7800",
+              "2024-08-19T11:00:00.000"
+            ],
+            [
+              140,
+              584,
+              "7800",
+              "2024-08-19T11:00:00.000"
+            ],
+            [
+              141,
+              57,
+              "7800",
+              "2024-08-19T11:00:00.000"
+            ],
+            [
+              189,
+              613,
+              "7800",
+              "2024-08-19T13:00:00.000"
+            ]
+          ]
+        }
+      ],
+      "raw_evidence": [
+        "/home/fix-it/Documents/Safar_link/evidence/phase6/q3/correctness_only/measurements.json",
+        "/home/fix-it/Documents/Safar_link/evidence/phase6/q3/with_candidates/measurements.json"
+      ],
+      "index_structure": {
+        "refund": {
+          "table": "Payment",
+          "index": "IX_P6_Payment_Refund",
+          "observed_levels": [
+            {
+              "index_level": 0,
+              "index_depth": 2,
+              "page_count": 32,
+              "record_count": 6000,
+              "avg_record_size_in_bytes": 36.0,
+              "avg_page_space_used_in_percent": 88.00345935260687
+            },
+            {
+              "index_level": 1,
+              "index_depth": 2,
+              "page_count": 1,
+              "record_count": 32,
+              "avg_record_size_in_bytes": 23.0,
+              "avg_page_space_used_in_percent": 9.859154929577464
+            }
+          ],
+          "columns": [
+            {
+              "name": "amount",
+              "max_length": 9,
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "settled_at",
+              "max_length": 7,
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "booking_id",
+              "max_length": 8,
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ],
+          "observed_height": 2,
+          "observed_total_pages": 33,
+          "observed_bytes": 270336,
+          "theoretical_estimate": {
+            "page_bytes": 8192,
+            "page_header_bytes": 96,
+            "slot_bytes": 2,
+            "declared_max_key_bytes": 8,
+            "implicit_locator_bytes": 0,
+            "assumed_branch_record_overhead_bytes": 9,
+            "child_page_pointer_bytes": 6,
+            "max_fanout": 323,
+            "leaf_records_per_page": 213,
+            "leaf_pages": 29,
+            "height": 2
+          },
+          "observed_average_nonleaf_records_per_page": [
+            32.0
+          ],
+          "estimate_limits": "Max-key-width/overhead approximation; variable key lengths, fill, separators, null maps and page splits affect real fan-out. Actual depth is separately observed from the DMV."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "cache": "one unrecorded warm-up per variant; no cache flush",
+    "plan_capture": "separate actual-plan execution excluded from timing medians",
+    "ordering": "baseline/rewrite alternate order each round within each index state",
+    "index_states": "18 correctness indexes only, then query-specific candidate bundle",
+    "shared_host": "unrelated containers/workloads continue; no exclusive benchmark isolation claimed",
+    "statistics": "normal automatic statistics; newly built indexes obtain their own statistics"
+  },
+  "status": "running",
+  "baseline_indexes": [
+    [
+      "Booking",
+      "PK_Booking",
+      true,
+      false,
+      true,
+      false
+    ],
+    [
+      "Booking",
+      "UQ_Booking_Reference",
+      false,
+      true,
+      true,
+      false
+    ],
+    [
+      "Booking",
+      "UX_Booking_ActiveSeat",
+      false,
+      false,
+      true,
+      true
+    ],
+    [
+      "Bus",
+      "PK_Bus",
+      true,
+      false,
+      true,
+      false
+    ],
+    [
+      "Bus",
+      "UQ_Bus_Registration",
+      false,
+      true,
+      true,
+      false
+    ],
+    [
+      "Passenger",
+      "PK_Passenger",
+      true,
+      false,
+      true,
+      false
+    ],
+    [
+      "Passenger",
+      "UX_Passenger_Email",
+      false,
+      false,
+      true,
+      true
+    ],
+    [
+      "Payment",
+      "PK_Payment",
+      true,
+      false,
+      true,
+      false
+    ],
+    [
+      "Payment",
+      "UX_Payment_GatewayEvent",
+      false,
+      false,
+      true,
+      true
+    ],
+    [
+      "Route",
+      "PK_Route",
+      true,
+      false,
+      true,
+      false
+    ],
+    [
+      "Route",
+      "UQ_Route_Code",
+      false,
+      true,
+      true,
+      false
+    ],
+    [
+      "Route_Segment",
+      "PK_Route_Segment",
+      true,
+      false,
+      true,
+      false
+    ],
+    [
+      "Terminal",
+      "PK_Terminal",
+      true,
+      false,
+      true,
+      false
+    ],
+    [
+      "Terminal",
+      "UQ_Terminal_Code",
+      false,
+      true,
+      true,
+      false
+    ],
+    [
+      "Trip",
+      "PK_Trip",
+      true,
+      false,
+      true,
+      false
+    ],
+    [
+      "Trip",
+      "UQ_Trip_BusDeparture",
+      false,
+      true,
+      true,
+      false
+    ],
+    [
+      "Trip_Seat",
+      "PK_Trip_Seat",
+      true,
+      false,
+      true,
+      false
+    ],
+    [
+      "Trip_Seat",
+      "UQ_TripSeat_Label",
+      false,
+      true,
+      true,
+      false
+    ]
+  ]
+}

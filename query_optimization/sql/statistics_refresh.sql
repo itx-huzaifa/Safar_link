@@ -1,0 +1,1 @@
+UPDATE STATISTICS qp6.StatisticsBooking IX_P6_Lab_Passenger WITH FULLSCAN,NORECOMPUTE;

@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "database": "safarlink",
+  "objects": {
+    "vw_BookingPaymentSummary": "V",
+    "vw_TripAvailability": "V",
+    "fn_RefundableAmount": "FN",
+    "tr_Booking_StatusGuard": "TR",
+    "tr_Payment_FinancialGuard": "TR",
+    "usp_HoldSeat": "P",
+    "usp_ConfirmBooking": "P"
+  },
+  "mode": "CREATE OR ALTER in one DDL transaction; no business row updates or new indexes",
+  "captured_at": "2026-12-14T20:11:12.843775+00:00"
+}

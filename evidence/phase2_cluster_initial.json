@@ -1,0 +1,774 @@
+{
+  "capturedAt": "2026-12-14T18:17:00.457622+00:00",
+  "status": "passed",
+  "stage": "complete",
+  "sqlserver": {
+    "connected": true,
+    "version": "16.0.4225.2",
+    "database": "master",
+    "selectOne": 1,
+    "applicationDatabases": []
+  },
+  "mongoConnection": {
+    "ping": 1.0,
+    "router": "isdbgrid",
+    "version": "8.0.16"
+  },
+  "cluster": {
+    "router": "isdbgrid",
+    "configShardRegion": "Lahore",
+    "configShardId": "config",
+    "logicalSessionTimeoutMinutes": 30,
+    "shards": [
+      {
+        "_id": "config",
+        "host": "lahore_rs/lahore1:27017,lahore2:27017,lahore3:27017",
+        "tags": [
+          "Lahore"
+        ],
+        "state": 1,
+        "topologyTime": {
+          "$timestamp": {
+            "t": 1797272146,
+            "i": 10
+          }
+        },
+        "replSetConfigVersion": -1
+      },
+      {
+        "_id": "islamabad_rs",
+        "host": "islamabad_rs/islamabad1:27017,islamabad2:27017,islamabad3:27017",
+        "tags": [
+          "Islamabad"
+        ],
+        "state": 1,
+        "topologyTime": {
+          "$timestamp": {
+            "t": 1797272147,
+            "i": 14
+          }
+        },
+        "replSetConfigVersion": -1
+      },
+      {
+        "_id": "karachi_rs",
+        "host": "karachi_rs/karachi1:27017,karachi2:27017,karachi3:27017",
+        "tags": [
+          "Karachi"
+        ],
+        "state": 1,
+        "topologyTime": {
+          "$timestamp": {
+            "t": 1797272148,
+            "i": 11
+          }
+        },
+        "replSetConfigVersion": -1
+      }
+    ],
+    "zoneMembership": [
+      {
+        "_id": "config",
+        "tags": [
+          "Lahore"
+        ]
+      },
+      {
+        "_id": "islamabad_rs",
+        "tags": [
+          "Islamabad"
+        ]
+      },
+      {
+        "_id": "karachi_rs",
+        "tags": [
+          "Karachi"
+        ]
+      }
+    ],
+    "zoneRanges": [
+      {
+        "ns": "safarlink.booking_activity",
+        "min": {
+          "region": "Islamabad",
+          "_id": {
+            "$minKey": 1
+          }
+        },
+        "max": {
+          "region": "Islamabad",
+          "_id": {
+            "$maxKey": 1
+          }
+        },
+        "tag": "Islamabad"
+      },
+      {
+        "ns": "safarlink.booking_activity",
+        "min": {
+          "region": "Karachi",
+          "_id": {
+            "$minKey": 1
+          }
+        },
+        "max": {
+          "region": "Karachi",
+          "_id": {
+            "$maxKey": 1
+          }
+        },
+        "tag": "Karachi"
+      },
+      {
+        "ns": "safarlink.booking_activity",
+        "min": {
+          "region": "Lahore",
+          "_id": {
+            "$minKey": 1
+          }
+        },
+        "max": {
+          "region": "Lahore",
+          "_id": {
+            "$maxKey": 1
+          }
+        },
+        "tag": "Lahore"
+      },
+      {
+        "ns": "safarlink.passenger_reviews",
+        "min": {
+          "region": "Islamabad",
+          "_id": {
+            "$minKey": 1
+          }
+        },
+        "max": {
+          "region": "Islamabad",
+          "_id": {
+            "$maxKey": 1
+          }
+        },
+        "tag": "Islamabad"
+      },
+      {
+        "ns": "safarlink.passenger_reviews",
+        "min": {
+          "region": "Karachi",
+          "_id": {
+            "$minKey": 1
+          }
+        },
+        "max": {
+          "region": "Karachi",
+          "_id": {
+            "$maxKey": 1
+          }
+        },
+        "tag": "Karachi"
+      },
+      {
+        "ns": "safarlink.passenger_reviews",
+        "min": {
+          "region": "Lahore",
+          "_id": {
+            "$minKey": 1
+          }
+        },
+        "max": {
+          "region": "Lahore",
+          "_id": {
+            "$maxKey": 1
+          }
+        },
+        "tag": "Lahore"
+      },
+      {
+        "ns": "safarlink.payment_events",
+        "min": {
+          "region": "Islamabad",
+          "_id": {
+            "$minKey": 1
+          }
+        },
+        "max": {
+          "region": "Islamabad",
+          "_id": {
+            "$maxKey": 1
+          }
+        },
+        "tag": "Islamabad"
+      },
+      {
+        "ns": "safarlink.payment_events",
+        "min": {
+          "region": "Karachi",
+          "_id": {
+            "$minKey": 1
+          }
+        },
+        "max": {
+          "region": "Karachi",
+          "_id": {
+            "$maxKey": 1
+          }
+        },
+        "tag": "Karachi"
+      },
+      {
+        "ns": "safarlink.payment_events",
+        "min": {
+          "region": "Lahore",
+          "_id": {
+            "$minKey": 1
+          }
+        },
+        "max": {
+          "region": "Lahore",
+          "_id": {
+            "$maxKey": 1
+          }
+        },
+        "tag": "Lahore"
+      }
+    ],
+    "applicationCollections": [],
+    "applicationDataDistribution": "Not tested: application collections are intentionally absent"
+  },
+  "replicaSets": [
+    {
+      "replicaSet": "lahore_rs",
+      "region": "Lahore",
+      "shardId": "config",
+      "configShard": true,
+      "featureCompatibilityVersion": "8.0",
+      "majorityJournalDefault": true,
+      "observedAt": "2026-12-14T18:17:02.619Z",
+      "lagMethod": "primary optimeDate minus member optimeDate; heartbeat snapshot; second resolution",
+      "members": [
+        {
+          "host": "lahore1:27017",
+          "state": "PRIMARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T18:17:02.000Z",
+          "replicationLagSeconds": 0
+        },
+        {
+          "host": "lahore2:27017",
+          "state": "SECONDARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T18:17:00.000Z",
+          "replicationLagSeconds": 2
+        },
+        {
+          "host": "lahore3:27017",
+          "state": "SECONDARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T18:17:00.000Z",
+          "replicationLagSeconds": 2
+        }
+      ]
+    },
+    {
+      "replicaSet": "islamabad_rs",
+      "region": "Islamabad",
+      "shardId": "islamabad_rs",
+      "configShard": false,
+      "featureCompatibilityVersion": "8.0",
+      "majorityJournalDefault": true,
+      "observedAt": "2026-12-14T18:17:03.453Z",
+      "lagMethod": "primary optimeDate minus member optimeDate; heartbeat snapshot; second resolution",
+      "members": [
+        {
+          "host": "islamabad1:27017",
+          "state": "PRIMARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T18:17:02.000Z",
+          "replicationLagSeconds": 0
+        },
+        {
+          "host": "islamabad2:27017",
+          "state": "SECONDARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T18:16:52.000Z",
+          "replicationLagSeconds": 10
+        },
+        {
+          "host": "islamabad3:27017",
+          "state": "SECONDARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T18:16:52.000Z",
+          "replicationLagSeconds": 10
+        }
+      ]
+    },
+    {
+      "replicaSet": "karachi_rs",
+      "region": "Karachi",
+      "shardId": "karachi_rs",
+      "configShard": false,
+      "featureCompatibilityVersion": "8.0",
+      "majorityJournalDefault": true,
+      "observedAt": "2026-12-14T18:17:04.360Z",
+      "lagMethod": "primary optimeDate minus member optimeDate; heartbeat snapshot; second resolution",
+      "members": [
+        {
+          "host": "karachi1:27017",
+          "state": "PRIMARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T18:16:56.000Z",
+          "replicationLagSeconds": 0
+        },
+        {
+          "host": "karachi2:27017",
+          "state": "SECONDARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T18:16:56.000Z",
+          "replicationLagSeconds": 0
+        },
+        {
+          "host": "karachi3:27017",
+          "state": "SECONDARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T18:16:56.000Z",
+          "replicationLagSeconds": 0
+        }
+      ]
+    }
+  ],
+  "containers": [
+    {
+      "Service": "islamabad1",
+      "State": "running",
+      "Health": "healthy",
+      "Publishers": [
+        {
+          "URL": "",
+          "TargetPort": 27017,
+          "PublishedPort": 0,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "Service": "islamabad2",
+      "State": "running",
+      "Health": "healthy",
+      "Publishers": [
+        {
+          "URL": "",
+          "TargetPort": 27017,
+          "PublishedPort": 0,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "Service": "islamabad3",
+      "State": "running",
+      "Health": "healthy",
+      "Publishers": [
+        {
+          "URL": "",
+          "TargetPort": 27017,
+          "PublishedPort": 0,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "Service": "karachi1",
+      "State": "running",
+      "Health": "healthy",
+      "Publishers": [
+        {
+          "URL": "",
+          "TargetPort": 27017,
+          "PublishedPort": 0,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "Service": "karachi2",
+      "State": "running",
+      "Health": "healthy",
+      "Publishers": [
+        {
+          "URL": "",
+          "TargetPort": 27017,
+          "PublishedPort": 0,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "Service": "karachi3",
+      "State": "running",
+      "Health": "healthy",
+      "Publishers": [
+        {
+          "URL": "",
+          "TargetPort": 27017,
+          "PublishedPort": 0,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "Service": "lahore1",
+      "State": "running",
+      "Health": "healthy",
+      "Publishers": [
+        {
+          "URL": "",
+          "TargetPort": 27017,
+          "PublishedPort": 0,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "Service": "lahore2",
+      "State": "running",
+      "Health": "healthy",
+      "Publishers": [
+        {
+          "URL": "",
+          "TargetPort": 27017,
+          "PublishedPort": 0,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "Service": "lahore3",
+      "State": "running",
+      "Health": "healthy",
+      "Publishers": [
+        {
+          "URL": "",
+          "TargetPort": 27017,
+          "PublishedPort": 0,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "Service": "mongos",
+      "State": "running",
+      "Health": "healthy",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 27017,
+          "PublishedPort": 27027,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "Service": "sqlserver",
+      "State": "running",
+      "Health": "healthy",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 1433,
+          "PublishedPort": 1433,
+          "Protocol": "tcp"
+        }
+      ]
+    }
+  ],
+  "runtime": [
+    {
+      "service": "islamabad1",
+      "image": "mongo:8.0.16",
+      "imageId": "sha256:4b58ebcb1dc7a7b4e84cd8ce9098d48764ae4478876898ff9551acf2ac4a6a6d",
+      "memoryLimitBytes": 536870912,
+      "restartCount": 0,
+      "oomKilled": false,
+      "persistentMounts": [
+        {
+          "volume": "safarlink-express_islamabad1_data",
+          "destination": "/data/db"
+        }
+      ]
+    },
+    {
+      "service": "islamabad2",
+      "image": "mongo:8.0.16",
+      "imageId": "sha256:4b58ebcb1dc7a7b4e84cd8ce9098d48764ae4478876898ff9551acf2ac4a6a6d",
+      "memoryLimitBytes": 536870912,
+      "restartCount": 0,
+      "oomKilled": false,
+      "persistentMounts": [
+        {
+          "volume": "safarlink-express_islamabad2_data",
+          "destination": "/data/db"
+        }
+      ]
+    },
+    {
+      "service": "islamabad3",
+      "image": "mongo:8.0.16",
+      "imageId": "sha256:4b58ebcb1dc7a7b4e84cd8ce9098d48764ae4478876898ff9551acf2ac4a6a6d",
+      "memoryLimitBytes": 536870912,
+      "restartCount": 0,
+      "oomKilled": false,
+      "persistentMounts": [
+        {
+          "volume": "safarlink-express_islamabad3_data",
+          "destination": "/data/db"
+        }
+      ]
+    },
+    {
+      "service": "karachi1",
+      "image": "mongo:8.0.16",
+      "imageId": "sha256:4b58ebcb1dc7a7b4e84cd8ce9098d48764ae4478876898ff9551acf2ac4a6a6d",
+      "memoryLimitBytes": 536870912,
+      "restartCount": 0,
+      "oomKilled": false,
+      "persistentMounts": [
+        {
+          "volume": "safarlink-express_karachi1_data",
+          "destination": "/data/db"
+        }
+      ]
+    },
+    {
+      "service": "karachi2",
+      "image": "mongo:8.0.16",
+      "imageId": "sha256:4b58ebcb1dc7a7b4e84cd8ce9098d48764ae4478876898ff9551acf2ac4a6a6d",
+      "memoryLimitBytes": 536870912,
+      "restartCount": 0,
+      "oomKilled": false,
+      "persistentMounts": [
+        {
+          "volume": "safarlink-express_karachi2_data",
+          "destination": "/data/db"
+        }
+      ]
+    },
+    {
+      "service": "karachi3",
+      "image": "mongo:8.0.16",
+      "imageId": "sha256:4b58ebcb1dc7a7b4e84cd8ce9098d48764ae4478876898ff9551acf2ac4a6a6d",
+      "memoryLimitBytes": 536870912,
+      "restartCount": 0,
+      "oomKilled": false,
+      "persistentMounts": [
+        {
+          "volume": "safarlink-express_karachi3_data",
+          "destination": "/data/db"
+        }
+      ]
+    },
+    {
+      "service": "lahore1",
+      "image": "mongo:8.0.16",
+      "imageId": "sha256:4b58ebcb1dc7a7b4e84cd8ce9098d48764ae4478876898ff9551acf2ac4a6a6d",
+      "memoryLimitBytes": 536870912,
+      "restartCount": 0,
+      "oomKilled": false,
+      "persistentMounts": [
+        {
+          "volume": "safarlink-express_lahore1_data",
+          "destination": "/data/db"
+        }
+      ]
+    },
+    {
+      "service": "lahore2",
+      "image": "mongo:8.0.16",
+      "imageId": "sha256:4b58ebcb1dc7a7b4e84cd8ce9098d48764ae4478876898ff9551acf2ac4a6a6d",
+      "memoryLimitBytes": 536870912,
+      "restartCount": 0,
+      "oomKilled": false,
+      "persistentMounts": [
+        {
+          "volume": "safarlink-express_lahore2_data",
+          "destination": "/data/db"
+        }
+      ]
+    },
+    {
+      "service": "lahore3",
+      "image": "mongo:8.0.16",
+      "imageId": "sha256:4b58ebcb1dc7a7b4e84cd8ce9098d48764ae4478876898ff9551acf2ac4a6a6d",
+      "memoryLimitBytes": 536870912,
+      "restartCount": 0,
+      "oomKilled": false,
+      "persistentMounts": [
+        {
+          "volume": "safarlink-express_lahore3_data",
+          "destination": "/data/db"
+        }
+      ]
+    },
+    {
+      "service": "mongos",
+      "image": "mongo:8.0.16",
+      "imageId": "sha256:4b58ebcb1dc7a7b4e84cd8ce9098d48764ae4478876898ff9551acf2ac4a6a6d",
+      "memoryLimitBytes": 402653184,
+      "restartCount": 0,
+      "oomKilled": false,
+      "persistentMounts": []
+    },
+    {
+      "service": "sqlserver",
+      "image": "mcr.microsoft.com/mssql/server:2022-CU22-ubuntu-22.04",
+      "imageId": "sha256:db9a8fe3098b7e8bbde41106bdc7caee942e97124e5fdb71b872ca208de3092d",
+      "memoryLimitBytes": 2684354560,
+      "restartCount": 0,
+      "oomKilled": false,
+      "persistentMounts": [
+        {
+          "volume": "safarlink-express_sqlserver_data",
+          "destination": "/var/opt/mssql"
+        }
+      ]
+    }
+  ],
+  "dockerStatsSnapshot": [
+    {
+      "BlockIO": "0B / 2.29MB",
+      "CPUPerc": "2.89%",
+      "Container": "ff8436de6b3a57460c87e89b86a0eb6b5c9a6b43d359ea2fa9037ba8133b6160",
+      "ID": "ff8436de6b3a",
+      "MemPerc": "31.38%",
+      "MemUsage": "160.6MiB / 512MiB",
+      "Name": "safarlink-express-islamabad1-1",
+      "NetIO": "549kB / 580kB",
+      "PIDs": "126"
+    },
+    {
+      "BlockIO": "0B / 2.2MB",
+      "CPUPerc": "2.36%",
+      "Container": "f42207eabe95b780fd9133b1cc8fedb006deb02da36bcc67cfb7aaf8418d8948",
+      "ID": "f42207eabe95",
+      "MemPerc": "31.06%",
+      "MemUsage": "159MiB / 512MiB",
+      "Name": "safarlink-express-islamabad2-1",
+      "NetIO": "482kB / 467kB",
+      "PIDs": "122"
+    },
+    {
+      "BlockIO": "0B / 2.2MB",
+      "CPUPerc": "2.67%",
+      "Container": "04f1186fe9b3de9c20bfb79479658edafdd7e0640d435f3b351cdd2ed9b9fa9a",
+      "ID": "04f1186fe9b3",
+      "MemPerc": "30.83%",
+      "MemUsage": "157.9MiB / 512MiB",
+      "Name": "safarlink-express-islamabad3-1",
+      "NetIO": "487kB / 480kB",
+      "PIDs": "118"
+    },
+    {
+      "BlockIO": "0B / 2.23MB",
+      "CPUPerc": "4.35%",
+      "Container": "25b130aaca210e292b25125cb7b289a7e8422bb612b6880c662ce135bec44614",
+      "ID": "25b130aaca21",
+      "MemPerc": "31.82%",
+      "MemUsage": "162.9MiB / 512MiB",
+      "Name": "safarlink-express-karachi1-1",
+      "NetIO": "660kB / 674kB",
+      "PIDs": "132"
+    },
+    {
+      "BlockIO": "0B / 2.14MB",
+      "CPUPerc": "2.95%",
+      "Container": "aef5558ad97a2ed5f6ae2adc788757c1eca68d814f0bff37bee0f4968c6c1d4e",
+      "ID": "aef5558ad97a",
+      "MemPerc": "30.63%",
+      "MemUsage": "156.8MiB / 512MiB",
+      "Name": "safarlink-express-karachi2-1",
+      "NetIO": "547kB / 527kB",
+      "PIDs": "120"
+    },
+    {
+      "BlockIO": "0B / 2.17MB",
+      "CPUPerc": "2.87%",
+      "Container": "4fcbb9860026cc938d16f6310e3452235f3fb60946b48d715c5ae8eb67a1d87b",
+      "ID": "4fcbb9860026",
+      "MemPerc": "30.33%",
+      "MemUsage": "155.3MiB / 512MiB",
+      "Name": "safarlink-express-karachi3-1",
+      "NetIO": "479kB / 462kB",
+      "PIDs": "121"
+    },
+    {
+      "BlockIO": "0B / 4.12MB",
+      "CPUPerc": "3.94%",
+      "Container": "80fd4f3ea2acef2cf0385337ea5b7c96641440e78d0f36b382e1acce0455978f",
+      "ID": "80fd4f3ea2ac",
+      "MemPerc": "34.66%",
+      "MemUsage": "177.5MiB / 512MiB",
+      "Name": "safarlink-express-lahore1-1",
+      "NetIO": "1.53MB / 1.66MB",
+      "PIDs": "158"
+    },
+    {
+      "BlockIO": "0B / 3.65MB",
+      "CPUPerc": "2.57%",
+      "Container": "057993e940c7832174d77cb9a7b2b2a9735230f77ed16a6ea94879af1537b5ac",
+      "ID": "057993e940c7",
+      "MemPerc": "33.26%",
+      "MemUsage": "170.3MiB / 512MiB",
+      "Name": "safarlink-express-lahore2-1",
+      "NetIO": "1MB / 961kB",
+      "PIDs": "132"
+    },
+    {
+      "BlockIO": "0B / 3.67MB",
+      "CPUPerc": "2.55%",
+      "Container": "50cb24cd80c0cf4601a6350fdbed26d10bda97326283b0ecd4e6558afab1d755",
+      "ID": "50cb24cd80c0",
+      "MemPerc": "32.85%",
+      "MemUsage": "168.2MiB / 512MiB",
+      "Name": "safarlink-express-lahore3-1",
+      "NetIO": "950kB / 895kB",
+      "PIDs": "135"
+    },
+    {
+      "BlockIO": "0B / 4.1kB",
+      "CPUPerc": "0.16%",
+      "Container": "0e865111302b3ab40a35d1a2deb0416c6897a9dc3a11fbf1963c01eb33cb3b0b",
+      "ID": "0e865111302b",
+      "MemPerc": "6.65%",
+      "MemUsage": "25.54MiB / 384MiB",
+      "Name": "safarlink-express-mongos-1",
+      "NetIO": "205kB / 159kB",
+      "PIDs": "36"
+    },
+    {
+      "BlockIO": "35.8MB / 96.6MB",
+      "CPUPerc": "1.81%",
+      "Container": "ccc8cc22ea24145ec401f57b1e31616e669a0237563c3eddf886ccaf22d9235c",
+      "ID": "ccc8cc22ea24",
+      "MemPerc": "29.01%",
+      "MemUsage": "742.6MiB / 2.5GiB",
+      "Name": "safarlink-express-sqlserver-1",
+      "NetIO": "8.93kB / 4.75kB",
+      "PIDs": "183"
+    }
+  ],
+  "measuredContainerMemoryGiB": 2.184,
+  "memoryMeasurementMethod": "docker stats --no-stream snapshot; excludes reclaimable cache on Linux; not a peak measurement",
+  "deploymentLimits": {
+    "logicalRegionsOnOnePhysicalHost": true,
+    "singlePointsOfFailure": [
+      "physical host",
+      "SQL Server",
+      "mongos"
+    ],
+    "coupledRoles": "Lahore application data and cluster metadata share one replica set"
+  },
+  "limits": {
+    "crossShardDataQueriesAndTransactions": "Supported by topology; not executed without application collections",
+    "failoverAndNetworkPartitions": "Not exercised by this read-only verification",
+    "lag": "Idle heartbeat snapshot, not a workload or latency benchmark"
+  }
+}

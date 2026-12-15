@@ -1,0 +1,44 @@
+Created for Phase 6:
+query_optimization/__init__.py
+query_optimization/measure.py — actual XML/IO/TIME capture, result hashes and medians.
+query_optimization/indexes.py — named nonunique candidates, constraint-drop guards and retained whitelist.
+query_optimization/correctness_indexes.json — actual original eighteen-index catalog.
+query_optimization/retained_indexes.json — final empty live-index set, with a decision for every candidate.
+query_optimization/workload.py — five-query two-by-two measurements.
+query_optimization/ablation.py — date/aggregation components and separate Q1 index effects.
+query_optimization/structure.py — observed B+ tree metadata and separate estimates.
+query_optimization/lab.py — ownership-checked isolated schema lifecycle.
+query_optimization/experiments.py — statistics, hash partitioning and write-cost experiments.
+query_optimization/decision.py — requires explicit ratio source/units; no default ratio.
+query_optimization/report.py — derived evidence report and XML reanalysis.
+query_optimization/sql/q1_baseline.sql, q1_rewrite.sql
+query_optimization/sql/q2_baseline.sql, q2_rewrite.sql
+query_optimization/sql/q3_baseline.sql, q3_rewrite.sql
+query_optimization/sql/q4_baseline.sql, q4_rewrite.sql
+query_optimization/sql/q5_baseline.sql, q5_rewrite.sql
+query_optimization/sql/q1_date_only.sql, q1_aggregate_only.sql, q2_date_only.sql, q2_aggregate_only.sql
+query_optimization/sql/candidate_indexes.sql — exact candidate DDL reference, not a retained deployment set.
+query_optimization/sql/statistics_setup.sql, statistics_shift.sql, statistics_query.sql, statistics_refresh.sql
+query_optimization/sql/hash_setup.sql
+query_optimization/sql/write_setup.sql, write_reset.sql, write_update.sql
+tests/test_query_measurement.py — nine parser, equivalence, median and safety tests.
+docs/phase6.md, phase6_optimizer.md, phase6_indexes.md, phase6_coverage.md
+evidence/phase6* — genuine plans, raw samples, derived reports and validation records.
+
+Modified for Phase 6:
+README.md — measured state, missing context, reproduction and evidence links.
+tests/integration/test_programming.py — exact eighteen-index baseline plus explicit retained whitelist.
+scripts/verify_programming.py — report total indexes separately from preserved correctness indexes.
+
+Preserved:
+Original dataset/artifacts, schemas, constraints, Phase 5 SQL programming objects,
+database connections/credentials, Docker topology, volumes and unrelated services.
+No performance index is retained after the operation-aware decision; all 18 correctness indexes remain.
+
+Finalization additions/updates:
+query_optimization/case_profile.json — sourced two-operation workload, explicit unknowns and sensitivity assumption.
+docs/phase6_requirements.md — exact supplied sections 3.2–3.6 and proposal rates.
+query_optimization/decision.py and report.py — operation-aware decision and reuse-only final report.
+docs/phase6.md, phase6_indexes.md, phase6_coverage.md and README.md — final numbered mapping and retention decisions.
+evidence/phase6_index_decision.json, phase6_summary.json, phase6_results.txt and phase6_finalization_checks.json.
+No further experiments, full test run, database writes, index installation, commit or push.

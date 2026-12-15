@@ -1,0 +1,30 @@
+{
+  "captured_at": "2026-12-14T20:27:36.227393+00:00",
+  "all_55_pre_infrastructure_volumes_retained": true,
+  "current_volume_count": 65,
+  "project_container_ids_unchanged_since_phase4": true,
+  "unrelated_containers": {
+    "trusted-web-redis": "running",
+    "trusted-web-arangodb": "running",
+    "trustly-web-mongodb": "running",
+    "trustly-web-mailpit": "running",
+    "trusted-web-tor": "running",
+    "trusted-crawler-celery": "running",
+    "trusted-crawler-redis": "running"
+  },
+  "all_eleven_project_services_healthy": true,
+  "project_restarts": {
+    "islamabad1": 0,
+    "islamabad2": 0,
+    "islamabad3": 0,
+    "karachi1": 0,
+    "karachi2": 0,
+    "karachi3": 0,
+    "lahore1": 0,
+    "lahore2": 0,
+    "lahore3": 0,
+    "mongos": 0,
+    "sqlserver": 0
+  },
+  "any_project_oom_kill": false
+}

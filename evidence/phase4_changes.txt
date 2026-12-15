@@ -1,0 +1,22 @@
+Modified for Phase 4 (Phase 1–3 files retained):
+README.md — dataset workflow, status, reproduction commands and evidence links.
+requirements.txt — Faker==40.69.0 patch pin.
+backend/app/database.py — optional SQL query timeout; default remains 10 seconds.
+
+Created for Phase 4:
+data_generation/__init__.py
+data_generation/common.py — target counts, typed serialization, hashes and batches.
+data_generation/generate.py — required group seed, synthetic SQL rows and Mongo templates.
+data_generation/load.py — ownership marker, table transactions, batch insertion and safe reuse.
+data_generation/verify.py — full content/relationships/finance/skew/anomaly/physical-placement checks.
+data_generation/measure.py — real resource and storage snapshots.
+mongodb/verify-dataset-placement.js — direct shard-primary regional counts.
+tests/test_dataset.py — 15 offline cases covering required seeds, deterministic IDs, batching and safety guards.
+docs/phase4.md — algorithm, tradeoffs, recovery, verification and individual viva preparation.
+evidence/phase4_*.json, evidence/phase4_tests.xml, this file and phase4_commands.txt — captured results.
+
+Generated locally, ignored by Git:
+data_generation/output/ — twelve JSONL files plus seed/hash/count/timing manifest.
+data_generation/output/reproducibility/ — independent second generation, matching all twelve hashes.
+
+No schema, validator, Compose, persistent-volume or private .env changes.

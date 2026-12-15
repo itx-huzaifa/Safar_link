@@ -1,0 +1,3624 @@
+{
+  "capturedAt": "2026-12-14T18:48:18.756653+00:00",
+  "status": "passed",
+  "before": {
+    "sqlDatabase": "safarlink",
+    "columns": [
+      {
+        "table_name": "Booking",
+        "column_name": "booking_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "booking_reference",
+        "data_type": "uniqueidentifier",
+        "max_length": 16,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "passenger_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "trip_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "seat_no",
+        "data_type": "smallint",
+        "max_length": 2,
+        "precision": 5,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "quoted_fare",
+        "data_type": "decimal",
+        "max_length": 9,
+        "precision": 12,
+        "scale": 2,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "booking_status",
+        "data_type": "varchar",
+        "max_length": 9,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "created_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "hold_expires_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "confirmed_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": true,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "cancelled_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": true,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "released_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": true,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "row_version",
+        "data_type": "timestamp",
+        "max_length": 8,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Bus",
+        "column_name": "bus_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "table_name": "Bus",
+        "column_name": "registration_no",
+        "data_type": "varchar",
+        "max_length": 24,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Bus",
+        "column_name": "vehicle_label",
+        "data_type": "nvarchar",
+        "max_length": 200,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Bus",
+        "column_name": "service_class",
+        "data_type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Bus",
+        "column_name": "home_region",
+        "data_type": "varchar",
+        "max_length": 9,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Bus",
+        "column_name": "operational_status",
+        "data_type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Passenger",
+        "column_name": "passenger_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "table_name": "Passenger",
+        "column_name": "full_name",
+        "data_type": "nvarchar",
+        "max_length": 240,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Passenger",
+        "column_name": "email",
+        "data_type": "nvarchar",
+        "max_length": 508,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": true,
+        "is_identity": false
+      },
+      {
+        "table_name": "Passenger",
+        "column_name": "phone",
+        "data_type": "varchar",
+        "max_length": 20,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Passenger",
+        "column_name": "home_region",
+        "data_type": "varchar",
+        "max_length": 9,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Passenger",
+        "column_name": "created_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "payment_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "booking_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "operation_kind",
+        "data_type": "varchar",
+        "max_length": 6,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "amount",
+        "data_type": "decimal",
+        "max_length": 9,
+        "precision": 12,
+        "scale": 2,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "payment_status",
+        "data_type": "varchar",
+        "max_length": 9,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "gateway_provider",
+        "data_type": "varchar",
+        "max_length": 32,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "gateway_event_id",
+        "data_type": "varchar",
+        "max_length": 128,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": true,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "failure_code",
+        "data_type": "varchar",
+        "max_length": 64,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": true,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "created_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "settled_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": true,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "row_version",
+        "data_type": "timestamp",
+        "max_length": 8,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route",
+        "column_name": "route_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "table_name": "Route",
+        "column_name": "route_code",
+        "data_type": "varchar",
+        "max_length": 24,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route",
+        "column_name": "route_name",
+        "data_type": "nvarchar",
+        "max_length": 240,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route",
+        "column_name": "owner_region",
+        "data_type": "varchar",
+        "max_length": 9,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route",
+        "column_name": "route_status",
+        "data_type": "varchar",
+        "max_length": 8,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route_Segment",
+        "column_name": "route_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route_Segment",
+        "column_name": "segment_no",
+        "data_type": "smallint",
+        "max_length": 2,
+        "precision": 5,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route_Segment",
+        "column_name": "from_terminal_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route_Segment",
+        "column_name": "to_terminal_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route_Segment",
+        "column_name": "distance_km",
+        "data_type": "decimal",
+        "max_length": 5,
+        "precision": 9,
+        "scale": 2,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route_Segment",
+        "column_name": "planned_minutes",
+        "data_type": "smallint",
+        "max_length": 2,
+        "precision": 5,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Terminal",
+        "column_name": "terminal_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "table_name": "Terminal",
+        "column_name": "terminal_code",
+        "data_type": "varchar",
+        "max_length": 24,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Terminal",
+        "column_name": "terminal_name",
+        "data_type": "nvarchar",
+        "max_length": 240,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Terminal",
+        "column_name": "region",
+        "data_type": "varchar",
+        "max_length": 9,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Terminal",
+        "column_name": "address",
+        "data_type": "nvarchar",
+        "max_length": 600,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip",
+        "column_name": "trip_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "table_name": "Trip",
+        "column_name": "route_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip",
+        "column_name": "bus_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip",
+        "column_name": "departure_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip",
+        "column_name": "arrival_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip",
+        "column_name": "trip_status",
+        "data_type": "varchar",
+        "max_length": 10,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip_Seat",
+        "column_name": "trip_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip_Seat",
+        "column_name": "seat_no",
+        "data_type": "smallint",
+        "max_length": 2,
+        "precision": 5,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip_Seat",
+        "column_name": "seat_label",
+        "data_type": "varchar",
+        "max_length": 8,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip_Seat",
+        "column_name": "seat_class",
+        "data_type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip_Seat",
+        "column_name": "list_fare",
+        "data_type": "decimal",
+        "max_length": 9,
+        "precision": 12,
+        "scale": 2,
+        "is_nullable": false,
+        "is_identity": false
+      }
+    ],
+    "foreignKeys": [
+      {
+        "child_table": "Booking",
+        "name": "FK_Booking_Passenger",
+        "parent_table": "Passenger",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Booking",
+        "name": "FK_Booking_Seat",
+        "parent_table": "Trip_Seat",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Payment",
+        "name": "FK_Payment_Booking",
+        "parent_table": "Booking",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Route_Segment",
+        "name": "FK_RouteSegment_From",
+        "parent_table": "Terminal",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Route_Segment",
+        "name": "FK_RouteSegment_Route",
+        "parent_table": "Route",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Route_Segment",
+        "name": "FK_RouteSegment_To",
+        "parent_table": "Terminal",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Trip",
+        "name": "FK_Trip_Bus",
+        "parent_table": "Bus",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Trip",
+        "name": "FK_Trip_Route",
+        "parent_table": "Route",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Trip_Seat",
+        "name": "FK_TripSeat_Trip",
+        "parent_table": "Trip",
+        "is_disabled": false,
+        "is_not_trusted": false
+      }
+    ],
+    "checks": [
+      {
+        "name": "CK_Booking_Cancellation",
+        "definition": "([cancelled_at] IS NULL OR [cancelled_at]>=[created_at] AND ([confirmed_at] IS NULL OR [cancelled_at]>=[confirmed_at]))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Booking_Confirmation",
+        "definition": "([confirmed_at] IS NULL OR [confirmed_at]>=[created_at] AND [confirmed_at]<=[hold_expires_at])",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Booking_Deadline",
+        "definition": "([hold_expires_at]>[created_at])",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Booking_Fare",
+        "definition": "([quoted_fare]>=(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Booking_Lifecycle",
+        "definition": "([booking_status]='HELD' AND [confirmed_at] IS NULL AND [cancelled_at] IS NULL AND [released_at] IS NULL OR [booking_status]='CONFIRMED' AND [confirmed_at] IS NOT NULL AND [cancelled_at] IS NULL AND [released_at] IS NULL OR [booking_status]='CANCELLED' AND [cancelled_at] IS NOT NULL AND [released_at] IS NOT NULL AND [released_at]=[cancelled_at] OR [booking_status]='EXPIRED' AND [confirmed_at] IS NULL AND [cancelled_at] IS NULL AND [released_at] IS NOT NULL AND [released_at]>=[hold_expires_at])",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Bus_Class",
+        "definition": "([service_class]='SLEEPER' OR [service_class]='EXECUTIVE' OR [service_class]='STANDARD')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Bus_Label",
+        "definition": "(len(ltrim(rtrim([vehicle_label])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Bus_Region",
+        "definition": "([home_region]='Karachi' OR [home_region]='Islamabad' OR [home_region]='Lahore')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Bus_Registration",
+        "definition": "(len(ltrim(rtrim([registration_no])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Bus_Status",
+        "definition": "([operational_status]='RETIRED' OR [operational_status]='MAINTENANCE' OR [operational_status]='ACTIVE')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Passenger_Email",
+        "definition": "([email] IS NULL OR [email] like N'%_@_%._%')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Passenger_Name",
+        "definition": "(len(ltrim(rtrim([full_name])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Passenger_Phone",
+        "definition": "(len([phone])>=(8) AND len([phone])<=(16) AND left([phone],(1))='+' AND NOT substring([phone],(2),(19)) like '%[^0-9]%')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Passenger_Region",
+        "definition": "([home_region]='Karachi' OR [home_region]='Islamabad' OR [home_region]='Lahore')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Payment_Amount",
+        "definition": "([amount]>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Payment_Event",
+        "definition": "(([gateway_event_id] IS NULL OR len(ltrim(rtrim([gateway_event_id])))>(0)) AND ([payment_status]<>'SUCCEEDED' OR [gateway_event_id] IS NOT NULL))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Payment_Kind",
+        "definition": "([operation_kind]='REFUND' OR [operation_kind]='CHARGE')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Payment_Lifecycle",
+        "definition": "([payment_status]='PENDING' AND [settled_at] IS NULL OR ([payment_status]='CANCELLED' OR [payment_status]='FAILED' OR [payment_status]='SUCCEEDED') AND [settled_at] IS NOT NULL AND [settled_at]>=[created_at])",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Payment_Provider",
+        "definition": "(len(ltrim(rtrim([gateway_provider])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Route_Code",
+        "definition": "(len(ltrim(rtrim([route_code])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Route_Name",
+        "definition": "(len(ltrim(rtrim([route_name])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Route_Region",
+        "definition": "([owner_region]='Karachi' OR [owner_region]='Islamabad' OR [owner_region]='Lahore')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Route_Status",
+        "definition": "([route_status]='RETIRED' OR [route_status]='ACTIVE' OR [route_status]='DRAFT')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_RouteSegment_Distance",
+        "definition": "([distance_km]>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_RouteSegment_Duration",
+        "definition": "([planned_minutes]>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_RouteSegment_Endpoints",
+        "definition": "([from_terminal_id]<>[to_terminal_id])",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_RouteSegment_Sequence",
+        "definition": "([segment_no]>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Terminal_Address",
+        "definition": "(len(ltrim(rtrim([address])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Terminal_Code",
+        "definition": "(len(ltrim(rtrim([terminal_code])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Terminal_Name",
+        "definition": "(len(ltrim(rtrim([terminal_name])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Terminal_Region",
+        "definition": "([region]='Karachi' OR [region]='Islamabad' OR [region]='Lahore')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Trip_Status",
+        "definition": "([trip_status]='CANCELLED' OR [trip_status]='COMPLETED' OR [trip_status]='DEPARTED' OR [trip_status]='BOARDING' OR [trip_status]='SCHEDULED')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Trip_Times",
+        "definition": "([arrival_at]>[departure_at])",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_TripSeat_Class",
+        "definition": "([seat_class]='SLEEPER' OR [seat_class]='EXECUTIVE' OR [seat_class]='STANDARD')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_TripSeat_Fare",
+        "definition": "([list_fare]>=(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_TripSeat_Label",
+        "definition": "(len(ltrim(rtrim([seat_label])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_TripSeat_Number",
+        "definition": "([seat_no]>=(1) AND [seat_no]<=(80))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      }
+    ],
+    "indexes": [
+      {
+        "table_name": "Booking",
+        "name": "PK_Booking",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Booking",
+        "name": "UQ_Booking_Reference",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Booking",
+        "name": "UX_Booking_ActiveSeat",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": "([released_at] IS NULL)"
+      },
+      {
+        "table_name": "Bus",
+        "name": "PK_Bus",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Bus",
+        "name": "UQ_Bus_Registration",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Passenger",
+        "name": "PK_Passenger",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Passenger",
+        "name": "UX_Passenger_Email",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": "([email] IS NOT NULL)"
+      },
+      {
+        "table_name": "Payment",
+        "name": "PK_Payment",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Payment",
+        "name": "UX_Payment_GatewayEvent",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": "([gateway_event_id] IS NOT NULL)"
+      },
+      {
+        "table_name": "Route",
+        "name": "PK_Route",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Route",
+        "name": "UQ_Route_Code",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Route_Segment",
+        "name": "PK_Route_Segment",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Terminal",
+        "name": "PK_Terminal",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Terminal",
+        "name": "UQ_Terminal_Code",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Trip",
+        "name": "PK_Trip",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Trip",
+        "name": "UQ_Trip_BusDeparture",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Trip_Seat",
+        "name": "PK_Trip_Seat",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Trip_Seat",
+        "name": "UQ_TripSeat_Label",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": null
+      }
+    ],
+    "defaults": [
+      {
+        "table_name": "Booking",
+        "name": "DF_Booking_Created",
+        "definition": "(sysutcdatetime())"
+      },
+      {
+        "table_name": "Booking",
+        "name": "DF_Booking_Expiry",
+        "definition": "(dateadd(minute,(15),sysutcdatetime()))"
+      },
+      {
+        "table_name": "Booking",
+        "name": "DF_Booking_Reference",
+        "definition": "(newid())"
+      },
+      {
+        "table_name": "Booking",
+        "name": "DF_Booking_Status",
+        "definition": "('HELD')"
+      },
+      {
+        "table_name": "Bus",
+        "name": "DF_Bus_Status",
+        "definition": "('ACTIVE')"
+      },
+      {
+        "table_name": "Passenger",
+        "name": "DF_Passenger_Created",
+        "definition": "(sysutcdatetime())"
+      },
+      {
+        "table_name": "Payment",
+        "name": "DF_Payment_Created",
+        "definition": "(sysutcdatetime())"
+      },
+      {
+        "table_name": "Payment",
+        "name": "DF_Payment_Status",
+        "definition": "('PENDING')"
+      },
+      {
+        "table_name": "Route",
+        "name": "DF_Route_Status",
+        "definition": "('DRAFT')"
+      },
+      {
+        "table_name": "Trip",
+        "name": "DF_Trip_Status",
+        "definition": "('SCHEDULED')"
+      }
+    ],
+    "deferredProgrammingObjects": [],
+    "sqlRowCounts": {
+      "Passenger": 0,
+      "Bus": 0,
+      "Terminal": 0,
+      "Route": 0,
+      "Route_Segment": 0,
+      "Trip": 0,
+      "Trip_Seat": 0,
+      "Booking": 0,
+      "Payment": 0
+    },
+    "mongoDatabase": "safarlink",
+    "collections": {
+      "Booking_Activity": {
+        "options": {
+          "validator": {
+            "$jsonSchema": {
+              "bsonType": "object",
+              "required": [
+                "_id",
+                "region",
+                "schema_version",
+                "booking_id",
+                "source",
+                "source_version",
+                "occurred_at",
+                "activity_type",
+                "actor",
+                "details"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "_id": {
+                  "bsonType": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                },
+                "region": {
+                  "enum": [
+                    "Lahore",
+                    "Islamabad",
+                    "Karachi"
+                  ]
+                },
+                "schema_version": {
+                  "bsonType": "int",
+                  "enum": [
+                    1
+                  ]
+                },
+                "booking_id": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1
+                },
+                "source": {
+                  "enum": [
+                    "SQL_SERVER"
+                  ]
+                },
+                "source_version": {
+                  "bsonType": "string",
+                  "pattern": "^[0-9A-Fa-f]{16}$"
+                },
+                "occurred_at": {
+                  "bsonType": "date"
+                },
+                "activity_type": {
+                  "enum": [
+                    "HOLD_CREATED",
+                    "HOLD_EXPIRED",
+                    "BOOKING_CONFIRMED",
+                    "BOOKING_CANCELLED"
+                  ]
+                },
+                "actor": {
+                  "bsonType": "object",
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "SYSTEM",
+                        "PASSENGER",
+                        "STAFF"
+                      ]
+                    },
+                    "reference": {
+                      "bsonType": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  }
+                },
+                "details": {
+                  "bsonType": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "channel": {
+                      "enum": [
+                        "WEB",
+                        "API",
+                        "STAFF"
+                      ]
+                    },
+                    "reason": {
+                      "bsonType": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    },
+                    "seat_no": {
+                      "bsonType": [
+                        "int",
+                        "long"
+                      ],
+                      "minimum": 1,
+                      "maximum": 80
+                    },
+                    "correlation_id": {
+                      "bsonType": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "context": {
+                      "bsonType": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        },
+        "indexes": [
+          {
+            "v": 2,
+            "key": {
+              "_id": 1
+            },
+            "name": "_id_"
+          },
+          {
+            "v": 2,
+            "key": {
+              "region": 1,
+              "_id": 1
+            },
+            "name": "uq_region_id",
+            "unique": true
+          }
+        ],
+        "shardKey": {
+          "region": 1,
+          "_id": 1
+        },
+        "uniqueShardKey": true,
+        "zones": [
+          {
+            "ns": "safarlink.Booking_Activity",
+            "min": {
+              "region": "Islamabad",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Islamabad",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Islamabad"
+          },
+          {
+            "ns": "safarlink.Booking_Activity",
+            "min": {
+              "region": "Karachi",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Karachi",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Karachi"
+          },
+          {
+            "ns": "safarlink.Booking_Activity",
+            "min": {
+              "region": "Lahore",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Lahore",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Lahore"
+          }
+        ],
+        "documentCount": 0
+      },
+      "Payment_Event": {
+        "options": {
+          "validator": {
+            "$jsonSchema": {
+              "bsonType": "object",
+              "required": [
+                "_id",
+                "region",
+                "schema_version",
+                "booking_id",
+                "source",
+                "source_version",
+                "occurred_at",
+                "payment_id",
+                "operation_kind",
+                "status",
+                "amount",
+                "currency",
+                "gateway"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "_id": {
+                  "bsonType": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                },
+                "region": {
+                  "enum": [
+                    "Lahore",
+                    "Islamabad",
+                    "Karachi"
+                  ]
+                },
+                "schema_version": {
+                  "bsonType": "int",
+                  "enum": [
+                    1
+                  ]
+                },
+                "booking_id": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1
+                },
+                "source": {
+                  "enum": [
+                    "SQL_SERVER"
+                  ]
+                },
+                "source_version": {
+                  "bsonType": "string",
+                  "pattern": "^[0-9A-Fa-f]{16}$"
+                },
+                "occurred_at": {
+                  "bsonType": "date"
+                },
+                "payment_id": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1
+                },
+                "operation_kind": {
+                  "enum": [
+                    "CHARGE",
+                    "REFUND"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "PENDING",
+                    "SUCCEEDED",
+                    "FAILED",
+                    "CANCELLED"
+                  ]
+                },
+                "amount": {
+                  "bsonType": "decimal",
+                  "minimum": 0,
+                  "exclusiveMinimum": true
+                },
+                "currency": {
+                  "enum": [
+                    "PKR"
+                  ]
+                },
+                "gateway": {
+                  "bsonType": "object",
+                  "required": [
+                    "provider",
+                    "event_id"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "provider": {
+                      "bsonType": "string",
+                      "minLength": 1,
+                      "maxLength": 32
+                    },
+                    "event_id": {
+                      "bsonType": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "response_code": {
+                      "bsonType": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "metadata": {
+                      "bsonType": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        },
+        "indexes": [
+          {
+            "v": 2,
+            "key": {
+              "_id": 1
+            },
+            "name": "_id_"
+          },
+          {
+            "v": 2,
+            "key": {
+              "region": 1,
+              "_id": 1
+            },
+            "name": "uq_region_id",
+            "unique": true
+          }
+        ],
+        "shardKey": {
+          "region": 1,
+          "_id": 1
+        },
+        "uniqueShardKey": true,
+        "zones": [
+          {
+            "ns": "safarlink.Payment_Event",
+            "min": {
+              "region": "Islamabad",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Islamabad",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Islamabad"
+          },
+          {
+            "ns": "safarlink.Payment_Event",
+            "min": {
+              "region": "Karachi",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Karachi",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Karachi"
+          },
+          {
+            "ns": "safarlink.Payment_Event",
+            "min": {
+              "region": "Lahore",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Lahore",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Lahore"
+          }
+        ],
+        "documentCount": 0
+      },
+      "Passenger_Review": {
+        "options": {
+          "validator": {
+            "$jsonSchema": {
+              "bsonType": "object",
+              "required": [
+                "_id",
+                "region",
+                "schema_version",
+                "booking_id",
+                "source",
+                "passenger_id",
+                "trip_id",
+                "created_at",
+                "revision",
+                "rating",
+                "text",
+                "moderation"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "_id": {
+                  "bsonType": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                },
+                "region": {
+                  "enum": [
+                    "Lahore",
+                    "Islamabad",
+                    "Karachi"
+                  ]
+                },
+                "schema_version": {
+                  "bsonType": "int",
+                  "enum": [
+                    1
+                  ]
+                },
+                "booking_id": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1
+                },
+                "source": {
+                  "enum": [
+                    "PASSENGER"
+                  ]
+                },
+                "passenger_id": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1
+                },
+                "trip_id": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1
+                },
+                "created_at": {
+                  "bsonType": "date"
+                },
+                "revision": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1
+                },
+                "rating": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "title": {
+                  "bsonType": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "text": {
+                  "bsonType": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "tags": {
+                  "bsonType": "array",
+                  "maxItems": 10,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "PUNCTUAL",
+                      "COMFORTABLE",
+                      "CLEAN",
+                      "FRIENDLY_STAFF",
+                      "DELAYED"
+                    ]
+                  }
+                },
+                "aspects": {
+                  "bsonType": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "punctuality": {
+                      "bsonType": [
+                        "int",
+                        "long"
+                      ],
+                      "minimum": 1,
+                      "maximum": 5
+                    },
+                    "cleanliness": {
+                      "bsonType": [
+                        "int",
+                        "long"
+                      ],
+                      "minimum": 1,
+                      "maximum": 5
+                    },
+                    "comfort": {
+                      "bsonType": [
+                        "int",
+                        "long"
+                      ],
+                      "minimum": 1,
+                      "maximum": 5
+                    }
+                  }
+                },
+                "moderation": {
+                  "bsonType": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "PENDING",
+                        "PUBLISHED",
+                        "REJECTED"
+                      ]
+                    },
+                    "reason": {
+                      "bsonType": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        },
+        "indexes": [
+          {
+            "v": 2,
+            "key": {
+              "_id": 1
+            },
+            "name": "_id_"
+          },
+          {
+            "v": 2,
+            "key": {
+              "region": 1,
+              "_id": 1
+            },
+            "name": "uq_region_id",
+            "unique": true
+          }
+        ],
+        "shardKey": {
+          "region": 1,
+          "_id": 1
+        },
+        "uniqueShardKey": true,
+        "zones": [
+          {
+            "ns": "safarlink.Passenger_Review",
+            "min": {
+              "region": "Islamabad",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Islamabad",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Islamabad"
+          },
+          {
+            "ns": "safarlink.Passenger_Review",
+            "min": {
+              "region": "Karachi",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Karachi",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Karachi"
+          },
+          {
+            "ns": "safarlink.Passenger_Review",
+            "min": {
+              "region": "Lahore",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Lahore",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Lahore"
+          }
+        ],
+        "documentCount": 0
+      }
+    },
+    "registeredShards": [
+      {
+        "_id": "config",
+        "host": "lahore_rs/lahore1:27017,lahore2:27017,lahore3:27017",
+        "tags": [
+          "Lahore"
+        ],
+        "state": 1,
+        "topologyTime": {
+          "$timestamp": {
+            "t": 1797272146,
+            "i": 10
+          }
+        },
+        "replSetConfigVersion": -1
+      },
+      {
+        "_id": "islamabad_rs",
+        "host": "islamabad_rs/islamabad1:27017,islamabad2:27017,islamabad3:27017",
+        "tags": [
+          "Islamabad"
+        ],
+        "state": 1,
+        "topologyTime": {
+          "$timestamp": {
+            "t": 1797272147,
+            "i": 14
+          }
+        },
+        "replSetConfigVersion": -1
+      },
+      {
+        "_id": "karachi_rs",
+        "host": "karachi_rs/karachi1:27017,karachi2:27017,karachi3:27017",
+        "tags": [
+          "Karachi"
+        ],
+        "state": 1,
+        "topologyTime": {
+          "$timestamp": {
+            "t": 1797272148,
+            "i": 11
+          }
+        },
+        "replSetConfigVersion": -1
+      }
+    ],
+    "legacyReservedNamespaces": [
+      "safarlink.booking_activity",
+      "safarlink.passenger_reviews",
+      "safarlink.payment_events"
+    ]
+  },
+  "tests": {
+    "command": "SAFARLINK_INTEGRATION=1 python -m pytest -q --tb=short tests",
+    "exitCode": 0,
+    "stdout": "........................................................................ [ 96%]\n...                                                                      [100%]\n75 passed in 6.64s\n",
+    "stderr": ""
+  },
+  "after": {
+    "sqlDatabase": "safarlink",
+    "columns": [
+      {
+        "table_name": "Booking",
+        "column_name": "booking_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "booking_reference",
+        "data_type": "uniqueidentifier",
+        "max_length": 16,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "passenger_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "trip_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "seat_no",
+        "data_type": "smallint",
+        "max_length": 2,
+        "precision": 5,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "quoted_fare",
+        "data_type": "decimal",
+        "max_length": 9,
+        "precision": 12,
+        "scale": 2,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "booking_status",
+        "data_type": "varchar",
+        "max_length": 9,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "created_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "hold_expires_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "confirmed_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": true,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "cancelled_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": true,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "released_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": true,
+        "is_identity": false
+      },
+      {
+        "table_name": "Booking",
+        "column_name": "row_version",
+        "data_type": "timestamp",
+        "max_length": 8,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Bus",
+        "column_name": "bus_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "table_name": "Bus",
+        "column_name": "registration_no",
+        "data_type": "varchar",
+        "max_length": 24,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Bus",
+        "column_name": "vehicle_label",
+        "data_type": "nvarchar",
+        "max_length": 200,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Bus",
+        "column_name": "service_class",
+        "data_type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Bus",
+        "column_name": "home_region",
+        "data_type": "varchar",
+        "max_length": 9,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Bus",
+        "column_name": "operational_status",
+        "data_type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Passenger",
+        "column_name": "passenger_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "table_name": "Passenger",
+        "column_name": "full_name",
+        "data_type": "nvarchar",
+        "max_length": 240,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Passenger",
+        "column_name": "email",
+        "data_type": "nvarchar",
+        "max_length": 508,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": true,
+        "is_identity": false
+      },
+      {
+        "table_name": "Passenger",
+        "column_name": "phone",
+        "data_type": "varchar",
+        "max_length": 20,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Passenger",
+        "column_name": "home_region",
+        "data_type": "varchar",
+        "max_length": 9,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Passenger",
+        "column_name": "created_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "payment_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "booking_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "operation_kind",
+        "data_type": "varchar",
+        "max_length": 6,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "amount",
+        "data_type": "decimal",
+        "max_length": 9,
+        "precision": 12,
+        "scale": 2,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "payment_status",
+        "data_type": "varchar",
+        "max_length": 9,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "gateway_provider",
+        "data_type": "varchar",
+        "max_length": 32,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "gateway_event_id",
+        "data_type": "varchar",
+        "max_length": 128,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": true,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "failure_code",
+        "data_type": "varchar",
+        "max_length": 64,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": true,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "created_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "settled_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": true,
+        "is_identity": false
+      },
+      {
+        "table_name": "Payment",
+        "column_name": "row_version",
+        "data_type": "timestamp",
+        "max_length": 8,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route",
+        "column_name": "route_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "table_name": "Route",
+        "column_name": "route_code",
+        "data_type": "varchar",
+        "max_length": 24,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route",
+        "column_name": "route_name",
+        "data_type": "nvarchar",
+        "max_length": 240,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route",
+        "column_name": "owner_region",
+        "data_type": "varchar",
+        "max_length": 9,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route",
+        "column_name": "route_status",
+        "data_type": "varchar",
+        "max_length": 8,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route_Segment",
+        "column_name": "route_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route_Segment",
+        "column_name": "segment_no",
+        "data_type": "smallint",
+        "max_length": 2,
+        "precision": 5,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route_Segment",
+        "column_name": "from_terminal_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route_Segment",
+        "column_name": "to_terminal_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route_Segment",
+        "column_name": "distance_km",
+        "data_type": "decimal",
+        "max_length": 5,
+        "precision": 9,
+        "scale": 2,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Route_Segment",
+        "column_name": "planned_minutes",
+        "data_type": "smallint",
+        "max_length": 2,
+        "precision": 5,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Terminal",
+        "column_name": "terminal_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "table_name": "Terminal",
+        "column_name": "terminal_code",
+        "data_type": "varchar",
+        "max_length": 24,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Terminal",
+        "column_name": "terminal_name",
+        "data_type": "nvarchar",
+        "max_length": 240,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Terminal",
+        "column_name": "region",
+        "data_type": "varchar",
+        "max_length": 9,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Terminal",
+        "column_name": "address",
+        "data_type": "nvarchar",
+        "max_length": 600,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip",
+        "column_name": "trip_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "table_name": "Trip",
+        "column_name": "route_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip",
+        "column_name": "bus_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip",
+        "column_name": "departure_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip",
+        "column_name": "arrival_at",
+        "data_type": "datetime2",
+        "max_length": 7,
+        "precision": 23,
+        "scale": 3,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip",
+        "column_name": "trip_status",
+        "data_type": "varchar",
+        "max_length": 10,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip_Seat",
+        "column_name": "trip_id",
+        "data_type": "bigint",
+        "max_length": 8,
+        "precision": 19,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip_Seat",
+        "column_name": "seat_no",
+        "data_type": "smallint",
+        "max_length": 2,
+        "precision": 5,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip_Seat",
+        "column_name": "seat_label",
+        "data_type": "varchar",
+        "max_length": 8,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip_Seat",
+        "column_name": "seat_class",
+        "data_type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "table_name": "Trip_Seat",
+        "column_name": "list_fare",
+        "data_type": "decimal",
+        "max_length": 9,
+        "precision": 12,
+        "scale": 2,
+        "is_nullable": false,
+        "is_identity": false
+      }
+    ],
+    "foreignKeys": [
+      {
+        "child_table": "Booking",
+        "name": "FK_Booking_Passenger",
+        "parent_table": "Passenger",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Booking",
+        "name": "FK_Booking_Seat",
+        "parent_table": "Trip_Seat",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Payment",
+        "name": "FK_Payment_Booking",
+        "parent_table": "Booking",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Route_Segment",
+        "name": "FK_RouteSegment_From",
+        "parent_table": "Terminal",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Route_Segment",
+        "name": "FK_RouteSegment_Route",
+        "parent_table": "Route",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Route_Segment",
+        "name": "FK_RouteSegment_To",
+        "parent_table": "Terminal",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Trip",
+        "name": "FK_Trip_Bus",
+        "parent_table": "Bus",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Trip",
+        "name": "FK_Trip_Route",
+        "parent_table": "Route",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "child_table": "Trip_Seat",
+        "name": "FK_TripSeat_Trip",
+        "parent_table": "Trip",
+        "is_disabled": false,
+        "is_not_trusted": false
+      }
+    ],
+    "checks": [
+      {
+        "name": "CK_Booking_Cancellation",
+        "definition": "([cancelled_at] IS NULL OR [cancelled_at]>=[created_at] AND ([confirmed_at] IS NULL OR [cancelled_at]>=[confirmed_at]))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Booking_Confirmation",
+        "definition": "([confirmed_at] IS NULL OR [confirmed_at]>=[created_at] AND [confirmed_at]<=[hold_expires_at])",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Booking_Deadline",
+        "definition": "([hold_expires_at]>[created_at])",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Booking_Fare",
+        "definition": "([quoted_fare]>=(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Booking_Lifecycle",
+        "definition": "([booking_status]='HELD' AND [confirmed_at] IS NULL AND [cancelled_at] IS NULL AND [released_at] IS NULL OR [booking_status]='CONFIRMED' AND [confirmed_at] IS NOT NULL AND [cancelled_at] IS NULL AND [released_at] IS NULL OR [booking_status]='CANCELLED' AND [cancelled_at] IS NOT NULL AND [released_at] IS NOT NULL AND [released_at]=[cancelled_at] OR [booking_status]='EXPIRED' AND [confirmed_at] IS NULL AND [cancelled_at] IS NULL AND [released_at] IS NOT NULL AND [released_at]>=[hold_expires_at])",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Bus_Class",
+        "definition": "([service_class]='SLEEPER' OR [service_class]='EXECUTIVE' OR [service_class]='STANDARD')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Bus_Label",
+        "definition": "(len(ltrim(rtrim([vehicle_label])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Bus_Region",
+        "definition": "([home_region]='Karachi' OR [home_region]='Islamabad' OR [home_region]='Lahore')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Bus_Registration",
+        "definition": "(len(ltrim(rtrim([registration_no])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Bus_Status",
+        "definition": "([operational_status]='RETIRED' OR [operational_status]='MAINTENANCE' OR [operational_status]='ACTIVE')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Passenger_Email",
+        "definition": "([email] IS NULL OR [email] like N'%_@_%._%')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Passenger_Name",
+        "definition": "(len(ltrim(rtrim([full_name])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Passenger_Phone",
+        "definition": "(len([phone])>=(8) AND len([phone])<=(16) AND left([phone],(1))='+' AND NOT substring([phone],(2),(19)) like '%[^0-9]%')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Passenger_Region",
+        "definition": "([home_region]='Karachi' OR [home_region]='Islamabad' OR [home_region]='Lahore')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Payment_Amount",
+        "definition": "([amount]>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Payment_Event",
+        "definition": "(([gateway_event_id] IS NULL OR len(ltrim(rtrim([gateway_event_id])))>(0)) AND ([payment_status]<>'SUCCEEDED' OR [gateway_event_id] IS NOT NULL))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Payment_Kind",
+        "definition": "([operation_kind]='REFUND' OR [operation_kind]='CHARGE')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Payment_Lifecycle",
+        "definition": "([payment_status]='PENDING' AND [settled_at] IS NULL OR ([payment_status]='CANCELLED' OR [payment_status]='FAILED' OR [payment_status]='SUCCEEDED') AND [settled_at] IS NOT NULL AND [settled_at]>=[created_at])",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Payment_Provider",
+        "definition": "(len(ltrim(rtrim([gateway_provider])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Route_Code",
+        "definition": "(len(ltrim(rtrim([route_code])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Route_Name",
+        "definition": "(len(ltrim(rtrim([route_name])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Route_Region",
+        "definition": "([owner_region]='Karachi' OR [owner_region]='Islamabad' OR [owner_region]='Lahore')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Route_Status",
+        "definition": "([route_status]='RETIRED' OR [route_status]='ACTIVE' OR [route_status]='DRAFT')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_RouteSegment_Distance",
+        "definition": "([distance_km]>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_RouteSegment_Duration",
+        "definition": "([planned_minutes]>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_RouteSegment_Endpoints",
+        "definition": "([from_terminal_id]<>[to_terminal_id])",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_RouteSegment_Sequence",
+        "definition": "([segment_no]>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Terminal_Address",
+        "definition": "(len(ltrim(rtrim([address])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Terminal_Code",
+        "definition": "(len(ltrim(rtrim([terminal_code])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Terminal_Name",
+        "definition": "(len(ltrim(rtrim([terminal_name])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Terminal_Region",
+        "definition": "([region]='Karachi' OR [region]='Islamabad' OR [region]='Lahore')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Trip_Status",
+        "definition": "([trip_status]='CANCELLED' OR [trip_status]='COMPLETED' OR [trip_status]='DEPARTED' OR [trip_status]='BOARDING' OR [trip_status]='SCHEDULED')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_Trip_Times",
+        "definition": "([arrival_at]>[departure_at])",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_TripSeat_Class",
+        "definition": "([seat_class]='SLEEPER' OR [seat_class]='EXECUTIVE' OR [seat_class]='STANDARD')",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_TripSeat_Fare",
+        "definition": "([list_fare]>=(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_TripSeat_Label",
+        "definition": "(len(ltrim(rtrim([seat_label])))>(0))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      },
+      {
+        "name": "CK_TripSeat_Number",
+        "definition": "([seat_no]>=(1) AND [seat_no]<=(80))",
+        "is_disabled": false,
+        "is_not_trusted": false
+      }
+    ],
+    "indexes": [
+      {
+        "table_name": "Booking",
+        "name": "PK_Booking",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Booking",
+        "name": "UQ_Booking_Reference",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Booking",
+        "name": "UX_Booking_ActiveSeat",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": "([released_at] IS NULL)"
+      },
+      {
+        "table_name": "Bus",
+        "name": "PK_Bus",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Bus",
+        "name": "UQ_Bus_Registration",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Passenger",
+        "name": "PK_Passenger",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Passenger",
+        "name": "UX_Passenger_Email",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": "([email] IS NOT NULL)"
+      },
+      {
+        "table_name": "Payment",
+        "name": "PK_Payment",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Payment",
+        "name": "UX_Payment_GatewayEvent",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": "([gateway_event_id] IS NOT NULL)"
+      },
+      {
+        "table_name": "Route",
+        "name": "PK_Route",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Route",
+        "name": "UQ_Route_Code",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Route_Segment",
+        "name": "PK_Route_Segment",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Terminal",
+        "name": "PK_Terminal",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Terminal",
+        "name": "UQ_Terminal_Code",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Trip",
+        "name": "PK_Trip",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Trip",
+        "name": "UQ_Trip_BusDeparture",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Trip_Seat",
+        "name": "PK_Trip_Seat",
+        "is_primary_key": true,
+        "is_unique": true,
+        "filter_definition": null
+      },
+      {
+        "table_name": "Trip_Seat",
+        "name": "UQ_TripSeat_Label",
+        "is_primary_key": false,
+        "is_unique": true,
+        "filter_definition": null
+      }
+    ],
+    "defaults": [
+      {
+        "table_name": "Booking",
+        "name": "DF_Booking_Created",
+        "definition": "(sysutcdatetime())"
+      },
+      {
+        "table_name": "Booking",
+        "name": "DF_Booking_Expiry",
+        "definition": "(dateadd(minute,(15),sysutcdatetime()))"
+      },
+      {
+        "table_name": "Booking",
+        "name": "DF_Booking_Reference",
+        "definition": "(newid())"
+      },
+      {
+        "table_name": "Booking",
+        "name": "DF_Booking_Status",
+        "definition": "('HELD')"
+      },
+      {
+        "table_name": "Bus",
+        "name": "DF_Bus_Status",
+        "definition": "('ACTIVE')"
+      },
+      {
+        "table_name": "Passenger",
+        "name": "DF_Passenger_Created",
+        "definition": "(sysutcdatetime())"
+      },
+      {
+        "table_name": "Payment",
+        "name": "DF_Payment_Created",
+        "definition": "(sysutcdatetime())"
+      },
+      {
+        "table_name": "Payment",
+        "name": "DF_Payment_Status",
+        "definition": "('PENDING')"
+      },
+      {
+        "table_name": "Route",
+        "name": "DF_Route_Status",
+        "definition": "('DRAFT')"
+      },
+      {
+        "table_name": "Trip",
+        "name": "DF_Trip_Status",
+        "definition": "('SCHEDULED')"
+      }
+    ],
+    "deferredProgrammingObjects": [],
+    "sqlRowCounts": {
+      "Passenger": 0,
+      "Bus": 0,
+      "Terminal": 0,
+      "Route": 0,
+      "Route_Segment": 0,
+      "Trip": 0,
+      "Trip_Seat": 0,
+      "Booking": 0,
+      "Payment": 0
+    },
+    "mongoDatabase": "safarlink",
+    "collections": {
+      "Booking_Activity": {
+        "options": {
+          "validator": {
+            "$jsonSchema": {
+              "bsonType": "object",
+              "required": [
+                "_id",
+                "region",
+                "schema_version",
+                "booking_id",
+                "source",
+                "source_version",
+                "occurred_at",
+                "activity_type",
+                "actor",
+                "details"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "_id": {
+                  "bsonType": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                },
+                "region": {
+                  "enum": [
+                    "Lahore",
+                    "Islamabad",
+                    "Karachi"
+                  ]
+                },
+                "schema_version": {
+                  "bsonType": "int",
+                  "enum": [
+                    1
+                  ]
+                },
+                "booking_id": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1
+                },
+                "source": {
+                  "enum": [
+                    "SQL_SERVER"
+                  ]
+                },
+                "source_version": {
+                  "bsonType": "string",
+                  "pattern": "^[0-9A-Fa-f]{16}$"
+                },
+                "occurred_at": {
+                  "bsonType": "date"
+                },
+                "activity_type": {
+                  "enum": [
+                    "HOLD_CREATED",
+                    "HOLD_EXPIRED",
+                    "BOOKING_CONFIRMED",
+                    "BOOKING_CANCELLED"
+                  ]
+                },
+                "actor": {
+                  "bsonType": "object",
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "SYSTEM",
+                        "PASSENGER",
+                        "STAFF"
+                      ]
+                    },
+                    "reference": {
+                      "bsonType": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  }
+                },
+                "details": {
+                  "bsonType": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "channel": {
+                      "enum": [
+                        "WEB",
+                        "API",
+                        "STAFF"
+                      ]
+                    },
+                    "reason": {
+                      "bsonType": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    },
+                    "seat_no": {
+                      "bsonType": [
+                        "int",
+                        "long"
+                      ],
+                      "minimum": 1,
+                      "maximum": 80
+                    },
+                    "correlation_id": {
+                      "bsonType": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "context": {
+                      "bsonType": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        },
+        "indexes": [
+          {
+            "v": 2,
+            "key": {
+              "_id": 1
+            },
+            "name": "_id_"
+          },
+          {
+            "v": 2,
+            "key": {
+              "region": 1,
+              "_id": 1
+            },
+            "name": "uq_region_id",
+            "unique": true
+          }
+        ],
+        "shardKey": {
+          "region": 1,
+          "_id": 1
+        },
+        "uniqueShardKey": true,
+        "zones": [
+          {
+            "ns": "safarlink.Booking_Activity",
+            "min": {
+              "region": "Islamabad",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Islamabad",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Islamabad"
+          },
+          {
+            "ns": "safarlink.Booking_Activity",
+            "min": {
+              "region": "Karachi",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Karachi",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Karachi"
+          },
+          {
+            "ns": "safarlink.Booking_Activity",
+            "min": {
+              "region": "Lahore",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Lahore",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Lahore"
+          }
+        ],
+        "documentCount": 0
+      },
+      "Payment_Event": {
+        "options": {
+          "validator": {
+            "$jsonSchema": {
+              "bsonType": "object",
+              "required": [
+                "_id",
+                "region",
+                "schema_version",
+                "booking_id",
+                "source",
+                "source_version",
+                "occurred_at",
+                "payment_id",
+                "operation_kind",
+                "status",
+                "amount",
+                "currency",
+                "gateway"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "_id": {
+                  "bsonType": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                },
+                "region": {
+                  "enum": [
+                    "Lahore",
+                    "Islamabad",
+                    "Karachi"
+                  ]
+                },
+                "schema_version": {
+                  "bsonType": "int",
+                  "enum": [
+                    1
+                  ]
+                },
+                "booking_id": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1
+                },
+                "source": {
+                  "enum": [
+                    "SQL_SERVER"
+                  ]
+                },
+                "source_version": {
+                  "bsonType": "string",
+                  "pattern": "^[0-9A-Fa-f]{16}$"
+                },
+                "occurred_at": {
+                  "bsonType": "date"
+                },
+                "payment_id": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1
+                },
+                "operation_kind": {
+                  "enum": [
+                    "CHARGE",
+                    "REFUND"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "PENDING",
+                    "SUCCEEDED",
+                    "FAILED",
+                    "CANCELLED"
+                  ]
+                },
+                "amount": {
+                  "bsonType": "decimal",
+                  "minimum": 0,
+                  "exclusiveMinimum": true
+                },
+                "currency": {
+                  "enum": [
+                    "PKR"
+                  ]
+                },
+                "gateway": {
+                  "bsonType": "object",
+                  "required": [
+                    "provider",
+                    "event_id"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "provider": {
+                      "bsonType": "string",
+                      "minLength": 1,
+                      "maxLength": 32
+                    },
+                    "event_id": {
+                      "bsonType": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "response_code": {
+                      "bsonType": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "metadata": {
+                      "bsonType": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        },
+        "indexes": [
+          {
+            "v": 2,
+            "key": {
+              "_id": 1
+            },
+            "name": "_id_"
+          },
+          {
+            "v": 2,
+            "key": {
+              "region": 1,
+              "_id": 1
+            },
+            "name": "uq_region_id",
+            "unique": true
+          }
+        ],
+        "shardKey": {
+          "region": 1,
+          "_id": 1
+        },
+        "uniqueShardKey": true,
+        "zones": [
+          {
+            "ns": "safarlink.Payment_Event",
+            "min": {
+              "region": "Islamabad",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Islamabad",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Islamabad"
+          },
+          {
+            "ns": "safarlink.Payment_Event",
+            "min": {
+              "region": "Karachi",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Karachi",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Karachi"
+          },
+          {
+            "ns": "safarlink.Payment_Event",
+            "min": {
+              "region": "Lahore",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Lahore",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Lahore"
+          }
+        ],
+        "documentCount": 0
+      },
+      "Passenger_Review": {
+        "options": {
+          "validator": {
+            "$jsonSchema": {
+              "bsonType": "object",
+              "required": [
+                "_id",
+                "region",
+                "schema_version",
+                "booking_id",
+                "source",
+                "passenger_id",
+                "trip_id",
+                "created_at",
+                "revision",
+                "rating",
+                "text",
+                "moderation"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "_id": {
+                  "bsonType": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                },
+                "region": {
+                  "enum": [
+                    "Lahore",
+                    "Islamabad",
+                    "Karachi"
+                  ]
+                },
+                "schema_version": {
+                  "bsonType": "int",
+                  "enum": [
+                    1
+                  ]
+                },
+                "booking_id": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1
+                },
+                "source": {
+                  "enum": [
+                    "PASSENGER"
+                  ]
+                },
+                "passenger_id": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1
+                },
+                "trip_id": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1
+                },
+                "created_at": {
+                  "bsonType": "date"
+                },
+                "revision": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1
+                },
+                "rating": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "title": {
+                  "bsonType": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "text": {
+                  "bsonType": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "tags": {
+                  "bsonType": "array",
+                  "maxItems": 10,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "PUNCTUAL",
+                      "COMFORTABLE",
+                      "CLEAN",
+                      "FRIENDLY_STAFF",
+                      "DELAYED"
+                    ]
+                  }
+                },
+                "aspects": {
+                  "bsonType": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "punctuality": {
+                      "bsonType": [
+                        "int",
+                        "long"
+                      ],
+                      "minimum": 1,
+                      "maximum": 5
+                    },
+                    "cleanliness": {
+                      "bsonType": [
+                        "int",
+                        "long"
+                      ],
+                      "minimum": 1,
+                      "maximum": 5
+                    },
+                    "comfort": {
+                      "bsonType": [
+                        "int",
+                        "long"
+                      ],
+                      "minimum": 1,
+                      "maximum": 5
+                    }
+                  }
+                },
+                "moderation": {
+                  "bsonType": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "PENDING",
+                        "PUBLISHED",
+                        "REJECTED"
+                      ]
+                    },
+                    "reason": {
+                      "bsonType": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        },
+        "indexes": [
+          {
+            "v": 2,
+            "key": {
+              "_id": 1
+            },
+            "name": "_id_"
+          },
+          {
+            "v": 2,
+            "key": {
+              "region": 1,
+              "_id": 1
+            },
+            "name": "uq_region_id",
+            "unique": true
+          }
+        ],
+        "shardKey": {
+          "region": 1,
+          "_id": 1
+        },
+        "uniqueShardKey": true,
+        "zones": [
+          {
+            "ns": "safarlink.Passenger_Review",
+            "min": {
+              "region": "Islamabad",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Islamabad",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Islamabad"
+          },
+          {
+            "ns": "safarlink.Passenger_Review",
+            "min": {
+              "region": "Karachi",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Karachi",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Karachi"
+          },
+          {
+            "ns": "safarlink.Passenger_Review",
+            "min": {
+              "region": "Lahore",
+              "_id": {
+                "$minKey": 1
+              }
+            },
+            "max": {
+              "region": "Lahore",
+              "_id": {
+                "$maxKey": 1
+              }
+            },
+            "tag": "Lahore"
+          }
+        ],
+        "documentCount": 0
+      }
+    },
+    "registeredShards": [
+      {
+        "_id": "config",
+        "host": "lahore_rs/lahore1:27017,lahore2:27017,lahore3:27017",
+        "tags": [
+          "Lahore"
+        ],
+        "state": 1,
+        "topologyTime": {
+          "$timestamp": {
+            "t": 1797272146,
+            "i": 10
+          }
+        },
+        "replSetConfigVersion": -1
+      },
+      {
+        "_id": "islamabad_rs",
+        "host": "islamabad_rs/islamabad1:27017,islamabad2:27017,islamabad3:27017",
+        "tags": [
+          "Islamabad"
+        ],
+        "state": 1,
+        "topologyTime": {
+          "$timestamp": {
+            "t": 1797272147,
+            "i": 14
+          }
+        },
+        "replSetConfigVersion": -1
+      },
+      {
+        "_id": "karachi_rs",
+        "host": "karachi_rs/karachi1:27017,karachi2:27017,karachi3:27017",
+        "tags": [
+          "Karachi"
+        ],
+        "state": 1,
+        "topologyTime": {
+          "$timestamp": {
+            "t": 1797272148,
+            "i": 11
+          }
+        },
+        "replSetConfigVersion": -1
+      }
+    ],
+    "legacyReservedNamespaces": [
+      "safarlink.booking_activity",
+      "safarlink.passenger_reviews",
+      "safarlink.payment_events"
+    ]
+  },
+  "temporaryRecordsCleaned": true,
+  "scope": "Real constraints, two-connection contention, JSON validation and routed temporary documents; no dataset or benchmark"
+}

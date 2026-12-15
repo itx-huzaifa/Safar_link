@@ -1,0 +1,82 @@
+{
+  "captured_at": "2026-12-14T21:15:34.821576+00:00",
+  "queries": {
+    "q1": {
+      "rewrites": {
+        "baseline": {
+          "runs": 7,
+          "median_client_wall_ms": 75.46963999629952,
+          "median_server_elapsed_ms": 65,
+          "median_cpu_ms": 64,
+          "median_logical_reads": 5332,
+          "median_physical_reads": 0
+        },
+        "date_only": {
+          "runs": 7,
+          "median_client_wall_ms": 81.15334900503512,
+          "median_server_elapsed_ms": 68,
+          "median_cpu_ms": 68,
+          "median_logical_reads": 5332,
+          "median_physical_reads": 0
+        },
+        "aggregate_only": {
+          "runs": 7,
+          "median_client_wall_ms": 342.65827799390536,
+          "median_server_elapsed_ms": 332,
+          "median_cpu_ms": 362,
+          "median_logical_reads": 343246,
+          "median_physical_reads": 0
+        }
+      },
+      "index_components": {
+        "booking_trip": {
+          "runs": 7,
+          "median_client_wall_ms": 60.62279500474688,
+          "median_server_elapsed_ms": 44,
+          "median_cpu_ms": 44,
+          "median_logical_reads": 3672,
+          "median_physical_reads": 0
+        },
+        "payment_booking": {
+          "runs": 7,
+          "median_client_wall_ms": 52.23225199733861,
+          "median_server_elapsed_ms": 40,
+          "median_cpu_ms": 40,
+          "median_logical_reads": 5147,
+          "median_physical_reads": 0
+        }
+      }
+    },
+    "q2": {
+      "rewrites": {
+        "baseline": {
+          "runs": 7,
+          "median_client_wall_ms": 60.79723298898898,
+          "median_server_elapsed_ms": 58,
+          "median_cpu_ms": 55,
+          "median_logical_reads": 2971,
+          "median_physical_reads": 0
+        },
+        "date_only": {
+          "runs": 7,
+          "median_client_wall_ms": 45.45961799158249,
+          "median_server_elapsed_ms": 43,
+          "median_cpu_ms": 43,
+          "median_logical_reads": 2971,
+          "median_physical_reads": 0
+        },
+        "aggregate_only": {
+          "runs": 7,
+          "median_client_wall_ms": 63.67553700692952,
+          "median_server_elapsed_ms": 61,
+          "median_cpu_ms": 62,
+          "median_logical_reads": 2943,
+          "median_physical_reads": 0
+        }
+      },
+      "index_components": {}
+    }
+  },
+  "status": "passed",
+  "method": "Separate components with seven warm repetitions; index DDL is outside timings; no plan forcing."
+}

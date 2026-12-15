@@ -1,0 +1,59 @@
+{
+  "trip_search": 200,
+  "available_seat": {
+    "trip_id": 5618,
+    "seat_no": 1,
+    "seat_label": "P9-1",
+    "seat_class": "STANDARD",
+    "list_fare": 1250.0,
+    "seat_status": "AVAILABLE"
+  },
+  "hold": {
+    "status_code": 201,
+    "booking_id": 120517,
+    "event_sync": "pending_retry"
+  },
+  "confirm": {
+    "booking_id": 120517,
+    "payment_id": 126282,
+    "booking_status": "CONFIRMED",
+    "already_processed": false,
+    "event_sync": "synced"
+  },
+  "passenger_booking_visible": true,
+  "cancel_and_refund": {
+    "booking_id": 120517,
+    "status": "CANCELLED",
+    "refund": {
+      "payment_id": 126283,
+      "amount": "1250.00",
+      "status": "SUCCEEDED"
+    },
+    "event_sync": "synced"
+  },
+  "refunded_booking_visible": true,
+  "second_confirmed_booking_id": 120518,
+  "admin_endpoint_statuses": {
+    "/api/admin/analytics": 200,
+    "/api/admin/buses?page=1&page_size=2": 200,
+    "/api/admin/routes?page=1&page_size=2": 200,
+    "/api/admin/trips?page=1&page_size=2": 200,
+    "/api/admin/passengers?page=1&page_size=2": 200,
+    "/api/admin/bookings?page=1&page_size=2": 200,
+    "/api/admin/mongodb/health": 200,
+    "/api/admin/outbox/status": 200,
+    "/api/admin/lab/evidence": 200,
+    "/api/admin/mongodb/outbox/retry": 200
+  },
+  "review_submission": {
+    "review_id": "80d9d3b54ce457178b63dc5e387ef384",
+    "status": "PENDING"
+  },
+  "mongo_events_visible": {
+    "booking_activity": 5,
+    "payment_event": 3,
+    "review": 1
+  },
+  "status": "passed",
+  "cleanup": "temporary SQL rows and associated Mongo events removed"
+}

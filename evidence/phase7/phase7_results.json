@@ -1,0 +1,410 @@
+{
+  "generated_at": "2026-12-14T21:55:55.955458+00:00",
+  "database": "SafarLinkP7_43d5c955",
+  "application_database_touched": false,
+  "dataset_rows_changed": 0,
+  "fixture": {
+    "bus_id": 1,
+    "route_id": 1,
+    "trip_id": 1,
+    "seat_no": 1
+  },
+  "4_1_acid": {
+    "commit": 32,
+    "constraint_violation": {
+      "rejected": true,
+      "sql_error": 547,
+      "transaction_rolled_back": true
+    },
+    "after_failed_transaction": [
+      11,
+      21
+    ],
+    "savepoint_after_commit": [
+      12,
+      21
+    ]
+  },
+  "4_2_schedules": {
+    "transactions": {
+      "T1": [
+        "W(X)",
+        "R(Y)",
+        "R(Z)"
+      ],
+      "T2": [
+        "W(Y)",
+        "R(X)",
+        "R(W)"
+      ],
+      "T3": [
+        "R(Z)",
+        "W(Z)",
+        "R(X)"
+      ],
+      "T4": [
+        "R(W)",
+        "W(W)",
+        "R(Z)"
+      ]
+    },
+    "conflict_serializable_schedule": [
+      "W1(X)",
+      "R1(Y)",
+      "R1(Z)",
+      "C1",
+      "W2(Y)",
+      "R2(X)",
+      "R2(W)",
+      "C2",
+      "R3(Z)",
+      "W3(Z)",
+      "R3(X)",
+      "C3",
+      "R4(W)",
+      "W4(W)",
+      "R4(Z)",
+      "C4"
+    ],
+    "conflict_precedence_edges": [
+      "T1\u2192T2 (W1X/R2X, R1Y/W2Y)",
+      "T1\u2192T3 (R1Z/W3Z)",
+      "T2\u2192T4 (R2W/W4W)",
+      "T3\u2192T4 (W3Z/R4Z)"
+    ],
+    "serial_order": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "nonserial_schedule": [
+      "W1(X)",
+      "W2(Y)",
+      "R1(Y)",
+      "R2(X)",
+      "R1(Z)",
+      "R3(Z)",
+      "W3(Z)",
+      "R3(X)",
+      "R2(W)",
+      "R4(W)",
+      "W4(W)",
+      "R4(Z)",
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "nonserial_precedence_edges": [
+      "T1\u2192T2 (W1X/R2X)",
+      "T2\u2192T1 (W2Y/R1Y)"
+    ],
+    "nonserializable": true,
+    "view_serializable": false,
+    "view_reason": "R1(Y) reads T2's uncommitted write and R2(X) reads T1's uncommitted write, requiring both T2<T1 and T1<T2; final writes are T1 on X and T2 on Y, so no serial schedule preserves reads-from and final-writer relations.",
+    "strict_2pl": "The serial schedule is compatible with strict 2PL: write locks remain through commit and reads never see uncommitted data. The nonserial schedule is incompatible with strict 2PL because each cross-read would request a lock held by an uncommitted writer.",
+    "recoverability": "The serial schedule is strict, recoverable and cascadeless. The nonserial schedule is nonrecoverable: T1 and T2 read each other's uncommitted writes, so neither commit order can satisfy both dependencies; aborting either reader would require cascading rollback."
+  },
+  "4_3_concurrency": {
+    "lost_update": {
+      "both_read": [
+        0,
+        0
+      ],
+      "final": 2,
+      "expected_if_both_increments_preserved": 3
+    },
+    "lost_update_prevention": {
+      "final": 2,
+      "expected": 2
+    },
+    "dirty_read": {
+      "read_uncommitted_value": 999,
+      "after_writer_rollback": 2
+    },
+    "dirty_read_prevention": {
+      "read_committed_value": 2,
+      "blocked_ms": 204.266
+    },
+    "non_repeatable_read": {
+      "first": 2,
+      "second": 3
+    },
+    "non_repeatable_prevention": {
+      "first": 3,
+      "reread": 3,
+      "writer_lock_timeout_error": 1222,
+      "writer_blocked_ms": 502.928,
+      "value_during_reader_transaction": 3,
+      "writer_succeeds_after_reader_commit": true
+    },
+    "phantom_read": {
+      "first_count": 2,
+      "second_count": 3
+    },
+    "phantom_prevention": {
+      "first_count": 3,
+      "reread_before_writer_commit": 3,
+      "insert_lock_timeout_error": 1222,
+      "insert_blocked_ms": 502.844,
+      "insert_succeeds_after_reader_commit": true
+    },
+    "isolation_cost": {
+      "READ COMMITTED": {
+        "median_wall_ms": 93.334,
+        "rounds": [
+          {
+            "wall_ms": 102.788,
+            "workers": 4,
+            "committed": 4,
+            "aborts": 0,
+            "errors": []
+          },
+          {
+            "wall_ms": 93.334,
+            "workers": 4,
+            "committed": 4,
+            "aborts": 0,
+            "errors": []
+          },
+          {
+            "wall_ms": 60.067,
+            "workers": 4,
+            "committed": 4,
+            "aborts": 0,
+            "errors": []
+          }
+        ],
+        "operation": "four concurrent read-then-no-op fare update transactions on one real Trip_Seat key; SERIALIZABLE retains shared locks and can deadlock on lock conversion"
+      },
+      "SERIALIZABLE": {
+        "median_wall_ms": 3416.876,
+        "rounds": [
+          {
+            "wall_ms": 3416.876,
+            "workers": 4,
+            "committed": 1,
+            "aborts": 3,
+            "errors": [
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 52) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 52) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              },
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 69) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 69) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              },
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 71) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 71) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              }
+            ]
+          },
+          {
+            "wall_ms": 5022.784,
+            "workers": 4,
+            "committed": 1,
+            "aborts": 3,
+            "errors": [
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 69) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 69) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              },
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 71) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 71) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              },
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 52) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 52) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              }
+            ]
+          },
+          {
+            "wall_ms": 2540.545,
+            "workers": 4,
+            "committed": 1,
+            "aborts": 3,
+            "errors": [
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 71) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 71) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              },
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 70) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 70) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              },
+              {
+                "type": "OperationalError",
+                "sql_error": "Cannot commit transaction: (1205, b'Transaction (Process ID 52) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')",
+                "message": "Cannot commit transaction: (1205, b'Transaction (Process ID 52) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+              }
+            ]
+          }
+        ],
+        "operation": "four concurrent read-then-no-op fare update transactions on one real Trip_Seat key; SERIALIZABLE retains shared locks and can deadlock on lock conversion"
+      }
+    }
+  },
+  "4_4_deadlock": {
+    "opposing_lock_order": [
+      {
+        "status": "aborted",
+        "order": [
+          1,
+          2
+        ],
+        "sql_error": 1205,
+        "message": "(1205, b'Transaction (Process ID 52) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.DB-Lib error message 20018, severity 13:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+      },
+      {
+        "status": "committed",
+        "order": [
+          2,
+          1
+        ]
+      }
+    ],
+    "detected_deadlock_error": 1205,
+    "sql_server_system_health_deadlock_graph_captured": true,
+    "deadlock_graph_path": "evidence/phase7/deadlock_graph.xml",
+    "wait_for_graph": "T1 holds row 1 \u2192 waits for row 2; T2 holds row 2 \u2192 waits for row 1; cycle T1\u2194T2; SQL Server chose the reported victim.",
+    "consistent_order": {
+      "order": "ascending primary key (1 then 2)",
+      "final_sum": 4,
+      "expected": 4
+    },
+    "wait_die_simulation": {
+      "timestamps": {
+        "T1": 1,
+        "T2": 2
+      },
+      "held_locks": {
+        "T1": "A",
+        "T2": "B"
+      },
+      "request": "T2 (younger) requests A held by T1 (older)",
+      "policy": "wait-die aborts a younger requester; an older requester may wait for a younger holder",
+      "decision": "abort T2; no SQL locks were changed by this simulation"
+    }
+  },
+  "4_5_recovery": {
+    "transactions_and_checkpoint": [
+      "T1 commit value(1)=10",
+      "T2 commit value(2)=20",
+      "T3 commit value(1)=11",
+      "T4 commit value(2)=22",
+      "CHECKPOINT after T1\u2013T4",
+      "T5 commit value(1)=15",
+      "T6 writes value(2)=999 and remains uncommitted at log-backup boundary",
+      "T7 commits value(1)=115 after captured log backup; excluded from restore"
+    ],
+    "crash_recovery_analysis": {
+      "crash_method": "Simulated by restoring the full backup and captured log with RECOVERY into an isolated database; no SQL Server process/container was killed.",
+      "redo": {
+        "transactions": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5"
+        ],
+        "final_values": {
+          "1": 15,
+          "2": 22
+        }
+      },
+      "undo": {
+        "transactions": [
+          "T6"
+        ],
+        "restored_value_2": 22
+      },
+      "not_in_recovery_point": [
+        "T7"
+      ],
+      "observed_source_after_later_commit": {
+        "1": 115,
+        "2": 22
+      },
+      "restored_final_values": [
+        15,
+        22
+      ],
+      "log_rows_restored": 5,
+      "wal_explanation": "WAL requires corresponding log records to be durable before data pages; a violated WAL could lose committed changes or make recovery unable to redo/undo consistently."
+    },
+    "backup_restore": {
+      "full_backup_path": "evidence/phase7/full_backup.bak",
+      "log_backup_path": "evidence/phase7/log_backup.trn",
+      "restore_database": "SafarLinkP7R_2f90043eRestore",
+      "recovery_model": "FULL",
+      "restore_elapsed_ms": 939.565,
+      "RPO_target_minutes": 5,
+      "RTO_target_minutes": 15,
+      "recovery_point": "end of captured log backup",
+      "log_backup_completed_at": "2026-12-14T22:02:44.868087+00:00",
+      "simulated_crash_at": "2026-12-14T22:02:44.885812+00:00",
+      "RPO_observed_seconds": 0.018,
+      "RPO_observed_minutes": 0.0003,
+      "RTO_observed_seconds": 0.94,
+      "rto_target_met": true,
+      "rpo_target_met": true
+    },
+    "source_lab_database": "SafarLinkP7R_2f90043e"
+  },
+  "focused_status": "passed",
+  "concurrency_fixture_database": "SafarLinkP7C_13335049",
+  "application_dataset_before": {
+    "sql_counts": {
+      "Passenger": 50000,
+      "Bus": 120,
+      "Terminal": 9,
+      "Route": 15,
+      "Route_Segment": 40,
+      "Trip": 5000,
+      "Trip_Seat": 200000,
+      "Booking": 120000,
+      "Payment": 126000
+    },
+    "sql_total": 501184,
+    "mongo_counts": {
+      "Booking_Activity": 200000,
+      "Payment_Event": 100000,
+      "Passenger_Review": 20000
+    },
+    "mongo_total": 320000,
+    "total": 821184
+  },
+  "application_dataset_after": {
+    "sql_counts": {
+      "Passenger": 50000,
+      "Bus": 120,
+      "Terminal": 9,
+      "Route": 15,
+      "Route_Segment": 40,
+      "Trip": 5000,
+      "Trip_Seat": 200000,
+      "Booking": 120000,
+      "Payment": 126000
+    },
+    "sql_total": 501184,
+    "mongo_counts": {
+      "Booking_Activity": 200000,
+      "Payment_Event": 100000,
+      "Passenger_Review": 20000
+    },
+    "mongo_total": 320000,
+    "total": 821184
+  },
+  "application_dataset_unchanged": true
+}

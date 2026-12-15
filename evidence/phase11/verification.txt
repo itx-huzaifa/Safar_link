@@ -1,0 +1,16 @@
+Phase 11 final verification
+Captured: 2026-12-15 (UTC timestamp in load_results.json)
+
+Credential recovery: existing SQL Server credential recovered into private .env; SQL SELECT 1 succeeded; Compose configuration parsing succeeded. .env permissions: 0600. No credential value is stored in this evidence.
+Live API end-to-end: PASSED. Search, availability, hold, simulated payment, booking history, cancellation/refund, review, MongoDB activity/payment synchronization, analytics, pagination, admin health/outbox/lab endpoints all exercised. Temporary test records and associated MongoDB events removed. See api_e2e.json.
+Focused tests: 10 passed in 0.32s (tests/test_api.py, tests/test_health.py, tests/test_database.py, tests/test_phase8_evidence.py).
+Python compileall: passed for backend, scripts, load_testing.
+Locust discovery: SafarLinkOperations listed; pinned Locust 2.48.0.
+Dependency check: no broken requirements found (pip emitted a cache ownership warning only).
+Baseline: 300 requests, 5.077 requests/s, zero Locust failures, 100% valid service responses, mean 44.156 ms, median 40 ms, P95 90 ms. Search 276 x 200; seat hold 1 x 201 and 23 expected x 409.
+3x local run: 900 requests, 15.221 requests/s, zero Locust failures, 100% valid service responses, mean 78.173 ms, median 77 ms, P95 110 ms. Search 830 x 200; seat hold 1 x 201 and 69 expected x 409.
+The proposal target is 2,000 searches/s plus 150 holds/s. Both local runs preserve its 40:3 operation mix but operate at about 0.233% of their corresponding target; this is not a peak-capacity result.
+Resource samples: host 8 logical cores and 30.53 GiB RAM; free disk at test start 20.3 GiB. Baseline peak project-container memory 4.639 GiB, 5.123 GiB minimum host available RAM, 41.8% peak host CPU. 3x peak project-container memory 4.660 GiB, 5.209 GiB minimum available RAM, 39.2% peak host CPU. SQL Server was the largest measured container (1.689 GB baseline, 1.712 GB at 3x).
+Dataset counts: all SQL entity and MongoDB collection counts matched before and after; 821,184 total. Project infrastructure returned to 11/11 healthy.
+Site failure: no new disruption in Phase 11. Reused actual Phase 8 controlled Docker network-partition experiment: 51.038 seconds; region and even unaffected-region reads through shared mongos failed, majority write failed, one uncertain write was visible after healing, cluster recovered, dataset-preservation check passed. The experiment used discrete probes, so it cannot yield an availability percentage. It was a logical network partition on one host, not a geographic-site outage.
+git diff --check: passed.

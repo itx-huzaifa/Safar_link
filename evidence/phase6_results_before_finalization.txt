@@ -1,0 +1,39 @@
+SafarLink Express Phase 6 — actual measured results
+Status: technical measurements complete; finalization awaits documented ratio/units and exact assignment 3.2–3.6 text.
+No case-study ratio is invented. Retained performance indexes: none; original correctness indexes: 18.
+
+All queries use seven timed runs per variant after warm-up. Actual XML plan capture is separate from medians.
+Wall milliseconds include driver execution, result transfer and deterministic fingerprinting.
+Query | baseline wall ms | combined wall ms | baseline reads | combined reads | wall improvement %
+q1 | 62.600 | 35.294 | 5332 | 3455 | 43.62
+q2 | 64.023 | 40.268 | 2971 | 1190 | 37.10
+q3 | 113.781 | 81.767 | 3571 | 1782 | 28.14
+q4 | 28.749 | 4.559 | 1749 | 3 | 84.14
+q5 | 131.284 | 44.434 | 1823 | 20 | 66.15
+
+Rejected findings: Q1 rewrite alone +432.17% wall time with 343,246 reads; Q2 index-only +4.73% wall time.
+Q3 COUNT/EXISTS normalized to identical physical plans within each index state; Q4 rewrite alone had no demonstrated benefit.
+Separate Q1/Q2 component and individual-Q1-index ablations are in phase6_ablation/.
+
+Statistics: stale estimate 96, actual 20,080; refreshed estimate and actual both 20,080.
+Median reads 61,572 -> 614 (99.00% reduction); server elapsed 61 -> 23 ms.
+Client wall 269.623 -> 261.332 ms; the 20,080-row transfer/fingerprint cost remains.
+
+Equality: same 120,000-row payloads, 64 real hash partitions, exactly one partition accessed per hash probe.
+B+ tree: 3 reads/probe, 0.12194 ms amortized wall/probe.
+Hash-partitioned heap: 16 reads/probe, 0.39823 ms amortized wall/probe.
+This is genuine hash partitioning, not an untested memory-optimized hash index.
+
+Wide index trade-off: read wall 16.238 -> 2.496 ms; reads 1,634 -> 3.
+20,000-row committed cloned update: 116.716 -> 514.796 ms, +341.07%.
+Batch-amortized update throughput: 171,355.72 -> 38,850.34 rows/sec, -77.33%.
+Additional index reservation: 20,520,960 bytes (about 19.57 MiB).
+Conditional break-even: about 0.001448456 history reads per status row update, with stated proxy-unit limitations.
+Final retain/reject decision requires the actual documented case-study ratio and unit mapping.
+
+Validation: 157 passed in 49.548s; default command 28 passed, 129 integration cases skipped.
+All 63 dataset integrity checks passed; 821,184 original records preserved.
+37 genuine actual XML plan files validated. All eleven containers healthy and IDs preserved.
+All seven unrelated containers running; original volumes preserved; no lab schema/partition objects remain.
+git diff --check exit 0; pip check passed; private-secret-value scan found no exposures.
+No shared-cache flush, plan forcing, extra database/service/filegroup, commit or push occurred.

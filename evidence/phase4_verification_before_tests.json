@@ -1,0 +1,703 @@
+{
+  "captured_at": "2026-12-14T19:47:10.031427+00:00",
+  "group_number": 3,
+  "status": "passed",
+  "checks": {
+    "Passenger_content": {
+      "passed": true,
+      "actual": {
+        "count": 50000,
+        "sha256": "8a2c7b27f135e75edf9a6eb4c3b1837b1f9fa023cbd7a19ce390b041e43f9708"
+      }
+    },
+    "Bus_content": {
+      "passed": true,
+      "actual": {
+        "count": 120,
+        "sha256": "46cb98ccf7743fca626e0486f8015ea628feca46a28bad16e1ace492ae9dd85b"
+      }
+    },
+    "Terminal_content": {
+      "passed": true,
+      "actual": {
+        "count": 9,
+        "sha256": "138af6c75fbc2f44964349398fcf1b2a7509f697a6ffac7beeb3c9c55bc7c263"
+      }
+    },
+    "Route_content": {
+      "passed": true,
+      "actual": {
+        "count": 15,
+        "sha256": "b3485814e4776c440dadfdc50732a447f37b4b954ef4b902e0aba06ff54212c0"
+      }
+    },
+    "Route_Segment_content": {
+      "passed": true,
+      "actual": {
+        "count": 40,
+        "sha256": "077ec3532d5f10ec3f7e4766353059ead30715b006bca3d6c839a480a7e258f5"
+      }
+    },
+    "Trip_content": {
+      "passed": true,
+      "actual": {
+        "count": 5000,
+        "sha256": "24d1ecd837c4b19e8efcd41e7f763b21c4e7dd2ec668905574190c7ef8aa9851"
+      }
+    },
+    "Trip_Seat_content": {
+      "passed": true,
+      "actual": {
+        "count": 200000,
+        "sha256": "ee8ddac2d7d8294ad87229b537866b1f616993ee3bebcf1c83c22338777094f3"
+      }
+    },
+    "Booking_content": {
+      "passed": true,
+      "actual": {
+        "count": 120000,
+        "sha256": "decf71cca48edd81eea4f12c7b25a3aa7361b0b58fdc741b9a4103bb589cf868"
+      }
+    },
+    "Payment_content": {
+      "passed": true,
+      "actual": {
+        "count": 126000,
+        "sha256": "e6d92597cb65225993e06896959bbec0ee50ff70054ed0ae531a9639c9f1e959"
+      }
+    },
+    "foreign_key_orphans": {
+      "passed": true,
+      "actual": 0
+    },
+    "simultaneous_active_double_bookings": {
+      "passed": true,
+      "actual": 0
+    },
+    "overlapping_seat_allocation_histories": {
+      "passed": true,
+      "actual": 0
+    },
+    "invalid_seat_capacity": {
+      "passed": true,
+      "actual": 0
+    },
+    "bus_timetable_overlaps": {
+      "passed": true,
+      "actual": 0
+    },
+    "passenger_journey_overlaps": {
+      "passed": true,
+      "actual": 0
+    },
+    "route_segment_discontinuities": {
+      "passed": true,
+      "actual": 0
+    },
+    "trip_duration_mismatches": {
+      "passed": true,
+      "actual": 0
+    },
+    "payment_balance_violations": {
+      "passed": true,
+      "actual": 0
+    },
+    "invalid_payment_transition_times": {
+      "passed": true,
+      "actual": 0
+    },
+    "booking_events_after_departure": {
+      "passed": true,
+      "actual": 0
+    },
+    "duplicate_gateway_authoritative_operations": {
+      "passed": true,
+      "actual": 0
+    },
+    "disabled_or_untrusted_constraints": {
+      "passed": true,
+      "actual": 0
+    },
+    "dbcc_checkconstraints": {
+      "passed": true,
+      "actual": {
+        "constraints_checked": 46,
+        "violations": 0,
+        "method": "constraint-scoped DBCC avoids database-wide mixed-collation reporting error 446"
+      }
+    },
+    "booking_skew_top_one_percent": {
+      "passed": true,
+      "actual": {
+        "business_key": "Passenger.passenger_id",
+        "key_universe": 50000,
+        "top_keys": 500,
+        "top_key_bookings": 48000,
+        "percentage": 40.0
+      }
+    },
+    "Booking_Activity_count": {
+      "passed": true,
+      "actual": 200000
+    },
+    "Booking_Activity_document_validation": {
+      "passed": true,
+      "actual": {
+        "invalid_documents": 0
+      }
+    },
+    "Payment_Event_count": {
+      "passed": true,
+      "actual": 100000
+    },
+    "Payment_Event_document_validation": {
+      "passed": true,
+      "actual": {
+        "invalid_documents": 0
+      }
+    },
+    "Passenger_Review_count": {
+      "passed": true,
+      "actual": 20000
+    },
+    "Passenger_Review_document_validation": {
+      "passed": true,
+      "actual": {
+        "invalid_documents": 0
+      }
+    },
+    "Booking_Activity_content": {
+      "passed": true,
+      "actual": 0
+    },
+    "wrong_region": {
+      "passed": true,
+      "actual": 0
+    },
+    "invalid_activity_transition": {
+      "passed": true,
+      "actual": 0
+    },
+    "wrong_seat": {
+      "passed": true,
+      "actual": 0
+    },
+    "wrong_passenger_actor": {
+      "passed": true,
+      "actual": 0
+    },
+    "activity_rowversion_mismatch": {
+      "passed": true,
+      "actual": 0
+    },
+    "Payment_Event_content": {
+      "passed": true,
+      "actual": 0
+    },
+    "payment_reference_or_amount_mismatch": {
+      "passed": true,
+      "actual": 0
+    },
+    "Passenger_Review_content": {
+      "passed": true,
+      "actual": 0
+    },
+    "review_eligibility_or_reference_mismatch": {
+      "passed": true,
+      "actual": 0
+    },
+    "invalid_duplicate_delivery": {
+      "passed": true,
+      "actual": 0
+    },
+    "activity_skew_top_one_percent": {
+      "passed": true,
+      "actual": {
+        "business_key": "SQL passenger joined through booking_id",
+        "key_universe": 50000,
+        "top_keys": 500,
+        "top_key_activities": 80000,
+        "percentage": 40.0
+      }
+    },
+    "irregular_records_complete_dataset": {
+      "passed": true,
+      "actual": {
+        "late_observations_24h_or_more": 50000,
+        "distinct_duplicate_gateway_deliveries": 20000,
+        "out_of_order_hold_observations": 0,
+        "union_records": 70000,
+        "denominator_all_sql_rows_and_mongo_documents": 821184,
+        "percentage": 8.524277141298418,
+        "overlap_policy": "Set union of document IDs, each counted once; no anomalous authoritative SQL payments"
+      }
+    },
+    "three_physical_collection_distributions": {
+      "passed": true,
+      "actual": 3
+    },
+    "Passenger_Review_physical_zone_counts": {
+      "passed": true,
+      "actual": {
+        "actual": {
+          "config": 6668,
+          "islamabad_rs": 6668,
+          "karachi_rs": 6664
+        },
+        "expected": {
+          "config": 6668,
+          "islamabad_rs": 6668,
+          "karachi_rs": 6664
+        },
+        "orphaned_documents": 0
+      }
+    },
+    "Passenger_Review_shard_key": {
+      "passed": true,
+      "actual": {
+        "region": 1,
+        "_id": 1
+      }
+    },
+    "Passenger_Review_zone_ranges": {
+      "passed": true,
+      "actual": [
+        {
+          "zone": "Islamabad",
+          "min_region": "Islamabad",
+          "max_region": "Islamabad"
+        },
+        {
+          "zone": "Karachi",
+          "min_region": "Karachi",
+          "max_region": "Karachi"
+        },
+        {
+          "zone": "Lahore",
+          "min_region": "Lahore",
+          "max_region": "Lahore"
+        }
+      ]
+    },
+    "Payment_Event_physical_zone_counts": {
+      "passed": true,
+      "actual": {
+        "actual": {
+          "config": 33349,
+          "islamabad_rs": 33334,
+          "karachi_rs": 33317
+        },
+        "expected": {
+          "config": 33349,
+          "islamabad_rs": 33334,
+          "karachi_rs": 33317
+        },
+        "orphaned_documents": 0
+      }
+    },
+    "Payment_Event_shard_key": {
+      "passed": true,
+      "actual": {
+        "region": 1,
+        "_id": 1
+      }
+    },
+    "Payment_Event_zone_ranges": {
+      "passed": true,
+      "actual": [
+        {
+          "zone": "Islamabad",
+          "min_region": "Islamabad",
+          "max_region": "Islamabad"
+        },
+        {
+          "zone": "Karachi",
+          "min_region": "Karachi",
+          "max_region": "Karachi"
+        },
+        {
+          "zone": "Lahore",
+          "min_region": "Lahore",
+          "max_region": "Lahore"
+        }
+      ]
+    },
+    "Booking_Activity_physical_zone_counts": {
+      "passed": true,
+      "actual": {
+        "actual": {
+          "config": 66680,
+          "islamabad_rs": 66672,
+          "karachi_rs": 66648
+        },
+        "expected": {
+          "config": 66680,
+          "islamabad_rs": 66672,
+          "karachi_rs": 66648
+        },
+        "orphaned_documents": 0
+      }
+    },
+    "Booking_Activity_shard_key": {
+      "passed": true,
+      "actual": {
+        "region": 1,
+        "_id": 1
+      }
+    },
+    "Booking_Activity_zone_ranges": {
+      "passed": true,
+      "actual": [
+        {
+          "zone": "Islamabad",
+          "min_region": "Islamabad",
+          "max_region": "Islamabad"
+        },
+        {
+          "zone": "Karachi",
+          "min_region": "Karachi",
+          "max_region": "Karachi"
+        },
+        {
+          "zone": "Lahore",
+          "min_region": "Lahore",
+          "max_region": "Lahore"
+        }
+      ]
+    },
+    "Booking_Activity_Lahore_physical_rows": {
+      "passed": true,
+      "actual": {
+        "Lahore": 66680,
+        "Islamabad": 0,
+        "Karachi": 0
+      }
+    },
+    "Payment_Event_Lahore_physical_rows": {
+      "passed": true,
+      "actual": {
+        "Lahore": 33349,
+        "Islamabad": 0,
+        "Karachi": 0
+      }
+    },
+    "Passenger_Review_Lahore_physical_rows": {
+      "passed": true,
+      "actual": {
+        "Lahore": 6668,
+        "Islamabad": 0,
+        "Karachi": 0
+      }
+    },
+    "Booking_Activity_Islamabad_physical_rows": {
+      "passed": true,
+      "actual": {
+        "Lahore": 0,
+        "Islamabad": 66672,
+        "Karachi": 0
+      }
+    },
+    "Payment_Event_Islamabad_physical_rows": {
+      "passed": true,
+      "actual": {
+        "Lahore": 0,
+        "Islamabad": 33334,
+        "Karachi": 0
+      }
+    },
+    "Passenger_Review_Islamabad_physical_rows": {
+      "passed": true,
+      "actual": {
+        "Lahore": 0,
+        "Islamabad": 6668,
+        "Karachi": 0
+      }
+    },
+    "Booking_Activity_Karachi_physical_rows": {
+      "passed": true,
+      "actual": {
+        "Lahore": 0,
+        "Islamabad": 0,
+        "Karachi": 66648
+      }
+    },
+    "Payment_Event_Karachi_physical_rows": {
+      "passed": true,
+      "actual": {
+        "Lahore": 0,
+        "Islamabad": 0,
+        "Karachi": 33317
+      }
+    },
+    "Passenger_Review_Karachi_physical_rows": {
+      "passed": true,
+      "actual": {
+        "Lahore": 0,
+        "Islamabad": 0,
+        "Karachi": 6664
+      }
+    },
+    "total_records": {
+      "passed": true,
+      "actual": 821184
+    }
+  },
+  "counts": {
+    "Passenger": 50000,
+    "Bus": 120,
+    "Terminal": 9,
+    "Route": 15,
+    "Route_Segment": 40,
+    "Trip": 5000,
+    "Trip_Seat": 200000,
+    "Booking": 120000,
+    "Payment": 126000,
+    "Booking_Activity": 200000,
+    "Payment_Event": 100000,
+    "Passenger_Review": 20000
+  },
+  "regional_distribution": {
+    "Passenger": {
+      "Islamabad": 16837,
+      "Karachi": 16570,
+      "Lahore": 16593
+    },
+    "Bus": {
+      "Islamabad": 40,
+      "Karachi": 40,
+      "Lahore": 40
+    },
+    "Terminal": {
+      "Islamabad": 3,
+      "Karachi": 3,
+      "Lahore": 3
+    },
+    "Route": {
+      "Islamabad": 5,
+      "Karachi": 5,
+      "Lahore": 5
+    },
+    "Route_Segment": {
+      "Islamabad": 13,
+      "Karachi": 13,
+      "Lahore": 14
+    },
+    "Trip": {
+      "Islamabad": 1667,
+      "Karachi": 1666,
+      "Lahore": 1667
+    },
+    "Trip_Seat": {
+      "Lahore": 66680,
+      "Karachi": 66640,
+      "Islamabad": 66680
+    },
+    "Booking": {
+      "Islamabad": 40008,
+      "Karachi": 39984,
+      "Lahore": 40008
+    },
+    "Payment": {
+      "Islamabad": 42006,
+      "Karachi": 41984,
+      "Lahore": 42010
+    },
+    "Booking_Activity": {
+      "Lahore": 66680,
+      "Karachi": 66648,
+      "Islamabad": 66672
+    },
+    "Payment_Event": {
+      "Lahore": 33349,
+      "Islamabad": 33334,
+      "Karachi": 33317
+    },
+    "Passenger_Review": {
+      "Lahore": 6668,
+      "Karachi": 6664,
+      "Islamabad": 6668
+    }
+  },
+  "stage": "total_records",
+  "booking_statuses": {
+    "CANCELLED": 20000,
+    "EXPIRED": 10000,
+    "CONFIRMED": 90000
+  },
+  "payment_totals_pkr": [
+    {
+      "kind": "CHARGE",
+      "status": "CANCELLED",
+      "count": 13000,
+      "amount": "72927300.00"
+    },
+    {
+      "kind": "CHARGE",
+      "status": "FAILED",
+      "count": 11000,
+      "amount": "61929600.00"
+    },
+    {
+      "kind": "CHARGE",
+      "status": "SUCCEEDED",
+      "count": 96000,
+      "amount": "525087900.00"
+    },
+    {
+      "kind": "REFUND",
+      "status": "SUCCEEDED",
+      "count": 6000,
+      "amount": "30129300.00"
+    }
+  ],
+  "physical_shard_distribution": [
+    {
+      "ns": "safarlink.Passenger_Review",
+      "shards": [
+        {
+          "shardName": "config",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 6668,
+          "ownedSizeBytes": 2500500,
+          "orphanedSizeBytes": 0
+        },
+        {
+          "shardName": "islamabad_rs",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 6668,
+          "ownedSizeBytes": 2520504,
+          "orphanedSizeBytes": 0
+        },
+        {
+          "shardName": "karachi_rs",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 6664,
+          "ownedSizeBytes": 2505664,
+          "orphanedSizeBytes": 0
+        }
+      ]
+    },
+    {
+      "ns": "safarlink.Payment_Event",
+      "shards": [
+        {
+          "shardName": "config",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 33349,
+          "ownedSizeBytes": 16107567,
+          "orphanedSizeBytes": 0
+        },
+        {
+          "shardName": "islamabad_rs",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 33334,
+          "ownedSizeBytes": 16200324,
+          "orphanedSizeBytes": 0
+        },
+        {
+          "shardName": "karachi_rs",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 33317,
+          "ownedSizeBytes": 16125428,
+          "orphanedSizeBytes": 0
+        }
+      ]
+    },
+    {
+      "ns": "safarlink.Booking_Activity",
+      "shards": [
+        {
+          "shardName": "config",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 66680,
+          "ownedSizeBytes": 29205840,
+          "orphanedSizeBytes": 0
+        },
+        {
+          "shardName": "islamabad_rs",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 66672,
+          "ownedSizeBytes": 29402352,
+          "orphanedSizeBytes": 0
+        },
+        {
+          "shardName": "karachi_rs",
+          "numOrphanedDocs": 0,
+          "numOwnedDocuments": 66648,
+          "ownedSizeBytes": 29258472,
+          "orphanedSizeBytes": 0
+        }
+      ]
+    }
+  ],
+  "direct_shard_placement": {
+    "observedAt": "2026-12-14T19:47:45.731Z",
+    "primaryPhysicalCounts": [
+      {
+        "shardId": "config",
+        "zone": "Lahore",
+        "collections": {
+          "Booking_Activity": {
+            "Lahore": 66680,
+            "Islamabad": 0,
+            "Karachi": 0
+          },
+          "Payment_Event": {
+            "Lahore": 33349,
+            "Islamabad": 0,
+            "Karachi": 0
+          },
+          "Passenger_Review": {
+            "Lahore": 6668,
+            "Islamabad": 0,
+            "Karachi": 0
+          }
+        }
+      },
+      {
+        "shardId": "islamabad_rs",
+        "zone": "Islamabad",
+        "collections": {
+          "Booking_Activity": {
+            "Lahore": 0,
+            "Islamabad": 66672,
+            "Karachi": 0
+          },
+          "Payment_Event": {
+            "Lahore": 0,
+            "Islamabad": 33334,
+            "Karachi": 0
+          },
+          "Passenger_Review": {
+            "Lahore": 0,
+            "Islamabad": 6668,
+            "Karachi": 0
+          }
+        }
+      },
+      {
+        "shardId": "karachi_rs",
+        "zone": "Karachi",
+        "collections": {
+          "Booking_Activity": {
+            "Lahore": 0,
+            "Islamabad": 0,
+            "Karachi": 66648
+          },
+          "Payment_Event": {
+            "Lahore": 0,
+            "Islamabad": 0,
+            "Karachi": 33317
+          },
+          "Passenger_Review": {
+            "Lahore": 0,
+            "Islamabad": 0,
+            "Karachi": 6664
+          }
+        }
+      }
+    ]
+  },
+  "total_records": 821184,
+  "verification_seconds": 35.893091617996106
+}

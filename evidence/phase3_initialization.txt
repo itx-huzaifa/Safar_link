@@ -1,0 +1,39 @@
+Phase 3 schema initialization at 2026-12-14T18:41:01.178052+00:00
+$ .venv/bin/python -m scripts.initialize_schema
+{
+  "sqlserver": {
+    "database": "safarlink",
+    "tables": [
+      "Booking",
+      "Bus",
+      "Passenger",
+      "Payment",
+      "Route",
+      "Route_Segment",
+      "Terminal",
+      "Trip",
+      "Trip_Seat"
+    ],
+    "mode": "create missing objects only; no drop/truncate/reset"
+  },
+  "mongodb": {
+    "database": "safarlink",
+    "collections": [
+      "Booking_Activity",
+      "Payment_Event",
+      "Passenger_Review"
+    ],
+    "shardKey": {
+      "region": 1,
+      "_id": 1
+    },
+    "zones": {
+      "Lahore": "config",
+      "Islamabad": "islamabad_rs",
+      "Karachi": "karachi_rs"
+    },
+    "legacyLowercaseReservations": "Preserved; they contain no Phase 2 application collections"
+  },
+  "status": "passed"
+}
+Exit code: 0

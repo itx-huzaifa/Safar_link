@@ -1,0 +1,131 @@
+SafarLink Express - Phase 1 observed validation
+Captured at: 2026-12-14T17:12:48.295625+00:00
+Environment: Ubuntu 26.04.1 LTS, Linux x86_64
+Branch inspected: architecture; starting commit: 32736ca
+Setup: python3 -m venv .venv
+Initial pip install in the sandbox failed with DNS resolution errors.
+Approved network retry succeeded:
+.venv/bin/python -m pip install --no-cache-dir -r requirements.txt
+Direct requirements were then pinned to the installed versions.
+The system has python3 but no unversioned python alias outside the venv.
+Windows setup instructions were not executed in this Linux environment.
+No database, dataset, load, or performance tests were run.
+
+$ .venv/bin/python --version
+Python 3.14.4
+Exit code: 0
+
+$ docker --version
+Docker version 29.9.3, build 5457199
+Exit code: 0
+
+$ docker compose version
+Docker Compose version v5.5.1
+Exit code: 0
+
+$ .venv/bin/python -m pip freeze
+WARNING: The directory '/home/fix-it/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+click==8.5.1
+fastapi==0.168.0
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
+idna==3.22
+iniconfig==2.3.1
+opentelemetry-api==1.46.1
+packaging==26.4
+pluggy==1.7.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+Pygments==2.21.0
+pytest==9.2.0
+starlette==1.10.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+uvicorn==0.57.0
+Exit code: 0
+
+$ .venv/bin/python -m pytest -q tests
+Timed out after 45 seconds inside the restricted sandbox; no test result was produced.
+The validation wrapper exited with code 1.
+
+Retry outside the sandbox, with a diagnostic stack dump if the test stalls:
+$ .venv/bin/python -m pytest -q -o faulthandler_timeout=10 tests
+.                                                                        [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/fix-it/Documents/Safar_link/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.21s
+Exit code: 0
+
+$ .venv/bin/python -m pip check
+No broken requirements found.
+Exit code: 0
+
+$ git diff --check
+Exit code: 0
+
+
+Final validation after replacing deprecated HTTPX with HTTPX2
+Captured at: 2026-12-14T17:20:47.064444+00:00
+Dependency update: .venv/bin/python -m pip install --no-cache-dir httpx2 (succeeded; installed 2.18.1).
+Cleanup: .venv/bin/python -m pip uninstall -y httpx httpcore certifi (all three successfully removed).
+requirements.txt now pins HTTPX2; the earlier freeze and warning describe the initial environment.
+
+$ .venv/bin/python -m pip --no-cache-dir freeze
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+fastapi==0.168.0
+h11==0.16.0
+httpcore2==2.18.1
+httpx2==2.18.1
+idna==3.22
+iniconfig==2.3.1
+opentelemetry-api==1.46.1
+packaging==26.4
+pluggy==1.7.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+Pygments==2.21.0
+pytest==9.2.0
+starlette==1.10.0
+truststore==0.10.5
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+uvicorn==0.57.0
+Exit code: 0
+
+$ .venv/bin/python -m pytest -q tests
+.                                                                        [100%]
+1 passed in 0.20s
+Exit code: 0
+
+$ .venv/bin/python -m pip --no-cache-dir check
+No broken requirements found.
+Exit code: 0
+
+$ git diff --check
+Exit code: 0
+
+Live server smoke check:
+$ .venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8765
+GET http://127.0.0.1:8765/health -> HTTP 200; body: {"status":"ok"}
+INFO:     Started server process [600661]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+INFO:     127.0.0.1:45434 - "GET /health HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [600661]
+Uvicorn exit code after cleanup: -15

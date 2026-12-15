@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="33" skipped="0" tests="51" time="20.761" timestamp="2026-12-15T01:16:22.548779+05:00" hostname="huzaifa"><testcase classname="tests.integration.test_programming" name="test_catalog_and_repeatable_programming_installation" file="tests/integration/test_programming.py" line="107" time="0.083"><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:111: in test_catalog_and_repeatable_programming_installation
+    assert scalar(connection,"SELECT COUNT(*) FROM sys.triggers WHERE is_disabled=0 AND name IN ('tr_Booking_StatusGuard','tr_Payment_FinancialGuard')") == 2
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_hold_success_and_availability" file="tests/integration/test_programming.py" line="115" time="0.501"><properties><property name="hold" value="{&quot;booking_id&quot;: 120117, &quot;booking_reference&quot;: &quot;c7b66ec5-81c8-455d-b45d-8c0d73a409f2&quot;, &quot;booking_status&quot;: &quot;HELD&quot;, &quot;created_at&quot;: &quot;2026-12-14 20:16:22.826000&quot;, &quot;hold_expires_at&quot;: &quot;2026-12-14 20:31:22.826000&quot;, &quot;quoted_fare&quot;: &quot;500.00&quot;}" /><property name="view" value="{&quot;allocated_seats&quot;: 1, &quot;allocation_percent&quot;: &quot;33.33&quot;, &quot;arrival_at&quot;: &quot;2026-12-17 22:16:22&quot;, &quot;available_inventory_seats&quot;: 2, &quot;bus_id&quot;: 299, &quot;capacity&quot;: 3, &quot;confirmed_occupancy_percent&quot;: &quot;0.00&quot;, &quot;confirmed_seats&quot;: 0, &quot;departure_at&quot;: &quot;2026-12-17 20:16:22&quot;, &quot;expired_unreleased_holds&quot;: 0, &quot;held_seats&quot;: 1, &quot;owner_region&quot;: &quot;Lahore&quot;, &quot;route_id&quot;: 299, &quot;saleable_seats&quot;: 2, &quot;trip_id&quot;: 5155, &quot;trip_status&quot;: &quot;SCHEDULED&quot;}" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_hold_rejections[passenger-51011]" file="tests/integration/test_programming.py" line="124" time="0.178"><properties><property name="rejected_sql_error" value="51011" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:137: in test_hold_rejections
+    assert scalar(c,"SELECT @@TRANCOUNT")==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_hold_rejections[seat-51012]" file="tests/integration/test_programming.py" line="124" time="0.178"><properties><property name="rejected_sql_error" value="51012" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:137: in test_hold_rejections
+    assert scalar(c,"SELECT @@TRANCOUNT")==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_hold_rejections[duration-51010]" file="tests/integration/test_programming.py" line="124" time="0.173"><properties><property name="rejected_sql_error" value="51010" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:137: in test_hold_rejections
+    assert scalar(c,"SELECT @@TRANCOUNT")==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_hold_rejections[occupied-51015]" file="tests/integration/test_programming.py" line="124" time="0.394"><properties><property name="rejected_sql_error" value="51015" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:137: in test_hold_rejections
+    assert scalar(c,"SELECT @@TRANCOUNT")==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_hold_rejections[closed_trip-51013]" file="tests/integration/test_programming.py" line="124" time="0.184"><properties><property name="rejected_sql_error" value="51013" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:137: in test_hold_rejections
+    assert scalar(c,"SELECT @@TRANCOUNT")==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_hold_rejections[bus-51013]" file="tests/integration/test_programming.py" line="124" time="0.180"><properties><property name="rejected_sql_error" value="51013" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:137: in test_hold_rejections
+    assert scalar(c,"SELECT @@TRANCOUNT")==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_hold_rejections[route-51013]" file="tests/integration/test_programming.py" line="124" time="0.199"><properties><property name="rejected_sql_error" value="51013" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:137: in test_hold_rejections
+    assert scalar(c,"SELECT @@TRANCOUNT")==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_hold_rejections[zero_fare-51014]" file="tests/integration/test_programming.py" line="124" time="0.191"><properties><property name="rejected_sql_error" value="51014" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:137: in test_hold_rejections
+    assert scalar(c,"SELECT @@TRANCOUNT")==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_stale_hold_reclaimed_without_overlapping_history" file="tests/integration/test_programming.py" line="139" time="0.421"><properties><property name="history" value="[{&quot;booking_id&quot;: 120119, &quot;booking_status&quot;: &quot;EXPIRED&quot;, &quot;created_at&quot;: &quot;2026-12-14 19:16:25.053000&quot;, &quot;released_at&quot;: &quot;2026-12-14 20:16:25.056000&quot;}, {&quot;booking_id&quot;: 120120, &quot;booking_status&quot;: &quot;HELD&quot;, &quot;created_at&quot;: &quot;2026-12-14 20:16:25.056000&quot;, &quot;released_at&quot;: null}]" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_funded_stale_hold_is_not_silently_expired" file="tests/integration/test_programming.py" line="147" time="0.461"><properties><property name="rejected_sql_error" value="51044" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_confirmation_atomic_success_retry_and_retry_after_cancellation" file="tests/integration/test_programming.py" line="153" time="0.556"><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:162: in test_confirmation_atomic_success_retry_and_retry_after_cancellation
+    assert scalar(lab["connection"],"SELECT COUNT(*) FROM dbo.Payment WHERE booking_id=%s",(booking,))==1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_confirmation_rejections_and_rollback[amount-51026]" file="tests/integration/test_programming.py" line="165" time="0.409"><properties><property name="rejected_sql_error" value="51026" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:180: in test_confirmation_rejections_and_rollback
+    assert scalar(c,"SELECT COUNT(*) FROM dbo.Payment WHERE booking_id=%s",(booking,))==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_confirmation_rejections_and_rollback[expired-51025]" file="tests/integration/test_programming.py" line="165" time="0.403"><properties><property name="rejected_sql_error" value="51025" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:180: in test_confirmation_rejections_and_rollback
+    assert scalar(c,"SELECT COUNT(*) FROM dbo.Payment WHERE booking_id=%s",(booking,))==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_confirmation_rejections_and_rollback[missing-51021]" file="tests/integration/test_programming.py" line="165" time="0.401"><properties><property name="rejected_sql_error" value="51021" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:180: in test_confirmation_rejections_and_rollback
+    assert scalar(c,"SELECT COUNT(*) FROM dbo.Payment WHERE booking_id=%s",(booking,))==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_confirmation_rejections_and_rollback[cancelled-51024]" file="tests/integration/test_programming.py" line="165" time="0.425"><properties><property name="rejected_sql_error" value="51024" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:180: in test_confirmation_rejections_and_rollback
+    assert scalar(c,"SELECT COUNT(*) FROM dbo.Payment WHERE booking_id=%s",(booking,))==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_confirmation_rejections_and_rollback[simulation-51028]" file="tests/integration/test_programming.py" line="165" time="0.412"><properties><property name="rejected_sql_error" value="51028" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:180: in test_confirmation_rejections_and_rollback
+    assert scalar(c,"SELECT COUNT(*) FROM dbo.Payment WHERE booking_id=%s",(booking,))==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_confirmation_rejections_and_rollback[blank-51020]" file="tests/integration/test_programming.py" line="165" time="0.446"><properties><property name="rejected_sql_error" value="51020" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:180: in test_confirmation_rejections_and_rollback
+    assert scalar(c,"SELECT COUNT(*) FROM dbo.Payment WHERE booking_id=%s",(booking,))==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_confirmation_rejections_and_rollback[long_provider-51020]" file="tests/integration/test_programming.py" line="165" time="0.679"><properties><property name="rejected_sql_error" value="51020" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:180: in test_confirmation_rejections_and_rollback
+    assert scalar(c,"SELECT COUNT(*) FROM dbo.Payment WHERE booking_id=%s",(booking,))==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_confirmation_rejections_and_rollback[long_event-51020]" file="tests/integration/test_programming.py" line="165" time="0.423"><properties><property name="rejected_sql_error" value="51020" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:180: in test_confirmation_rejections_and_rollback
+    assert scalar(c,"SELECT COUNT(*) FROM dbo.Payment WHERE booking_id=%s",(booking,))==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_confirmation_rejections_and_rollback[padded-51020]" file="tests/integration/test_programming.py" line="165" time="0.483"><properties><property name="rejected_sql_error" value="51020" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:180: in test_confirmation_rejections_and_rollback
+    assert scalar(c,"SELECT COUNT(*) FROM dbo.Payment WHERE booking_id=%s",(booking,))==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_confirmation_rejections_and_rollback[closed_trip-51027]" file="tests/integration/test_programming.py" line="165" time="0.499"><properties><property name="rejected_sql_error" value="51027" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:180: in test_confirmation_rejections_and_rollback
+    assert scalar(c,"SELECT COUNT(*) FROM dbo.Payment WHERE booking_id=%s",(booking,))==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_gateway_event_payload_conflicts_are_rejected" file="tests/integration/test_programming.py" line="186" time="0.608"><properties><property name="rejected_sql_error" value="51023" /><property name="rejected_sql_error" value="51023" /><property name="rejected_sql_error" value="51024" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_procedures_do_not_commit_callers_transaction" file="tests/integration/test_programming.py" line="194" time="0.307"><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:199: in test_procedures_do_not_commit_callers_transaction
+    assert scalar(connection,"SELECT @@TRANCOUNT")==1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_nested_failure_requires_caller_rollback" file="tests/integration/test_programming.py" line="204" time="0.197"><properties><property name="rejected_sql_error" value="51028" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:209: in test_nested_failure_requires_caller_rollback
+    assert scalar(connection,"SELECT XACT_STATE()") == -1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_booking_trigger_valid_multirow_and_invalid_batch_rollback" file="tests/integration/test_programming.py" line="213" time="0.427"><properties><property name="rejected_sql_error" value="51041" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:221: in test_booking_trigger_valid_multirow_and_invalid_batch_rollback
+    assert scalar(lab["connection"],"SELECT COUNT(*) FROM dbo.Booking WHERE trip_id=%s AND booking_status='CANCELLED'",(lab["trip"],))==3
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_multirow_confirmation_needs_every_booking_funded" file="tests/integration/test_programming.py" line="223" time="0.468"><properties><property name="rejected_sql_error" value="51044" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:228: in test_multirow_confirmation_needs_every_booking_funded
+    assert scalar(lab["connection"],"SELECT COUNT(*) FROM dbo.Booking WHERE trip_id=%s AND booking_status='HELD'",(lab["trip"],))==2
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_booking_contract_is_immutable[quoted_fare=501]" file="tests/integration/test_programming.py" line="232" time="0.393"><properties><property name="rejected_sql_error" value="51042" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_booking_contract_is_immutable[seat_no=3]" file="tests/integration/test_programming.py" line="232" time="0.387"><properties><property name="rejected_sql_error" value="51042" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_booking_contract_is_immutable[hold_expires_at=DATEADD(minute,1,hold_expires_at)]" file="tests/integration/test_programming.py" line="232" time="0.397"><properties><property name="rejected_sql_error" value="51042" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_direct_final_state_insert_is_rejected" file="tests/integration/test_programming.py" line="238" time="0.184"><properties><property name="rejected_sql_error" value="51040" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_financial_trigger_multirow_charges_refunds_and_function" file="tests/integration/test_programming.py" line="243" time="0.462"><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:253: in test_financial_trigger_multirow_charges_refunds_and_function
+    assert scalar(c,"SELECT dbo.fn_RefundableAmount(%s)",(booking,))==Decimal("300.00")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_multirow_aggregate_cap_rolls_back_entire_statement[CHARGE]" file="tests/integration/test_programming.py" line="258" time="0.425"><properties><property name="rejected_sql_error" value="51052" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:267: in test_multirow_aggregate_cap_rolls_back_entire_statement
+    assert scalar(c,"SELECT COUNT(*) FROM dbo.Payment WHERE booking_id=%s AND operation_kind=%s",(booking,kind))==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_multirow_aggregate_cap_rolls_back_entire_statement[REFUND]" file="tests/integration/test_programming.py" line="258" time="0.461"><properties><property name="rejected_sql_error" value="51052" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:267: in test_multirow_aggregate_cap_rolls_back_entire_statement
+    assert scalar(c,"SELECT COUNT(*) FROM dbo.Payment WHERE booking_id=%s AND operation_kind=%s",(booking,kind))==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_pending_refund_cannot_settle_over_cap_and_charge_delete_is_guarded" file="tests/integration/test_programming.py" line="269" time="0.525"><properties><property name="rejected_sql_error" value="51052" /><property name="rejected_sql_error" value="51052" /></properties><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:276: in test_pending_refund_cannot_settle_over_cap_and_charge_delete_is_guarded
+    assert scalar(c,"SELECT dbo.fn_RefundableAmount(%s)",(booking,))==Decimal("100.00")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_terminal_financial_operation_cannot_be_rewritten" file="tests/integration/test_programming.py" line="278" time="0.428"><properties><property name="rejected_sql_error" value="51050" /><property name="rejected_sql_error" value="51050" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_refund_function_missing_unpaid_active_and_partial_refund" file="tests/integration/test_programming.py" line="284" time="0.404"><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:287: in test_refund_function_missing_unpaid_active_and_partial_refund
+    assert scalar(c,"SELECT dbo.fn_RefundableAmount(-1)") is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_refund_departure_boundary[-1-expected0]" file="tests/integration/test_programming.py" line="296" time="0.450"><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:301: in test_refund_departure_boundary
+    actual=scalar(lab["connection"],"SELECT dbo.fn_RefundableAmount(%s)",(booking,))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_refund_departure_boundary[0-expected1]" file="tests/integration/test_programming.py" line="296" time="0.421"><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:301: in test_refund_departure_boundary
+    actual=scalar(lab["connection"],"SELECT dbo.fn_RefundableAmount(%s)",(booking,))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_refund_departure_boundary[1-expected2]" file="tests/integration/test_programming.py" line="296" time="0.421"><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:301: in test_refund_departure_boundary
+    actual=scalar(lab["connection"],"SELECT dbo.fn_RefundableAmount(%s)",(booking,))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase><testcase classname="tests.integration.test_programming" name="test_aggregate_view_derived_columns_cannot_be_updated[vw_TripAvailability-capacity]" file="tests/integration/test_programming.py" line="304" time="0.403"><properties><property name="rejected_view_write" value="4406" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_aggregate_view_derived_columns_cannot_be_updated[vw_BookingPaymentSummary-successful_charges]" file="tests/integration/test_programming.py" line="304" time="0.554"><properties><property name="rejected_view_write" value="4406" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_inventory_view_handles_zero_capacity_and_expired_blocking_hold" file="tests/integration/test_programming.py" line="313" time="0.448"><properties><property name="empty_inventory" value="{&quot;capacity&quot;: 0, &quot;confirmed_occupancy_percent&quot;: &quot;0.00&quot;, &quot;saleable_seats&quot;: 0}" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_analytics_valid_empty_and_invalid_inputs[01_route_revenue]" file="tests/integration/test_programming.py" line="323" time="0.513"><properties><property name="rejected_sql_error" value="51060" /><property name="query_result" value="{&quot;file&quot;: &quot;01_route_revenue.sql&quot;, &quot;first_row&quot;: {&quot;booking_attempts&quot;: 8016, &quot;buses&quot;: 8, &quot;completed_trips&quot;: 334, &quot;confirmed_seats&quot;: 6012, &quot;destination_terminal&quot;: &quot;Karachi Saddar&quot;, &quot;net_revenue&quot;: &quot;39078000.00&quot;, &quot;occupancy_percent&quot;: &quot;45.00&quot;, &quot;origin_terminal&quot;: &quot;Lahore Band Road&quot;, &quot;owner_region&quot;: &quot;Lahore&quot;, &quot;refunded&quot;: &quot;2171000.00&quot;, &quot;route_code&quot;: &quot;SYN-R04&quot;, &quot;seats&quot;: 13360, &quot;successful_charges&quot;: &quot;41249000.00&quot;}, &quot;row_count&quot;: 5}" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_analytics_valid_empty_and_invalid_inputs[02_monthly_cashflow]" file="tests/integration/test_programming.py" line="323" time="0.297"><properties><property name="rejected_sql_error" value="51060" /><property name="query_result" value="{&quot;file&quot;: &quot;02_monthly_cashflow.sql&quot;, &quot;first_row&quot;: {&quot;cash_position&quot;: &quot;POSITIVE&quot;, &quot;charged&quot;: &quot;2159300.00&quot;, &quot;net_cash&quot;: &quot;1971200.00&quot;, &quot;owner_region&quot;: &quot;Lahore&quot;, &quot;refund_to_charge_percent&quot;: &quot;8.71&quot;, &quot;refunded&quot;: &quot;188100.00&quot;, &quot;settlement_month&quot;: &quot;2024-08-01&quot;, &quot;successful_operations&quot;: 637, &quot;unsuccessful_operations&quot;: 267}, &quot;row_count&quot;: 15}" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_analytics_valid_empty_and_invalid_inputs[03_high_value_passengers]" file="tests/integration/test_programming.py" line="323" time="0.795"><properties><property name="rejected_sql_error" value="51060" /><property name="query_result" value="{&quot;file&quot;: &quot;03_high_value_passengers.sql&quot;, &quot;first_row&quot;: {&quot;completed_confirmed_bookings&quot;: 25, &quot;home_region&quot;: &quot;Lahore&quot;, &quot;home_region_average&quot;: &quot;2344.06&quot;, &quot;net_spend&quot;: &quot;106600.00&quot;, &quot;passenger_id&quot;: 32, &quot;travel_tier&quot;: &quot;OCCASIONAL&quot;}, &quot;row_count&quot;: 20}" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_analytics_valid_empty_and_invalid_inputs[04_above_average_routes]" file="tests/integration/test_programming.py" line="323" time="0.515"><properties><property name="rejected_sql_error" value="51060" /><property name="query_result" value="{&quot;file&quot;: &quot;04_above_average_routes.sql&quot;, &quot;first_row&quot;: {&quot;bookings&quot;: 8016, &quot;cohort_route_average&quot;: &quot;23527800.00&quot;, &quot;net_revenue&quot;: &quot;39078000.00&quot;, &quot;owner_region&quot;: &quot;Lahore&quot;, &quot;route_code&quot;: &quot;SYN-R04&quot;}, &quot;row_count&quot;: 2}" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_analytics_valid_empty_and_invalid_inputs[05_regional_conversion]" file="tests/integration/test_programming.py" line="323" time="0.262"><properties><property name="rejected_sql_error" value="51060" /><property name="query_result" value="{&quot;file&quot;: &quot;05_regional_conversion.sql&quot;, &quot;first_row&quot;: {&quot;booking_attempts&quot;: 40008, &quot;cancellations&quot;: 6668, &quot;confirmation_percent&quot;: &quot;75.00&quot;, &quot;confirmed_bookings&quot;: 30006, &quot;confirmed_seats&quot;: 30006, &quot;expirations&quot;: 3334, &quot;net_revenue&quot;: &quot;117639000.00&quot;, &quot;occupancy_percent&quot;: &quot;45.00&quot;, &quot;owner_region&quot;: &quot;Lahore&quot;, &quot;refund_action&quot;: &quot;NO_REFUND_BALANCE_DUE&quot;, &quot;refunds_still_due&quot;: &quot;0.00&quot;, &quot;seats&quot;: 66680, &quot;successful_charges&quot;: &quot;123479600.00&quot;, &quot;successful_refunds&quot;: &quot;5840600.00&quot;, &quot;unreleased_expired_holds&quot;: 0}, &quot;row_count&quot;: 1}" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_concurrent_hold_has_one_winner" file="tests/integration/test_programming.py" line="337" time="0.403"><properties><property name="concurrent_outcomes" value="[{&quot;code&quot;: 51015, &quot;result&quot;: &quot;rejected&quot;}, {&quot;booking_id&quot;: 120158, &quot;booking_reference&quot;: &quot;3c1e926d-d810-4405-ae2e-69fbf51e7a4e&quot;, &quot;booking_status&quot;: &quot;HELD&quot;, &quot;created_at&quot;: &quot;2026-12-14 20:16:42.470000&quot;, &quot;hold_expires_at&quot;: &quot;2026-12-14 20:31:42.470000&quot;, &quot;quoted_fare&quot;: &quot;500.00&quot;, &quot;result&quot;: &quot;held&quot;}]" /></properties></testcase><testcase classname="tests.integration.test_programming" name="test_concurrent_confirmation_same_event_creates_one_payment" file="tests/integration/test_programming.py" line="351" time="0.473"><failure message="pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]">tests/integration/test_programming.py:361: in test_concurrent_confirmation_same_event_creates_one_payment
+    assert scalar(lab["connection"],"SELECT COUNT(*) FROM dbo.Payment WHERE booking_id=%s",(booking,))==1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:30: in scalar
+    return next(iter(rows(connection, statement, values)[0].values()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_programming.py:25: in rows
+    cursor.execute(statement, values)
+src/pymssql/_pymssql.pyx:722: in pymssql._pymssql.Cursor.execute
+    ???
+E   pymssql.exceptions.ColumnsWithoutNamesError: Specified as_dict=True and there are columns with no names: [0]</failure></testcase></testsuite></testsuites>

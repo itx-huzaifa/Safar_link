@@ -1,0 +1,397 @@
+{
+  "Booking_Activity": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "region",
+        "schema_version",
+        "booking_id",
+        "source",
+        "source_version",
+        "occurred_at",
+        "activity_type",
+        "actor",
+        "details"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "region": {
+          "enum": [
+            "Lahore",
+            "Islamabad",
+            "Karachi"
+          ]
+        },
+        "schema_version": {
+          "bsonType": "int",
+          "enum": [
+            1
+          ]
+        },
+        "booking_id": {
+          "bsonType": [
+            "int",
+            "long"
+          ],
+          "minimum": 1
+        },
+        "source": {
+          "enum": [
+            "SQL_SERVER"
+          ]
+        },
+        "source_version": {
+          "bsonType": "string",
+          "pattern": "^[0-9A-Fa-f]{16}$"
+        },
+        "occurred_at": {
+          "bsonType": "date"
+        },
+        "activity_type": {
+          "enum": [
+            "HOLD_CREATED",
+            "HOLD_EXPIRED",
+            "BOOKING_CONFIRMED",
+            "BOOKING_CANCELLED"
+          ]
+        },
+        "actor": {
+          "bsonType": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": [
+                "SYSTEM",
+                "PASSENGER",
+                "STAFF"
+              ]
+            },
+            "reference": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        },
+        "details": {
+          "bsonType": "object",
+          "additionalProperties": true,
+          "properties": {
+            "channel": {
+              "enum": [
+                "WEB",
+                "API",
+                "STAFF"
+              ]
+            },
+            "reason": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "seat_no": {
+              "bsonType": [
+                "int",
+                "long"
+              ],
+              "minimum": 1,
+              "maximum": 80
+            },
+            "correlation_id": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "context": {
+              "bsonType": "object"
+            }
+          }
+        }
+      }
+    }
+  },
+  "Payment_Event": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "region",
+        "schema_version",
+        "booking_id",
+        "source",
+        "source_version",
+        "occurred_at",
+        "payment_id",
+        "operation_kind",
+        "status",
+        "amount",
+        "currency",
+        "gateway"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "region": {
+          "enum": [
+            "Lahore",
+            "Islamabad",
+            "Karachi"
+          ]
+        },
+        "schema_version": {
+          "bsonType": "int",
+          "enum": [
+            1
+          ]
+        },
+        "booking_id": {
+          "bsonType": [
+            "int",
+            "long"
+          ],
+          "minimum": 1
+        },
+        "source": {
+          "enum": [
+            "SQL_SERVER"
+          ]
+        },
+        "source_version": {
+          "bsonType": "string",
+          "pattern": "^[0-9A-Fa-f]{16}$"
+        },
+        "occurred_at": {
+          "bsonType": "date"
+        },
+        "payment_id": {
+          "bsonType": [
+            "int",
+            "long"
+          ],
+          "minimum": 1
+        },
+        "operation_kind": {
+          "enum": [
+            "CHARGE",
+            "REFUND"
+          ]
+        },
+        "status": {
+          "enum": [
+            "PENDING",
+            "SUCCEEDED",
+            "FAILED",
+            "CANCELLED"
+          ]
+        },
+        "amount": {
+          "bsonType": "decimal",
+          "minimum": 0,
+          "exclusiveMinimum": true
+        },
+        "currency": {
+          "enum": [
+            "PKR"
+          ]
+        },
+        "gateway": {
+          "bsonType": "object",
+          "required": [
+            "provider",
+            "event_id"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "provider": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "event_id": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "response_code": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "metadata": {
+              "bsonType": "object"
+            }
+          }
+        }
+      }
+    }
+  },
+  "Passenger_Review": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "region",
+        "schema_version",
+        "booking_id",
+        "source",
+        "passenger_id",
+        "trip_id",
+        "created_at",
+        "revision",
+        "rating",
+        "text",
+        "moderation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "region": {
+          "enum": [
+            "Lahore",
+            "Islamabad",
+            "Karachi"
+          ]
+        },
+        "schema_version": {
+          "bsonType": "int",
+          "enum": [
+            1
+          ]
+        },
+        "booking_id": {
+          "bsonType": [
+            "int",
+            "long"
+          ],
+          "minimum": 1
+        },
+        "source": {
+          "enum": [
+            "PASSENGER"
+          ]
+        },
+        "passenger_id": {
+          "bsonType": [
+            "int",
+            "long"
+          ],
+          "minimum": 1
+        },
+        "trip_id": {
+          "bsonType": [
+            "int",
+            "long"
+          ],
+          "minimum": 1
+        },
+        "created_at": {
+          "bsonType": "date"
+        },
+        "revision": {
+          "bsonType": [
+            "int",
+            "long"
+          ],
+          "minimum": 1
+        },
+        "rating": {
+          "bsonType": [
+            "int",
+            "long"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "title": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "text": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "tags": {
+          "bsonType": "array",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "PUNCTUAL",
+              "COMFORTABLE",
+              "CLEAN",
+              "FRIENDLY_STAFF",
+              "DELAYED"
+            ]
+          }
+        },
+        "aspects": {
+          "bsonType": "object",
+          "additionalProperties": false,
+          "properties": {
+            "punctuality": {
+              "bsonType": [
+                "int",
+                "long"
+              ],
+              "minimum": 1,
+              "maximum": 5
+            },
+            "cleanliness": {
+              "bsonType": [
+                "int",
+                "long"
+              ],
+              "minimum": 1,
+              "maximum": 5
+            },
+            "comfort": {
+              "bsonType": [
+                "int",
+                "long"
+              ],
+              "minimum": 1,
+              "maximum": 5
+            }
+          }
+        },
+        "moderation": {
+          "bsonType": "object",
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "PENDING",
+                "PUBLISHED",
+                "REJECTED"
+              ]
+            },
+            "reason": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          }
+        }
+      }
+    }
+  }
+}

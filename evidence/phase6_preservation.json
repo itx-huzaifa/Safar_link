@@ -1,0 +1,2639 @@
+{
+  "captured_at": "2026-12-14T21:02:26.828811+00:00",
+  "status": "passed",
+  "stage": "complete",
+  "objects": [
+    {
+      "name": "fn_RefundableAmount",
+      "type": "FN",
+      "uses_ansi_nulls": true,
+      "uses_quoted_identifier": true,
+      "installed_definition_sha256": "f3ad60f7ae9c8fda96cc3602d02d22fc76c8930728849f2e9e361fec52ce75e3"
+    },
+    {
+      "name": "tr_Booking_StatusGuard",
+      "type": "TR",
+      "uses_ansi_nulls": true,
+      "uses_quoted_identifier": true,
+      "installed_definition_sha256": "7c9faa574a9335fd62688987c38fb282d7efd1fe006de0ea11e881c4f8a49d46"
+    },
+    {
+      "name": "tr_Payment_FinancialGuard",
+      "type": "TR",
+      "uses_ansi_nulls": true,
+      "uses_quoted_identifier": true,
+      "installed_definition_sha256": "66632ff743076ded77ee093ed203c5c5661ac753fe255e185783ea2c0c3b0f59"
+    },
+    {
+      "name": "usp_ConfirmBooking",
+      "type": "P",
+      "uses_ansi_nulls": true,
+      "uses_quoted_identifier": true,
+      "installed_definition_sha256": "1e70959b53a5d8db067430467f06f75767e695b80561ac8a95e76ed373d9ad4d"
+    },
+    {
+      "name": "usp_HoldSeat",
+      "type": "P",
+      "uses_ansi_nulls": true,
+      "uses_quoted_identifier": true,
+      "installed_definition_sha256": "695f6969184495394fef33a5524f2bdabd176f96e407a2018ecb43281ac1faa0"
+    },
+    {
+      "name": "vw_BookingPaymentSummary",
+      "type": "V",
+      "uses_ansi_nulls": true,
+      "uses_quoted_identifier": true,
+      "installed_definition_sha256": "209b48c63b611253da3e868f3ed5ff920aa6cc9c2951a3e5896661a1ffef974b"
+    },
+    {
+      "name": "vw_TripAvailability",
+      "type": "V",
+      "uses_ansi_nulls": true,
+      "uses_quoted_identifier": true,
+      "installed_definition_sha256": "16387f5a8b8adb2d4d2159aa683808c3bcd0ded571da952b3492d3912f717680"
+    }
+  ],
+  "triggers": [
+    {
+      "name": "tr_Booking_StatusGuard",
+      "is_disabled": false
+    },
+    {
+      "name": "tr_Payment_FinancialGuard",
+      "is_disabled": false
+    }
+  ],
+  "base_table_index_count": 18,
+  "index_inventory": {
+    "total": 18,
+    "correctness": 18,
+    "retained_performance": 0
+  },
+  "isolation_configuration": {
+    "name": "safarlink",
+    "is_read_committed_snapshot_on": false,
+    "snapshot_isolation_state_desc": "OFF"
+  },
+  "trip_view_dataset_totals": {
+    "trips": 5000,
+    "capacity": 200000,
+    "confirmed_seats": 90000,
+    "available_inventory_seats": 110000,
+    "saleable_seats": 0,
+    "min_occupancy": "45.00",
+    "max_occupancy": "45.00"
+  },
+  "booking_view_dataset_totals": {
+    "bookings": 120000,
+    "charges": "525087900.00",
+    "refunds": "30129300.00",
+    "net_paid": "494958600.00",
+    "refund_balance": "0.00"
+  },
+  "queries": [
+    {
+      "file": "sqlserver/queries/01_route_revenue.sql",
+      "rows": [
+        {
+          "route_code": "SYN-R02",
+          "owner_region": "Islamabad",
+          "origin_terminal": "Islamabad Faizabad",
+          "destination_terminal": "Karachi Sohrab Goth",
+          "completed_trips": 334,
+          "buses": 8,
+          "seats": 13360,
+          "confirmed_seats": 6012,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 8016,
+          "successful_charges": "46893600.00",
+          "refunded": "0.00",
+          "net_revenue": "46893600.00"
+        },
+        {
+          "route_code": "SYN-R06",
+          "owner_region": "Karachi",
+          "origin_terminal": "Karachi Saddar",
+          "destination_terminal": "Islamabad I-11",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "54545400.00",
+          "refunded": "7792200.00",
+          "net_revenue": "46753200.00"
+        },
+        {
+          "route_code": "SYN-R08",
+          "owner_region": "Islamabad",
+          "origin_terminal": "Islamabad G-9",
+          "destination_terminal": "Karachi Cantt",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "51948000.00",
+          "refunded": "5194800.00",
+          "net_revenue": "46753200.00"
+        },
+        {
+          "route_code": "SYN-R12",
+          "owner_region": "Karachi",
+          "origin_terminal": "Karachi Sohrab Goth",
+          "destination_terminal": "Islamabad Faizabad",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "46753200.00",
+          "refunded": "0.00",
+          "net_revenue": "46753200.00"
+        },
+        {
+          "route_code": "SYN-R14",
+          "owner_region": "Islamabad",
+          "origin_terminal": "Islamabad I-11",
+          "destination_terminal": "Karachi Saddar",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "49350600.00",
+          "refunded": "2597400.00",
+          "net_revenue": "46753200.00"
+        },
+        {
+          "route_code": "SYN-R03",
+          "owner_region": "Karachi",
+          "origin_terminal": "Karachi Sohrab Goth",
+          "destination_terminal": "Lahore Thokar Niaz Baig",
+          "completed_trips": 334,
+          "buses": 8,
+          "seats": 13360,
+          "confirmed_seats": 6012,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 8016,
+          "successful_charges": "43420000.00",
+          "refunded": "4342000.00",
+          "net_revenue": "39078000.00"
+        },
+        {
+          "route_code": "SYN-R04",
+          "owner_region": "Lahore",
+          "origin_terminal": "Lahore Band Road",
+          "destination_terminal": "Karachi Saddar",
+          "completed_trips": 334,
+          "buses": 8,
+          "seats": 13360,
+          "confirmed_seats": 6012,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 8016,
+          "successful_charges": "41249000.00",
+          "refunded": "2171000.00",
+          "net_revenue": "39078000.00"
+        },
+        {
+          "route_code": "SYN-R09",
+          "owner_region": "Karachi",
+          "origin_terminal": "Karachi Cantt",
+          "destination_terminal": "Lahore Kalma Chowk",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "41125500.00",
+          "refunded": "2164500.00",
+          "net_revenue": "38961000.00"
+        },
+        {
+          "route_code": "SYN-R10",
+          "owner_region": "Lahore",
+          "origin_terminal": "Lahore Thokar Niaz Baig",
+          "destination_terminal": "Karachi Sohrab Goth",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "38961000.00",
+          "refunded": "0.00",
+          "net_revenue": "38961000.00"
+        },
+        {
+          "route_code": "SYN-R15",
+          "owner_region": "Karachi",
+          "origin_terminal": "Karachi Saddar",
+          "destination_terminal": "Lahore Band Road",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "38961000.00",
+          "refunded": "0.00",
+          "net_revenue": "38961000.00"
+        },
+        {
+          "route_code": "SYN-R01",
+          "owner_region": "Lahore",
+          "origin_terminal": "Lahore Thokar Niaz Baig",
+          "destination_terminal": "Islamabad Faizabad",
+          "completed_trips": 334,
+          "buses": 8,
+          "seats": 13360,
+          "confirmed_seats": 6012,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 8016,
+          "successful_charges": "15430800.00",
+          "refunded": "2204400.00",
+          "net_revenue": "13226400.00"
+        },
+        {
+          "route_code": "SYN-R05",
+          "owner_region": "Islamabad",
+          "origin_terminal": "Islamabad I-11",
+          "destination_terminal": "Lahore Band Road",
+          "completed_trips": 334,
+          "buses": 8,
+          "seats": 13360,
+          "confirmed_seats": 6012,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 8016,
+          "successful_charges": "13226400.00",
+          "refunded": "0.00",
+          "net_revenue": "13226400.00"
+        },
+        {
+          "route_code": "SYN-R07",
+          "owner_region": "Lahore",
+          "origin_terminal": "Lahore Kalma Chowk",
+          "destination_terminal": "Islamabad G-9",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "13186800.00",
+          "refunded": "0.00",
+          "net_revenue": "13186800.00"
+        },
+        {
+          "route_code": "SYN-R11",
+          "owner_region": "Islamabad",
+          "origin_terminal": "Islamabad Faizabad",
+          "destination_terminal": "Lahore Thokar Niaz Baig",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "15384600.00",
+          "refunded": "2197800.00",
+          "net_revenue": "13186800.00"
+        },
+        {
+          "route_code": "SYN-R13",
+          "owner_region": "Lahore",
+          "origin_terminal": "Lahore Band Road",
+          "destination_terminal": "Islamabad I-11",
+          "completed_trips": 333,
+          "buses": 8,
+          "seats": 13320,
+          "confirmed_seats": 5994,
+          "occupancy_percent": "45.00",
+          "booking_attempts": 7992,
+          "successful_charges": "14652000.00",
+          "refunded": "1465200.00",
+          "net_revenue": "13186800.00"
+        }
+      ],
+      "row_count": 15,
+      "seconds": 1.4915075120079564
+    },
+    {
+      "file": "sqlserver/queries/02_monthly_cashflow.sql",
+      "rows": [
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2024-08-01",
+          "charged": "3152400.00",
+          "refunded": "300000.00",
+          "successful_operations": 630,
+          "unsuccessful_operations": 270,
+          "net_cash": "2852400.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "9.52"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2024-08-01",
+          "charged": "4018300.00",
+          "refunded": "465400.00",
+          "successful_operations": 637,
+          "unsuccessful_operations": 268,
+          "net_cash": "3552900.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "11.58"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2024-08-01",
+          "charged": "2159300.00",
+          "refunded": "188100.00",
+          "successful_operations": 637,
+          "unsuccessful_operations": 267,
+          "net_cash": "1971200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "8.71"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2024-09-01",
+          "charged": "12729600.00",
+          "refunded": "720000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "12009600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.66"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2024-09-01",
+          "charged": "16192800.00",
+          "refunded": "1029600.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "15163200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.36"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2024-09-01",
+          "charged": "8887200.00",
+          "refunded": "420000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "8467200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.73"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2024-10-01",
+          "charged": "13119600.00",
+          "refunded": "750000.00",
+          "successful_operations": 2532,
+          "unsuccessful_operations": 594,
+          "net_cash": "12369600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.72"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2024-10-01",
+          "charged": "16737500.00",
+          "refunded": "1049100.00",
+          "successful_operations": 2527,
+          "unsuccessful_operations": 596,
+          "net_cash": "15688400.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.27"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2024-10-01",
+          "charged": "9211300.00",
+          "refunded": "431000.00",
+          "successful_operations": 2528,
+          "unsuccessful_operations": 597,
+          "net_cash": "8780300.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.68"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2024-11-01",
+          "charged": "12729600.00",
+          "refunded": "720000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "12009600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.66"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2024-11-01",
+          "charged": "16192800.00",
+          "refunded": "1029600.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "15163200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.36"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2024-11-01",
+          "charged": "8887200.00",
+          "refunded": "420000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "8467200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.73"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2024-12-01",
+          "charged": "13212600.00",
+          "refunded": "750000.00",
+          "successful_operations": 2531,
+          "unsuccessful_operations": 595,
+          "net_cash": "12462600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.68"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2024-12-01",
+          "charged": "16727100.00",
+          "refunded": "1059500.00",
+          "successful_operations": 2530,
+          "unsuccessful_operations": 594,
+          "net_cash": "15667600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.33"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2024-12-01",
+          "charged": "9136100.00",
+          "refunded": "430900.00",
+          "successful_operations": 2527,
+          "unsuccessful_operations": 596,
+          "net_cash": "8705200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.72"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-01-01",
+          "charged": "13113000.00",
+          "refunded": "742200.00",
+          "successful_operations": 2528,
+          "unsuccessful_operations": 597,
+          "net_cash": "12370800.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.66"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-01-01",
+          "charged": "16750500.00",
+          "refunded": "1072500.00",
+          "successful_operations": 2532,
+          "unsuccessful_operations": 594,
+          "net_cash": "15678000.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.40"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-01-01",
+          "charged": "9217900.00",
+          "refunded": "433100.00",
+          "successful_operations": 2530,
+          "unsuccessful_operations": 594,
+          "net_cash": "8784800.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.70"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-02-01",
+          "charged": "11863200.00",
+          "refunded": "667800.00",
+          "successful_operations": 2285,
+          "unsuccessful_operations": 536,
+          "net_cash": "11195400.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.63"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-02-01",
+          "charged": "15100800.00",
+          "refunded": "956800.00",
+          "successful_operations": 2282,
+          "unsuccessful_operations": 540,
+          "net_cash": "14144000.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.34"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-02-01",
+          "charged": "8307600.00",
+          "refunded": "396000.00",
+          "successful_operations": 2287,
+          "unsuccessful_operations": 538,
+          "net_cash": "7911600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.77"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-03-01",
+          "charged": "13212600.00",
+          "refunded": "750000.00",
+          "successful_operations": 2531,
+          "unsuccessful_operations": 595,
+          "net_cash": "12462600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.68"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-03-01",
+          "charged": "16727100.00",
+          "refunded": "1059500.00",
+          "successful_operations": 2530,
+          "unsuccessful_operations": 594,
+          "net_cash": "15667600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.33"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-03-01",
+          "charged": "9136100.00",
+          "refunded": "430900.00",
+          "successful_operations": 2527,
+          "unsuccessful_operations": 596,
+          "net_cash": "8705200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.72"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-04-01",
+          "charged": "12729600.00",
+          "refunded": "720000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "12009600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.66"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-04-01",
+          "charged": "16192800.00",
+          "refunded": "1029600.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "15163200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.36"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-04-01",
+          "charged": "8887200.00",
+          "refunded": "420000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "8467200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.73"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-05-01",
+          "charged": "13113000.00",
+          "refunded": "742200.00",
+          "successful_operations": 2528,
+          "unsuccessful_operations": 597,
+          "net_cash": "12370800.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.66"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-05-01",
+          "charged": "16750500.00",
+          "refunded": "1072500.00",
+          "successful_operations": 2532,
+          "unsuccessful_operations": 594,
+          "net_cash": "15678000.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.40"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-05-01",
+          "charged": "9217900.00",
+          "refunded": "433100.00",
+          "successful_operations": 2530,
+          "unsuccessful_operations": 594,
+          "net_cash": "8784800.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.70"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-06-01",
+          "charged": "12729600.00",
+          "refunded": "720000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "12009600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.66"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-06-01",
+          "charged": "16192800.00",
+          "refunded": "1029600.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "15163200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.36"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-06-01",
+          "charged": "8887200.00",
+          "refunded": "420000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "8467200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.73"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-07-01",
+          "charged": "13104000.00",
+          "refunded": "743400.00",
+          "successful_operations": 2527,
+          "unsuccessful_operations": 596,
+          "net_cash": "12360600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.67"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-07-01",
+          "charged": "16744000.00",
+          "refunded": "1072500.00",
+          "successful_operations": 2531,
+          "unsuccessful_operations": 595,
+          "net_cash": "15671500.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.41"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-07-01",
+          "charged": "9217900.00",
+          "refunded": "437500.00",
+          "successful_operations": 2532,
+          "unsuccessful_operations": 594,
+          "net_cash": "8780400.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.75"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-08-01",
+          "charged": "13220400.00",
+          "refunded": "734400.00",
+          "successful_operations": 2530,
+          "unsuccessful_operations": 594,
+          "net_cash": "12486000.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.56"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-08-01",
+          "charged": "16703700.00",
+          "refunded": "1066000.00",
+          "successful_operations": 2528,
+          "unsuccessful_operations": 597,
+          "net_cash": "15637700.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.38"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-08-01",
+          "charged": "9134000.00",
+          "refunded": "437500.00",
+          "successful_operations": 2531,
+          "unsuccessful_operations": 595,
+          "net_cash": "8696500.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.79"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-09-01",
+          "charged": "12729600.00",
+          "refunded": "720000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "12009600.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "5.66"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-09-01",
+          "charged": "16192800.00",
+          "refunded": "1029600.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "15163200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "6.36"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-09-01",
+          "charged": "8887200.00",
+          "refunded": "420000.00",
+          "successful_operations": 2448,
+          "unsuccessful_operations": 576,
+          "net_cash": "8467200.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "4.73"
+        },
+        {
+          "owner_region": "Islamabad",
+          "settlement_month": "2025-10-01",
+          "charged": "6044400.00",
+          "refunded": "210000.00",
+          "successful_operations": 1140,
+          "unsuccessful_operations": 150,
+          "net_cash": "5834400.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "3.47"
+        },
+        {
+          "owner_region": "Karachi",
+          "settlement_month": "2025-10-01",
+          "charged": "7581600.00",
+          "refunded": "276900.00",
+          "successful_operations": 1119,
+          "unsuccessful_operations": 144,
+          "net_cash": "7304700.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "3.65"
+        },
+        {
+          "owner_region": "Lahore",
+          "settlement_month": "2025-10-01",
+          "charged": "4305500.00",
+          "refunded": "122500.00",
+          "successful_operations": 1141,
+          "unsuccessful_operations": 149,
+          "net_cash": "4183000.00",
+          "cash_position": "POSITIVE",
+          "refund_to_charge_percent": "2.85"
+        }
+      ],
+      "row_count": 45,
+      "seconds": 0.6942283190001035
+    },
+    {
+      "file": "sqlserver/queries/03_high_value_passengers.sql",
+      "rows": [
+        {
+          "passenger_id": 71,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "405500.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 215,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "405500.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 359,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "405500.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 11,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 19,
+          "home_region": "Islamabad",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9845.24",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 87,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 95,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 155,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 163,
+          "home_region": "Islamabad",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9845.24",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 231,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 239,
+          "home_region": "Islamabad",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9845.24",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 299,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 307,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 375,
+          "home_region": "Islamabad",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9845.24",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 383,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 443,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 451,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "404200.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 27,
+          "home_region": "Karachi",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "402900.00",
+          "home_region_average": "10103.00",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 35,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "402900.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        },
+        {
+          "passenger_id": 103,
+          "home_region": "Lahore",
+          "completed_confirmed_bookings": 72,
+          "net_spend": "402900.00",
+          "home_region_average": "9750.35",
+          "travel_tier": "FREQUENT"
+        }
+      ],
+      "row_count": 20,
+      "seconds": 0.5971419839916052
+    },
+    {
+      "file": "sqlserver/queries/04_above_average_routes.sql",
+      "rows": [
+        {
+          "route_code": "SYN-R02",
+          "owner_region": "Islamabad",
+          "bookings": 8016,
+          "net_revenue": "46893600.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R06",
+          "owner_region": "Karachi",
+          "bookings": 7992,
+          "net_revenue": "46753200.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R08",
+          "owner_region": "Islamabad",
+          "bookings": 7992,
+          "net_revenue": "46753200.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R12",
+          "owner_region": "Karachi",
+          "bookings": 7992,
+          "net_revenue": "46753200.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R14",
+          "owner_region": "Islamabad",
+          "bookings": 7992,
+          "net_revenue": "46753200.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R03",
+          "owner_region": "Karachi",
+          "bookings": 8016,
+          "net_revenue": "39078000.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R04",
+          "owner_region": "Lahore",
+          "bookings": 8016,
+          "net_revenue": "39078000.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R09",
+          "owner_region": "Karachi",
+          "bookings": 7992,
+          "net_revenue": "38961000.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R10",
+          "owner_region": "Lahore",
+          "bookings": 7992,
+          "net_revenue": "38961000.00",
+          "cohort_route_average": "32997240.00"
+        },
+        {
+          "route_code": "SYN-R15",
+          "owner_region": "Karachi",
+          "bookings": 7992,
+          "net_revenue": "38961000.00",
+          "cohort_route_average": "32997240.00"
+        }
+      ],
+      "row_count": 10,
+      "seconds": 0.4138290179980686
+    },
+    {
+      "file": "sqlserver/queries/05_regional_conversion.sql",
+      "rows": [
+        {
+          "owner_region": "Islamabad",
+          "booking_attempts": 40008,
+          "confirmed_bookings": 30006,
+          "cancellations": 6668,
+          "expirations": 3334,
+          "successful_charges": "176803200.00",
+          "successful_refunds": "9990000.00",
+          "net_revenue": "166813200.00",
+          "refunds_still_due": "0.00",
+          "seats": 66680,
+          "confirmed_seats": 30006,
+          "unreleased_expired_holds": 0,
+          "confirmation_percent": "75.00",
+          "occupancy_percent": "45.00",
+          "refund_action": "NO_REFUND_BALANCE_DUE"
+        },
+        {
+          "owner_region": "Karachi",
+          "booking_attempts": 39984,
+          "confirmed_bookings": 29988,
+          "cancellations": 6664,
+          "expirations": 3332,
+          "successful_charges": "224805100.00",
+          "successful_refunds": "14298700.00",
+          "net_revenue": "210506400.00",
+          "refunds_still_due": "0.00",
+          "seats": 66640,
+          "confirmed_seats": 29988,
+          "unreleased_expired_holds": 0,
+          "confirmation_percent": "75.00",
+          "occupancy_percent": "45.00",
+          "refund_action": "NO_REFUND_BALANCE_DUE"
+        },
+        {
+          "owner_region": "Lahore",
+          "booking_attempts": 40008,
+          "confirmed_bookings": 30006,
+          "cancellations": 6668,
+          "expirations": 3334,
+          "successful_charges": "123479600.00",
+          "successful_refunds": "5840600.00",
+          "net_revenue": "117639000.00",
+          "refunds_still_due": "0.00",
+          "seats": 66680,
+          "confirmed_seats": 30006,
+          "unreleased_expired_holds": 0,
+          "confirmation_percent": "75.00",
+          "occupancy_percent": "45.00",
+          "refund_action": "NO_REFUND_BALANCE_DUE"
+        }
+      ],
+      "row_count": 3,
+      "seconds": 4.565476273011882
+    }
+  ],
+  "tests": {
+    "source": "evidence/phase6_tests.xml",
+    "executed_by_this_verifier": false,
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "157",
+        "time": "49.548",
+        "timestamp": "2026-12-15T02:00:51.605360+05:00",
+        "hostname": "huzaifa"
+      }
+    ],
+    "cases": [
+      {
+        "name": "test_catalog_and_repeatable_programming_installation",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.142,
+        "passed": true,
+        "observations": [
+          {
+            "name": "objects",
+            "value": "{\"fn_RefundableAmount\": \"FN\", \"tr_Booking_StatusGuard\": \"TR\", \"tr_Payment_FinancialGuard\": \"TR\", \"usp_ConfirmBooking\": \"P\", \"usp_HoldSeat\": \"P\", \"vw_BookingPaymentSummary\": \"V\", \"vw_TripAvailability\": \"V\"}"
+          }
+        ]
+      },
+      {
+        "name": "test_hold_success_and_availability",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.781,
+        "passed": true,
+        "observations": [
+          {
+            "name": "hold",
+            "value": "{\"booking_id\": 120410, \"booking_reference\": \"314a9d03-4575-45cc-8b1f-eeceebc9eb8d\", \"booking_status\": \"HELD\", \"created_at\": \"2026-12-14 21:00:52.323000\", \"hold_expires_at\": \"2026-12-14 21:15:52.323000\", \"quoted_fare\": \"500.00\"}"
+          },
+          {
+            "name": "view",
+            "value": "{\"allocated_seats\": 1, \"allocation_percent\": \"33.33\", \"arrival_at\": \"2026-12-17 23:00:52\", \"available_inventory_seats\": 2, \"bus_id\": 634, \"capacity\": 3, \"confirmed_occupancy_percent\": \"0.00\", \"confirmed_seats\": 0, \"departure_at\": \"2026-12-17 21:00:52\", \"expired_unreleased_holds\": 0, \"held_seats\": 1, \"owner_region\": \"Lahore\", \"route_id\": 634, \"saleable_seats\": 2, \"trip_id\": 5492, \"trip_status\": \"SCHEDULED\"}"
+          }
+        ]
+      },
+      {
+        "name": "test_hold_rejections[passenger-51011]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.355,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51011"
+          }
+        ]
+      },
+      {
+        "name": "test_hold_rejections[seat-51012]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.306,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51012"
+          }
+        ]
+      },
+      {
+        "name": "test_hold_rejections[duration-51010]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.346,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51010"
+          }
+        ]
+      },
+      {
+        "name": "test_hold_rejections[occupied-51015]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.617,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51015"
+          }
+        ]
+      },
+      {
+        "name": "test_hold_rejections[closed_trip-51013]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.364,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51013"
+          }
+        ]
+      },
+      {
+        "name": "test_hold_rejections[bus-51013]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.366,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51013"
+          }
+        ]
+      },
+      {
+        "name": "test_hold_rejections[route-51013]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.331,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51013"
+          }
+        ]
+      },
+      {
+        "name": "test_hold_rejections[zero_fare-51014]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.31,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51014"
+          }
+        ]
+      },
+      {
+        "name": "test_stale_hold_reclaimed_without_overlapping_history",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.686,
+        "passed": true,
+        "observations": [
+          {
+            "name": "history",
+            "value": "[{\"booking_id\": 120412, \"booking_status\": \"EXPIRED\", \"created_at\": \"2026-12-14 20:00:56.094000\", \"released_at\": \"2026-12-14 21:00:56.108000\"}, {\"booking_id\": 120413, \"booking_status\": \"HELD\", \"created_at\": \"2026-12-14 21:00:56.108000\", \"released_at\": null}]"
+          }
+        ]
+      },
+      {
+        "name": "test_funded_stale_hold_is_not_silently_expired",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.71,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51044"
+          }
+        ]
+      },
+      {
+        "name": "test_confirmation_atomic_success_retry_and_retry_after_cancellation",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.775,
+        "passed": true,
+        "observations": [
+          {
+            "name": "first",
+            "value": "{\"already_processed\": false, \"booking_id\": 120415, \"booking_status\": \"CONFIRMED\", \"payment_id\": 126220}"
+          },
+          {
+            "name": "retry",
+            "value": "{\"already_processed\": true, \"booking_id\": 120415, \"booking_status\": \"CONFIRMED\", \"payment_id\": 126220}"
+          },
+          {
+            "name": "cancelled_retry",
+            "value": "{\"already_processed\": true, \"booking_id\": 120415, \"booking_status\": \"CANCELLED\", \"payment_id\": 126220}"
+          }
+        ]
+      },
+      {
+        "name": "test_confirmation_rejections_and_rollback[amount-51026]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.638,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51026"
+          },
+          {
+            "name": "post_failure_state",
+            "value": "\"HELD\""
+          }
+        ]
+      },
+      {
+        "name": "test_confirmation_rejections_and_rollback[expired-51025]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.863,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51025"
+          },
+          {
+            "name": "post_failure_state",
+            "value": "\"HELD\""
+          }
+        ]
+      },
+      {
+        "name": "test_confirmation_rejections_and_rollback[missing-51021]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.57,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51021"
+          },
+          {
+            "name": "post_failure_state",
+            "value": "\"HELD\""
+          }
+        ]
+      },
+      {
+        "name": "test_confirmation_rejections_and_rollback[cancelled-51024]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.569,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51024"
+          },
+          {
+            "name": "post_failure_state",
+            "value": "\"CANCELLED\""
+          }
+        ]
+      },
+      {
+        "name": "test_confirmation_rejections_and_rollback[simulation-51028]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.675,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51028"
+          },
+          {
+            "name": "post_failure_state",
+            "value": "\"HELD\""
+          }
+        ]
+      },
+      {
+        "name": "test_confirmation_rejections_and_rollback[blank-51020]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.604,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51020"
+          },
+          {
+            "name": "post_failure_state",
+            "value": "\"HELD\""
+          }
+        ]
+      },
+      {
+        "name": "test_confirmation_rejections_and_rollback[long_provider-51020]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.648,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51020"
+          },
+          {
+            "name": "post_failure_state",
+            "value": "\"HELD\""
+          }
+        ]
+      },
+      {
+        "name": "test_confirmation_rejections_and_rollback[long_event-51020]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.651,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51020"
+          },
+          {
+            "name": "post_failure_state",
+            "value": "\"HELD\""
+          }
+        ]
+      },
+      {
+        "name": "test_confirmation_rejections_and_rollback[padded-51020]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.672,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51020"
+          },
+          {
+            "name": "post_failure_state",
+            "value": "\"HELD\""
+          }
+        ]
+      },
+      {
+        "name": "test_confirmation_rejections_and_rollback[closed_trip-51027]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.651,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51027"
+          },
+          {
+            "name": "post_failure_state",
+            "value": "\"HELD\""
+          }
+        ]
+      },
+      {
+        "name": "test_gateway_event_payload_conflicts_are_rejected",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.694,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51023"
+          },
+          {
+            "name": "rejected_sql_error",
+            "value": "51023"
+          },
+          {
+            "name": "rejected_sql_error",
+            "value": "51024"
+          }
+        ]
+      },
+      {
+        "name": "test_procedures_do_not_commit_callers_transaction",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.436,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rolled_back_success",
+            "value": "{\"already_processed\": false, \"booking_id\": 120428, \"booking_status\": \"CONFIRMED\", \"payment_id\": 126223}"
+          }
+        ]
+      },
+      {
+        "name": "test_nested_failure_requires_caller_rollback",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.47,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51028"
+          },
+          {
+            "name": "caller_transaction_state_after_error",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "name": "test_booking_trigger_valid_multirow_and_invalid_batch_rollback",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.655,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51041"
+          }
+        ]
+      },
+      {
+        "name": "test_multirow_confirmation_needs_every_booking_funded",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.795,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51044"
+          },
+          {
+            "name": "confirmed_bookings",
+            "value": "[{\"booking_id\": 120433, \"booking_status\": \"CONFIRMED\"}, {\"booking_id\": 120434, \"booking_status\": \"CONFIRMED\"}]"
+          }
+        ]
+      },
+      {
+        "name": "test_booking_contract_is_immutable[quoted_fare=501]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.628,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51042"
+          }
+        ]
+      },
+      {
+        "name": "test_booking_contract_is_immutable[seat_no=3]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.606,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51042"
+          }
+        ]
+      },
+      {
+        "name": "test_booking_contract_is_immutable[hold_expires_at=DATEADD(minute,1,hold_expires_at)]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.9,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51042"
+          }
+        ]
+      },
+      {
+        "name": "test_direct_final_state_insert_is_rejected",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.393,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51040"
+          }
+        ]
+      },
+      {
+        "name": "test_financial_trigger_multirow_charges_refunds_and_function",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.833,
+        "passed": true,
+        "observations": [
+          {
+            "name": "partial_refund_summary",
+            "value": "{\"payment_summary\": \"REFUND_DUE\", \"refundable_balance\": \"300.00\"}"
+          }
+        ]
+      },
+      {
+        "name": "test_multirow_aggregate_cap_rolls_back_entire_statement[CHARGE]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.694,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51052"
+          }
+        ]
+      },
+      {
+        "name": "test_multirow_aggregate_cap_rolls_back_entire_statement[REFUND]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.709,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51052"
+          }
+        ]
+      },
+      {
+        "name": "test_pending_refund_cannot_settle_over_cap_and_charge_delete_is_guarded",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.85,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51052"
+          },
+          {
+            "name": "rejected_sql_error",
+            "value": "51052"
+          }
+        ]
+      },
+      {
+        "name": "test_terminal_financial_operation_cannot_be_rewritten",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.772,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51050"
+          },
+          {
+            "name": "rejected_sql_error",
+            "value": "51050"
+          }
+        ]
+      },
+      {
+        "name": "test_refund_function_missing_unpaid_active_and_partial_refund",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.733,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51051"
+          },
+          {
+            "name": "remaining_refund",
+            "value": "\"375.00\""
+          }
+        ]
+      },
+      {
+        "name": "test_refund_departure_boundary[-1-expected0]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.688,
+        "passed": true,
+        "observations": [
+          {
+            "name": "refund_at_boundary",
+            "value": "\"500.00\""
+          }
+        ]
+      },
+      {
+        "name": "test_refund_departure_boundary[0-expected1]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.65,
+        "passed": true,
+        "observations": [
+          {
+            "name": "refund_at_boundary",
+            "value": "\"0.00\""
+          }
+        ]
+      },
+      {
+        "name": "test_refund_departure_boundary[1-expected2]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.653,
+        "passed": true,
+        "observations": [
+          {
+            "name": "refund_at_boundary",
+            "value": "\"0.00\""
+          }
+        ]
+      },
+      {
+        "name": "test_aggregate_view_derived_columns_cannot_be_updated[vw_TripAvailability-capacity]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.643,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_view_write",
+            "value": "4406"
+          }
+        ]
+      },
+      {
+        "name": "test_aggregate_view_derived_columns_cannot_be_updated[vw_BookingPaymentSummary-successful_charges]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.596,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_view_write",
+            "value": "4406"
+          }
+        ]
+      },
+      {
+        "name": "test_inventory_view_handles_zero_capacity_and_expired_blocking_hold",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.606,
+        "passed": true,
+        "observations": [
+          {
+            "name": "empty_inventory",
+            "value": "{\"capacity\": 0, \"confirmed_occupancy_percent\": \"0.00\", \"saleable_seats\": 0}"
+          }
+        ]
+      },
+      {
+        "name": "test_analytics_valid_empty_and_invalid_inputs[01_route_revenue]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.614,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51060"
+          },
+          {
+            "name": "query_result",
+            "value": "{\"file\": \"01_route_revenue.sql\", \"first_row\": {\"booking_attempts\": 8016, \"buses\": 8, \"completed_trips\": 334, \"confirmed_seats\": 6012, \"destination_terminal\": \"Karachi Saddar\", \"net_revenue\": \"39078000.00\", \"occupancy_percent\": \"45.00\", \"origin_terminal\": \"Lahore Band Road\", \"owner_region\": \"Lahore\", \"refunded\": \"2171000.00\", \"route_code\": \"SYN-R04\", \"seats\": 13360, \"successful_charges\": \"41249000.00\"}, \"row_count\": 5}"
+          }
+        ]
+      },
+      {
+        "name": "test_analytics_valid_empty_and_invalid_inputs[02_monthly_cashflow]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.5,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51060"
+          },
+          {
+            "name": "query_result",
+            "value": "{\"file\": \"02_monthly_cashflow.sql\", \"first_row\": {\"cash_position\": \"POSITIVE\", \"charged\": \"2159300.00\", \"net_cash\": \"1971200.00\", \"owner_region\": \"Lahore\", \"refund_to_charge_percent\": \"8.71\", \"refunded\": \"188100.00\", \"settlement_month\": \"2024-08-01\", \"successful_operations\": 637, \"unsuccessful_operations\": 267}, \"row_count\": 15}"
+          }
+        ]
+      },
+      {
+        "name": "test_analytics_valid_empty_and_invalid_inputs[03_high_value_passengers]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.807,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51060"
+          },
+          {
+            "name": "query_result",
+            "value": "{\"file\": \"03_high_value_passengers.sql\", \"first_row\": {\"completed_confirmed_bookings\": 25, \"home_region\": \"Lahore\", \"home_region_average\": \"2344.06\", \"net_spend\": \"106600.00\", \"passenger_id\": 32, \"travel_tier\": \"OCCASIONAL\"}, \"row_count\": 20}"
+          }
+        ]
+      },
+      {
+        "name": "test_analytics_valid_empty_and_invalid_inputs[04_above_average_routes]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.681,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51060"
+          },
+          {
+            "name": "query_result",
+            "value": "{\"file\": \"04_above_average_routes.sql\", \"first_row\": {\"bookings\": 8016, \"cohort_route_average\": \"23527800.00\", \"net_revenue\": \"39078000.00\", \"owner_region\": \"Lahore\", \"route_code\": \"SYN-R04\"}, \"row_count\": 2}"
+          }
+        ]
+      },
+      {
+        "name": "test_analytics_valid_empty_and_invalid_inputs[05_regional_conversion]",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.313,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51060"
+          },
+          {
+            "name": "query_result",
+            "value": "{\"file\": \"05_regional_conversion.sql\", \"first_row\": {\"booking_attempts\": 40008, \"cancellations\": 6668, \"confirmation_percent\": \"75.00\", \"confirmed_bookings\": 30006, \"confirmed_seats\": 30006, \"expirations\": 3334, \"net_revenue\": \"117639000.00\", \"occupancy_percent\": \"45.00\", \"owner_region\": \"Lahore\", \"refund_action\": \"NO_REFUND_BALANCE_DUE\", \"refunds_still_due\": \"0.00\", \"seats\": 66680, \"successful_charges\": \"123479600.00\", \"successful_refunds\": \"5840600.00\", \"unreleased_expired_holds\": 0}, \"row_count\": 1}"
+          }
+        ]
+      },
+      {
+        "name": "test_concurrent_hold_has_one_winner",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.589,
+        "passed": true,
+        "observations": [
+          {
+            "name": "concurrent_outcomes",
+            "value": "[{\"booking_id\": 120452, \"booking_reference\": \"23ce5106-b1f7-4d86-8555-7285fa667256\", \"booking_status\": \"HELD\", \"created_at\": \"2026-12-14 21:01:21.735000\", \"hold_expires_at\": \"2026-12-14 21:16:21.735000\", \"quoted_fare\": \"500.00\", \"result\": \"held\"}, {\"code\": 51015, \"result\": \"rejected\"}]"
+          }
+        ]
+      },
+      {
+        "name": "test_concurrent_confirmation_same_event_creates_one_payment",
+        "class": "tests.integration.test_programming",
+        "seconds": 0.771,
+        "passed": true,
+        "observations": [
+          {
+            "name": "concurrent_outcomes",
+            "value": "[{\"already_processed\": false, \"booking_id\": 120453, \"booking_status\": \"CONFIRMED\", \"payment_id\": 126247}, {\"already_processed\": true, \"booking_id\": 120453, \"booking_status\": \"CONFIRMED\", \"payment_id\": 126247}]"
+          }
+        ]
+      },
+      {
+        "name": "test_two_concurrent_refunds_cannot_overdraw_one_booking",
+        "class": "tests.integration.test_programming",
+        "seconds": 3.651,
+        "passed": true,
+        "observations": [
+          {
+            "name": "rejected_sql_error",
+            "value": "51052"
+          },
+          {
+            "name": "concurrent_outcomes",
+            "value": "[{\"event\": \"2b3c36481a164024b0a0fd5bbd514fcd\", \"result\": \"refunded\"}, {\"code\": 1205, \"event\": \"a1e05807c0e94ed2ac6c05bb31ac5485\", \"result\": \"rejected\"}]"
+          }
+        ]
+      },
+      {
+        "name": "test_sql_catalog_and_correctness_indexes",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.12,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_enum_and_amount_checks[Passenger-home_region-Quetta]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.083,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_enum_and_amount_checks[Passenger-home_region-lahore]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.135,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_enum_and_amount_checks[Bus-operational_status-BROKEN]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.142,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_enum_and_amount_checks[Route-route_status-UNKNOWN]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.133,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_enum_and_amount_checks[Trip-trip_status-TELEPORTED]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.133,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_enum_and_amount_checks[Trip_Seat-seat_class-UNKNOWN]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.129,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_enum_and_amount_checks[Trip_Seat-list_fare-value6]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.129,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[unknown_passenger]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.134,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[unknown_seat]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.125,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[unknown_route]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.139,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[unknown_bus]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.118,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[unknown_terminal]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.144,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[unknown_to_terminal]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.121,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[unknown_segment_route]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.117,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[unknown_inventory_trip]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.119,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[unknown_booking_trip]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.127,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[same_endpoints]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.141,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[bad_sequence]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.148,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[negative_distance]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.16,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[bad_trip_times]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.137,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[seat_zero]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.109,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[seat_81]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.124,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[duplicate_seat_label]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.1,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[duplicate_segment]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.122,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_relationships_and_inventory[duplicate_bus_departure]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.139,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_nullable_unique_email_and_duplicate_rejection",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.117,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_default_hold_and_reference",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.128,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_hold_confirmation_cancel_and_rebooking",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.433,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_elapsed_hold_requires_explicit_release",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.271,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_invalid_booking_lifecycle[booking_status='CANCELLED']",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.22,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_invalid_booking_lifecycle[booking_status='INVALID']",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.213,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_invalid_booking_lifecycle[hold_expires_at=created_at]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.213,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_invalid_booking_lifecycle[confirmed_at=DATEADD(MINUTE,30,created_at)]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.138,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_concurrent_booking_has_exactly_one_winner",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.309,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_payment_constraints[zero]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.217,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_payment_constraints[negative]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.162,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_payment_constraints[kind]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.188,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_payment_constraints[status]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.187,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_payment_constraints[pending_settled]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.218,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_payment_constraints[success_without_event]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.176,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_payment_constraints[missing_booking]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.207,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_charge_refund_and_gateway_idempotency",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.183,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_pending_gateway_nulls_and_payment_history_foreign_key",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.175,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_gateway_event_identifiers_are_case_sensitive",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.156,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_initialization_preserves_an_existing_sql_row",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.208,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_valid_documents_and_actual_regional_routing[Lahore-config-Booking_Activity]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.189,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_valid_documents_and_actual_regional_routing[Lahore-config-Payment_Event]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.23,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_valid_documents_and_actual_regional_routing[Lahore-config-Passenger_Review]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.203,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_valid_documents_and_actual_regional_routing[Islamabad-islamabad_rs-Booking_Activity]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.174,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_valid_documents_and_actual_regional_routing[Islamabad-islamabad_rs-Payment_Event]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.277,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_valid_documents_and_actual_regional_routing[Islamabad-islamabad_rs-Passenger_Review]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.18,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_valid_documents_and_actual_regional_routing[Karachi-karachi_rs-Booking_Activity]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.167,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_valid_documents_and_actual_regional_routing[Karachi-karachi_rs-Payment_Event]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.19,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_valid_documents_and_actual_regional_routing[Karachi-karachi_rs-Passenger_Review]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.164,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_duplicate_regional_document_is_rejected[Booking_Activity]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.23,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_duplicate_regional_document_is_rejected[Payment_Event]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.297,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_duplicate_regional_document_is_rejected[Passenger_Review]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.212,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Booking_Activity-region-Quetta]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.2,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Booking_Activity-booking_id--1]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.204,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Booking_Activity-activity_type-UNKNOWN]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.145,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Booking_Activity-source_version-wrong]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.173,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Booking_Activity-occurred_at-not-a-date]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.159,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Booking_Activity-unknown_field-unexpected]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.197,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Payment_Event-amount-12.25]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.204,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Payment_Event-amount-value7]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.22,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Payment_Event-currency-USD]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.207,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Payment_Event-status-UNKNOWN]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.168,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Passenger_Review-rating-6]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.186,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Passenger_Review-rating-0]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.244,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Passenger_Review-rating-4.5]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.297,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Passenger_Review-text-]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.287,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_document_validation[Passenger_Review-moderation-value14]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.193,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_required_fields[Booking_Activity]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.261,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_required_fields[Payment_Event]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.275,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_required_fields[Passenger_Review]",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.195,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_init_preserves_document_and_shard_configuration",
+        "class": "tests.integration.test_schema",
+        "seconds": 0.446,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_placeholder_password_rejected_before_connecting",
+        "class": "tests.test_database",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_connection_closes_when_caller_raises",
+        "class": "tests.test_database",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_prepare_env_is_private_and_preserves_existing_secrets",
+        "class": "tests.test_database",
+        "seconds": 0.004,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_group_seed_must_be_explicit_positive_integer[0]",
+        "class": "tests.test_dataset",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_group_seed_must_be_explicit_positive_integer[-1]",
+        "class": "tests.test_dataset",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_group_seed_must_be_explicit_positive_integer[Group 3]",
+        "class": "tests.test_dataset",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_group_seed_must_be_explicit_positive_integer[]",
+        "class": "tests.test_dataset",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_missing_group_is_rejected_by_cli",
+        "class": "tests.test_dataset",
+        "seconds": 0.003,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_target_sum_and_business_key_skew",
+        "class": "tests.test_dataset",
+        "seconds": 0.098,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_observation_identifiers_are_stable_and_group_specific",
+        "class": "tests.test_dataset",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_generator_preserves_existing_artifacts",
+        "class": "tests.test_dataset",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_artifact_mutation_is_detected_before_loading",
+        "class": "tests.test_dataset",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_batching_has_no_missing_or_duplicate_tail",
+        "class": "tests.test_dataset",
+        "seconds": 0.0,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_artifacts_preserve_decimal_and_datetime_types",
+        "class": "tests.test_dataset",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_sql_hash_normalizes_uuid_case_like_sqlserver",
+        "class": "tests.test_dataset",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_mongo_source_version_binds_to_corresponding_sql_record",
+        "class": "tests.test_dataset",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_loader_refuses_unowned_sql_rows_before_any_insert",
+        "class": "tests.test_dataset",
+        "seconds": 0.003,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_loader_refuses_another_group_manifest_before_mutation",
+        "class": "tests.test_dataset",
+        "seconds": 0.006,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_health_check",
+        "class": "tests.test_health",
+        "seconds": 0.007,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_statistics_parser_separates_compile_time_and_collects_all_execution_messages",
+        "class": "tests.test_query_measurement",
+        "seconds": 0.0,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_fingerprint_handles_uuid_and_equivalent_decimal_scale",
+        "class": "tests.test_query_measurement",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_equivalence_checks_digest_and_count_not_just_the_count",
+        "class": "tests.test_query_measurement",
+        "seconds": 0.0,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_medians_resist_single_outlier_and_zero_percentages_are_not_invented",
+        "class": "tests.test_query_measurement",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_parse_real_saved_plan_has_runtime_rows_and_access_paths",
+        "class": "tests.test_query_measurement",
+        "seconds": 0.002,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_constraint_index_cannot_be_dropped_by_experiment_helper",
+        "class": "tests.test_query_measurement",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_unowned_schema_cleanup_refuses_before_drop",
+        "class": "tests.test_query_measurement",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_retention_model_requires_a_source_and_uses_matching_units[-None]",
+        "class": "tests.test_query_measurement",
+        "seconds": 0.002,
+        "passed": true,
+        "observations": []
+      },
+      {
+        "name": "test_retention_model_requires_a_source_and_uses_matching_units[synthetic unit test, not a case-study ratio-reject_for_this_profile]",
+        "class": "tests.test_query_measurement",
+        "seconds": 0.001,
+        "passed": true,
+        "observations": []
+      }
+    ]
+  },
+  "dataset_preservation": {
+    "source": "evidence/phase6_preservation_dataset.json",
+    "status": "passed",
+    "total_records": 821184,
+    "counts": {
+      "Passenger": 50000,
+      "Bus": 120,
+      "Terminal": 9,
+      "Route": 15,
+      "Route_Segment": 40,
+      "Trip": 5000,
+      "Trip_Seat": 200000,
+      "Booking": 120000,
+      "Payment": 126000,
+      "Booking_Activity": 200000,
+      "Payment_Event": 100000,
+      "Passenger_Review": 20000
+    },
+    "passed_checks": 63
+  },
+  "seconds": 57.60478415200487,
+  "limitations": [
+    "Payments are simulated SQL operations, not real gateway integrations.",
+    "Procedures join caller transactions; callers must roll back after errors and commit successful outer transactions.",
+    "Direct concurrent payment DML can be a deadlock victim; transaction rollback preserves financial caps. Phase 7 covers formal concurrency/deadlock/recovery experiments.",
+    "No SQL-to-Mongo event publisher is implemented in this phase."
+  ]
+}

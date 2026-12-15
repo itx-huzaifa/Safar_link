@@ -1,0 +1,420 @@
+{
+  "captured_at": "2026-12-15T03:03:06.931572+00:00",
+  "status": "passed",
+  "capacity": {
+    "host_cores": 8,
+    "host_total_memory_gib": 30.53,
+    "host_available_memory_before_gib": 5.19,
+    "disk_free_gib": 20.3
+  },
+  "workload_assumption": {
+    "proposal_searches_per_second": 2000,
+    "proposal_hold_attempts_per_second": 150,
+    "proposal_total_operations_per_second": 2150,
+    "mix_task_weights": {
+      "search": 40,
+      "seat_hold": 3
+    },
+    "per_user_pacing_seconds": 1,
+    "baseline_users": 5,
+    "three_x_users": 15,
+    "baseline_scaled_peak_fraction": 0.002326,
+    "three_x_scaled_peak_fraction": 0.002326,
+    "interpretation": "The 5-user baseline and 15-user 3x run preserve the proposal 40:3 operation mix. Each represents about 0.233% of its corresponding target (2,150 and 6,450 operations/sec); this locally scaled workload is not a peak-capacity test."
+  },
+  "baseline": {
+    "users": 5,
+    "spawn_rate_per_second": 5,
+    "duration_seconds": 60,
+    "wall_seconds_including_locust_startup": 60.27,
+    "success_rate_percent": 100.0,
+    "exit_code": 0,
+    "metrics": {
+      "responses": {
+        "search_200": 276,
+        "search_unexpected": 0,
+        "hold_created_201": 1,
+        "hold_expected_conflict_409": 23,
+        "hold_unexpected": 0
+      },
+      "locust_requests": 300,
+      "locust_failures": 0,
+      "mean_latency_ms": 44.15591452008812,
+      "median_latency_ms": 40,
+      "p95_latency_ms": 90,
+      "max_latency_ms": 168.72982098720968,
+      "locust_achieved_rps": 5.077368123166619
+    },
+    "resources": {
+      "samples": 10,
+      "host_cpu_average_percent": 28.05,
+      "host_cpu_peak_percent": 41.8,
+      "minimum_host_available_memory_gib": 5.123,
+      "peak_locust_rss_mib": 75.26,
+      "peak_project_container_memory_gib": 4.639,
+      "peak_project_container_cpu_percent_sum": 31.14,
+      "largest_container_observed": {
+        "name": "safarlink-express-sqlserver-1",
+        "cpu_percent": 8.98,
+        "memory_bytes": 1688995889
+      }
+    },
+    "stats_csv": "baseline_stats.csv",
+    "stats_rows": [
+      {
+        "Type": "POST",
+        "Name": "seat_hold",
+        "Request Count": "24",
+        "Failure Count": "0",
+        "Median Response Time": "34",
+        "Average Response Time": "40.57754875126799",
+        "Min Response Time": "19.95942200301215",
+        "Max Response Time": "93.01496599800885",
+        "Average Content Size": "83.45833333333333",
+        "Requests/s": "0.4061894498533295",
+        "Failures/s": "0.0",
+        "50%": "34",
+        "66%": "41",
+        "75%": "45",
+        "80%": "63",
+        "90%": "76",
+        "95%": "83",
+        "98%": "93",
+        "99%": "93",
+        "99.9%": "93",
+        "99.99%": "93",
+        "100%": "93"
+      },
+      {
+        "Type": "GET",
+        "Name": "trip_search",
+        "Request Count": "276",
+        "Failure Count": "0",
+        "Median Response Time": "40",
+        "Average Response Time": "44.467076760855086",
+        "Min Response Time": "24.438188003841788",
+        "Max Response Time": "168.72982098720968",
+        "Average Content Size": "375.0",
+        "Requests/s": "4.671178673313289",
+        "Failures/s": "0.0",
+        "50%": "40",
+        "66%": "44",
+        "75%": "47",
+        "80%": "49",
+        "90%": "63",
+        "95%": "90",
+        "98%": "120",
+        "99%": "168",
+        "99.9%": "168",
+        "99.99%": "168",
+        "100%": "168"
+      },
+      {
+        "Type": "",
+        "Name": "Aggregated",
+        "Request Count": "300",
+        "Failure Count": "0",
+        "Median Response Time": "40",
+        "Average Response Time": "44.15591452008812",
+        "Min Response Time": "19.95942200301215",
+        "Max Response Time": "168.72982098720968",
+        "Average Content Size": "351.6766666666667",
+        "Requests/s": "5.077368123166619",
+        "Failures/s": "0.0",
+        "50%": "40",
+        "66%": "43",
+        "75%": "47",
+        "80%": "49",
+        "90%": "65",
+        "95%": "90",
+        "98%": "120",
+        "99%": "168",
+        "99.9%": "168",
+        "99.99%": "168",
+        "100%": "168"
+      }
+    ],
+    "locust_stdout_summary": "",
+    "stderr_tail": "                                      50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs\n--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------\nPOST     seat_hold                                                                              34     41     45     63     76     83     93     93     93     93     93     24\nGET      trip_search                                                                            40     44     47     49     63     90    120    168    168    168    168    276\n--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------\n         Aggregated                                                                             40     43     47     49     65     90    120    168    168    168    168    300\n\n",
+    "command_no_secrets": [
+      "/home/fix-it/Documents/Safar_link/.venv/bin/python",
+      "-m",
+      "locust",
+      "-f",
+      "/home/fix-it/Documents/Safar_link/load_testing/locustfile.py",
+      "--headless",
+      "--host",
+      "http://127.0.0.1:49901",
+      "-u",
+      "5",
+      "-r",
+      "5",
+      "-t",
+      "60s",
+      "--only-summary",
+      "--csv",
+      "/home/fix-it/Documents/Safar_link/evidence/phase11/baseline",
+      "--csv-full-history",
+      "--loglevel",
+      "WARNING"
+    ]
+  },
+  "three_x": {
+    "users": 15,
+    "spawn_rate_per_second": 15,
+    "duration_seconds": 60,
+    "wall_seconds_including_locust_startup": 60.29,
+    "success_rate_percent": 100.0,
+    "exit_code": 0,
+    "metrics": {
+      "responses": {
+        "search_200": 830,
+        "search_unexpected": 0,
+        "hold_created_201": 1,
+        "hold_expected_conflict_409": 69,
+        "hold_unexpected": 0
+      },
+      "locust_requests": 900,
+      "locust_failures": 0,
+      "mean_latency_ms": 78.17323462678662,
+      "median_latency_ms": 77,
+      "p95_latency_ms": 110,
+      "max_latency_ms": 154.9598359997617,
+      "locust_achieved_rps": 15.221183009149048
+    },
+    "resources": {
+      "samples": 10,
+      "host_cpu_average_percent": 32.32,
+      "host_cpu_peak_percent": 39.2,
+      "minimum_host_available_memory_gib": 5.209,
+      "peak_locust_rss_mib": 81.8,
+      "peak_project_container_memory_gib": 4.66,
+      "peak_project_container_cpu_percent_sum": 72.62,
+      "largest_container_observed": {
+        "name": "safarlink-express-sqlserver-1",
+        "cpu_percent": 24.99,
+        "memory_bytes": 1711544467
+      }
+    },
+    "stats_csv": "three_x_stats.csv",
+    "stats_rows": [
+      {
+        "Type": "POST",
+        "Name": "seat_hold",
+        "Request Count": "70",
+        "Failure Count": "0",
+        "Median Response Time": "67",
+        "Average Response Time": "69.68256677168289",
+        "Min Response Time": "45.51129300671164",
+        "Max Response Time": "122.85556099959649",
+        "Average Content Size": "78.55714285714286",
+        "Requests/s": "1.1838697896004815",
+        "Failures/s": "0.0",
+        "50%": "67",
+        "66%": "72",
+        "75%": "77",
+        "80%": "82",
+        "90%": "92",
+        "95%": "100",
+        "98%": "120",
+        "99%": "120",
+        "99.9%": "120",
+        "99.99%": "120",
+        "100%": "120"
+      },
+      {
+        "Type": "GET",
+        "Name": "trip_search",
+        "Request Count": "830",
+        "Failure Count": "0",
+        "Median Response Time": "77",
+        "Average Response Time": "78.8893150483014",
+        "Min Response Time": "49.9263450037688",
+        "Max Response Time": "154.9598359997617",
+        "Average Content Size": "375.0",
+        "Requests/s": "14.037313219548567",
+        "Failures/s": "0.0",
+        "50%": "77",
+        "66%": "83",
+        "75%": "86",
+        "80%": "89",
+        "90%": "98",
+        "95%": "110",
+        "98%": "120",
+        "99%": "120",
+        "99.9%": "150",
+        "99.99%": "150",
+        "100%": "150"
+      },
+      {
+        "Type": "",
+        "Name": "Aggregated",
+        "Request Count": "900",
+        "Failure Count": "0",
+        "Median Response Time": "77",
+        "Average Response Time": "78.17323462678662",
+        "Min Response Time": "45.51129300671164",
+        "Max Response Time": "154.9598359997617",
+        "Average Content Size": "351.9433333333333",
+        "Requests/s": "15.221183009149048",
+        "Failures/s": "0.0",
+        "50%": "77",
+        "66%": "82",
+        "75%": "86",
+        "80%": "89",
+        "90%": "98",
+        "95%": "110",
+        "98%": "120",
+        "99%": "120",
+        "99.9%": "150",
+        "99.99%": "150",
+        "100%": "150"
+      }
+    ],
+    "locust_stdout_summary": "",
+    "stderr_tail": "                                      50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs\n--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------\nPOST     seat_hold                                                                              67     72     77     82     92    100    120    120    120    120    120     70\nGET      trip_search                                                                            77     83     86     89     98    110    120    120    150    150    150    830\n--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------\n         Aggregated                                                                             77     82     86     89     98    110    120    120    150    150    150    900\n\n",
+    "command_no_secrets": [
+      "/home/fix-it/Documents/Safar_link/.venv/bin/python",
+      "-m",
+      "locust",
+      "-f",
+      "/home/fix-it/Documents/Safar_link/load_testing/locustfile.py",
+      "--headless",
+      "--host",
+      "http://127.0.0.1:49901",
+      "-u",
+      "15",
+      "-r",
+      "15",
+      "-t",
+      "60s",
+      "--only-summary",
+      "--csv",
+      "/home/fix-it/Documents/Safar_link/evidence/phase11/three_x",
+      "--csv-full-history",
+      "--loglevel",
+      "WARNING"
+    ]
+  },
+  "dataset_before": {
+    "sql": {
+      "Passenger": 50000,
+      "Bus": 120,
+      "Terminal": 9,
+      "Route": 15,
+      "Route_Segment": 40,
+      "Trip": 5000,
+      "Trip_Seat": 200000,
+      "Booking": 120000,
+      "Payment": 126000
+    },
+    "sql_total": 501184,
+    "mongo": {
+      "Booking_Activity": 200000,
+      "Payment_Event": 100000,
+      "Passenger_Review": 20000
+    },
+    "mongo_total": 320000,
+    "total": 821184,
+    "mongo_ping": 1
+  },
+  "dataset_after": {
+    "sql": {
+      "Passenger": 50000,
+      "Bus": 120,
+      "Terminal": 9,
+      "Route": 15,
+      "Route_Segment": 40,
+      "Trip": 5000,
+      "Trip_Seat": 200000,
+      "Booking": 120000,
+      "Payment": 126000
+    },
+    "sql_total": 501184,
+    "mongo": {
+      "Booking_Activity": 200000,
+      "Payment_Event": 100000,
+      "Passenger_Review": 20000
+    },
+    "mongo_total": 320000,
+    "total": 821184,
+    "mongo_ping": 1
+  },
+  "dataset_preserved": true,
+  "unrelated_services_stopped": false,
+  "cluster_after": {
+    "services": 11,
+    "all_running_healthy": true,
+    "states": {
+      "islamabad1": {
+        "state": "running",
+        "health": "healthy"
+      },
+      "islamabad2": {
+        "state": "running",
+        "health": "healthy"
+      },
+      "islamabad3": {
+        "state": "running",
+        "health": "healthy"
+      },
+      "karachi1": {
+        "state": "running",
+        "health": "healthy"
+      },
+      "karachi2": {
+        "state": "running",
+        "health": "healthy"
+      },
+      "karachi3": {
+        "state": "running",
+        "health": "healthy"
+      },
+      "lahore1": {
+        "state": "running",
+        "health": "healthy"
+      },
+      "lahore2": {
+        "state": "running",
+        "health": "healthy"
+      },
+      "lahore3": {
+        "state": "running",
+        "health": "healthy"
+      },
+      "mongos": {
+        "state": "running",
+        "health": "healthy"
+      },
+      "sqlserver": {
+        "state": "running",
+        "health": "healthy"
+      }
+    }
+  },
+  "phase8_failure_reuse": {
+    "source": "evidence/phase8/phase8_results.json",
+    "logical_region": "Karachi",
+    "controlled_partition_seconds": 51.038,
+    "partitioned_region_read": "failed as expected",
+    "karachi_majority_write_during_partition": "failed",
+    "unaffected_region_read_available": false,
+    "unaffected_region_read_error": {
+      "type": "NetworkTimeout",
+      "code": null
+    },
+    "uncertain_write_outcome_after_healing": 1,
+    "cluster_restored_healthy": true,
+    "dataset_preserved": true,
+    "limitation": "Phase 8 used discrete requests during the partition, not a continuous availability probe; an availability percentage is unavailable."
+  },
+  "complete": true,
+  "analysis": {
+    "throughput_ratio_3x_to_baseline": 2.998,
+    "aggregate_average_latency_increase_percent": 77.0,
+    "trip_search_average_latency_increase_percent": 77.4,
+    "first_observed_pressure": "SQL-backed trip_search latency increased as offered load increased; no server saturation or unexpected errors were reached in this scaled test.",
+    "cheapest_next_improvement": "Capture the live SQL plan and per-query SQL duration for trip search, then try a SARGable/selective query shape before adding indexes. The current measurements do not justify a new index.",
+    "classification": "Observed latency pressure, not a proven saturated bottleneck."
+  }
+}

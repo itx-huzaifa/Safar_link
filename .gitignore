@@ -1,0 +1,47 @@
+# Python environments, bytecode, packaging, and test caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+build/
+dist/
+*.egg-info/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets; retain the safe template
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+
+# Generated data and local database volumes
+/data_generation/output/
+/sqlserver/data/
+/mongodb/data/
+
+# Temporary files and disposable reports; retain curated evidence
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+/tmp/
+/temp/
+/evidence/tmp/
+/load_testing/results/

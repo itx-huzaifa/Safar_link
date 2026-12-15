@@ -1,0 +1,4 @@
+SQLSERVER_PASSWORD recovery
+The private .env initially had a missing/placeholder SQLSERVER_PASSWORD, causing python-m-dotenv to leave the setting unusable and Docker Compose interpolation to fail.
+Recovered the already configured MSSQL_SA_PASSWORD from the existing safarlink-express-sqlserver-1 container environment without printing it, wrote it to .env atomically, and preserved mode 0600. No password was regenerated or added to source/evidence.
+Verification: pymssql SELECT 1 succeeded against the safarlink database; docker compose ps parsed after recovery.

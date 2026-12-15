@@ -1,0 +1,3066 @@
+{
+  "baseline": {
+    "plan_capture": {
+      "logical_reads": 3571,
+      "physical_reads": 0,
+      "cpu_ms": 54,
+      "server_elapsed_ms": 54,
+      "table_io": [
+        {
+          "table": "Booking",
+          "logical_reads": 1748,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        },
+        {
+          "table": "Worktable",
+          "logical_reads": 0,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        },
+        {
+          "table": "Payment",
+          "logical_reads": 1823,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        }
+      ],
+      "raw_messages": [
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "SQL Server parse and compile time: \n   CPU time = 6 ms, elapsed time = 6 ms.",
+        "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "\n SQL Server Execution Times:\n   CPU time = 54 ms,  elapsed time = 54 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+      ],
+      "client_wall_ms": 126.66181600070558,
+      "result_sets": [
+        {
+          "columns": [
+            "booking_id",
+            "passenger_id",
+            "quoted_fare",
+            "cancelled_at"
+          ],
+          "row_count": 6000,
+          "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+          "sample": [
+            [
+              19,
+              511,
+              "2200",
+              "2024-08-19T06:00:00.000"
+            ],
+            [
+              20,
+              512,
+              "2200",
+              "2024-08-19T06:00:00.000"
+            ],
+            [
+              21,
+              9,
+              "2200",
+              "2024-08-19T06:00:00.000"
+            ],
+            [
+              69,
+              541,
+              "6500",
+              "2024-08-19T08:00:00.000"
+            ],
+            [
+              70,
+              542,
+              "6500",
+              "2024-08-19T08:00:00.000"
+            ],
+            [
+              91,
+              37,
+              "6500",
+              "2024-08-19T09:00:00.000"
+            ],
+            [
+              139,
+              583,
+              "7800",
+              "2024-08-19T11:00:00.000"
+            ],
+            [
+              140,
+              584,
+              "7800",
+              "2024-08-19T11:00:00.000"
+            ],
+            [
+              141,
+              57,
+              "7800",
+              "2024-08-19T11:00:00.000"
+            ],
+            [
+              189,
+              613,
+              "7800",
+              "2024-08-19T13:00:00.000"
+            ]
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "path": "evidence/phase6_workload/q3/correctness_only/baseline.sqlplan",
+          "analysis": {
+            "statements": [
+              {
+                "statement": "SELECT b.booking_id,b.passenger_id,b.quoted_fare,b.cancelled_at\nFROM dbo.Booking b WHERE b.booking_status='CANCELLED'\nAND (SELECT COUNT_BIG(*) FROM dbo.Payment p WHERE p.booking_id=b.booking_id\n     AND p.operation_kind='REFUND' AND p.payment_status='SUCCEEDED')>0\nORDER BY b.booking_id",
+                "estimated_statement_rows": "921.249",
+                "estimated_subtree_cost": "3.24164",
+                "query_time_stats": {
+                  "ElapsedTime": "53",
+                  "CpuTime": "53"
+                },
+                "operators": [
+                  {
+                    "node_id": 1,
+                    "physical": "Merge Join",
+                    "logical": "Inner Join",
+                    "estimated_rows_per_execution": 921.249,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 921.249,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0582869,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.0582869,
+                    "estimated_local_cost_from_subtrees": 0.11588999999999983,
+                    "raw_subtree_cost_difference": 0.11588999999999983,
+                    "estimated_subtree_cost": 3.24164,
+                    "actual_cpu_ms_sum_threads": 46.0,
+                    "actual_elapsed_ms_max_thread": 46.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "46",
+                        "ActualCPUms": "46",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 2,
+                    "physical": "Sort",
+                    "logical": "Distinct Sort",
+                    "estimated_rows_per_execution": 4993.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 4993.0,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0960708,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.1073321,
+                    "estimated_local_cost_from_subtrees": 0.21822000000000008,
+                    "raw_subtree_cost_difference": 0.21822000000000008,
+                    "estimated_subtree_cost": 1.70232,
+                    "actual_cpu_ms_sum_threads": 24.0,
+                    "actual_elapsed_ms_max_thread": 24.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "24",
+                        "ActualCPUms": "24",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1264",
+                        "OutputMemoryGrant": "880",
+                        "UsedMemoryGrant": "312",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 3,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 5005.91,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 5005.91,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": 126000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.138757,
+                    "estimated_io_cost": 1.34535,
+                    "estimated_operator_cost": 1.484107,
+                    "estimated_local_cost_from_subtrees": 1.4841,
+                    "raw_subtree_cost_difference": 1.4841,
+                    "estimated_subtree_cost": 1.4841,
+                    "actual_cpu_ms_sum_threads": 22.0,
+                    "actual_elapsed_ms_max_thread": 22.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Payment]",
+                        "Index": "[PK_Payment]",
+                        "Alias": "[p]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "22",
+                        "ActualCPUms": "22",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1823",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "126000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 4,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 20052.1,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 20052.1,
+                    "actual_rows": 19994.0,
+                    "actual_rows_read": 119972.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.132157,
+                    "estimated_io_cost": 1.29127,
+                    "estimated_operator_cost": 1.423427,
+                    "estimated_local_cost_from_subtrees": 1.42343,
+                    "raw_subtree_cost_difference": 1.42343,
+                    "estimated_subtree_cost": 1.42343,
+                    "actual_cpu_ms_sum_threads": 20.0,
+                    "actual_elapsed_ms_max_thread": 20.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Booking]",
+                        "Index": "[PK_Booking]",
+                        "Alias": "[b]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "19994",
+                        "Batches": "0",
+                        "ActualElapsedms": "20",
+                        "ActualCPUms": "20",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1748",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "119972",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "most_expensive_estimated_operators": [
+                  {
+                    "node_id": 3,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 5005.91,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 5005.91,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": 126000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.138757,
+                    "estimated_io_cost": 1.34535,
+                    "estimated_operator_cost": 1.484107,
+                    "estimated_local_cost_from_subtrees": 1.4841,
+                    "raw_subtree_cost_difference": 1.4841,
+                    "estimated_subtree_cost": 1.4841,
+                    "actual_cpu_ms_sum_threads": 22.0,
+                    "actual_elapsed_ms_max_thread": 22.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Payment]",
+                        "Index": "[PK_Payment]",
+                        "Alias": "[p]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "22",
+                        "ActualCPUms": "22",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1823",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "126000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 4,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 20052.1,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 20052.1,
+                    "actual_rows": 19994.0,
+                    "actual_rows_read": 119972.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.132157,
+                    "estimated_io_cost": 1.29127,
+                    "estimated_operator_cost": 1.423427,
+                    "estimated_local_cost_from_subtrees": 1.42343,
+                    "raw_subtree_cost_difference": 1.42343,
+                    "estimated_subtree_cost": 1.42343,
+                    "actual_cpu_ms_sum_threads": 20.0,
+                    "actual_elapsed_ms_max_thread": 20.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Booking]",
+                        "Index": "[PK_Booking]",
+                        "Alias": "[b]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "19994",
+                        "Batches": "0",
+                        "ActualElapsedms": "20",
+                        "ActualCPUms": "20",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1748",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "119972",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 2,
+                    "physical": "Sort",
+                    "logical": "Distinct Sort",
+                    "estimated_rows_per_execution": 4993.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 4993.0,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0960708,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.1073321,
+                    "estimated_local_cost_from_subtrees": 0.21822000000000008,
+                    "raw_subtree_cost_difference": 0.21822000000000008,
+                    "estimated_subtree_cost": 1.70232,
+                    "actual_cpu_ms_sum_threads": 24.0,
+                    "actual_elapsed_ms_max_thread": 24.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "24",
+                        "ActualCPUms": "24",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1264",
+                        "OutputMemoryGrant": "880",
+                        "UsedMemoryGrant": "312",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 1,
+                    "physical": "Merge Join",
+                    "logical": "Inner Join",
+                    "estimated_rows_per_execution": 921.249,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 921.249,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0582869,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.0582869,
+                    "estimated_local_cost_from_subtrees": 0.11588999999999983,
+                    "raw_subtree_cost_difference": 0.11588999999999983,
+                    "estimated_subtree_cost": 3.24164,
+                    "actual_cpu_ms_sum_threads": 46.0,
+                    "actual_elapsed_ms_max_thread": 46.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "46",
+                        "ActualCPUms": "46",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "largest_observed_inclusive_cpu_operators": [
+                  {
+                    "node_id": 1,
+                    "physical": "Merge Join",
+                    "logical": "Inner Join",
+                    "estimated_rows_per_execution": 921.249,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 921.249,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0582869,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.0582869,
+                    "estimated_local_cost_from_subtrees": 0.11588999999999983,
+                    "raw_subtree_cost_difference": 0.11588999999999983,
+                    "estimated_subtree_cost": 3.24164,
+                    "actual_cpu_ms_sum_threads": 46.0,
+                    "actual_elapsed_ms_max_thread": 46.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "46",
+                        "ActualCPUms": "46",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 2,
+                    "physical": "Sort",
+                    "logical": "Distinct Sort",
+                    "estimated_rows_per_execution": 4993.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 4993.0,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0960708,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.1073321,
+                    "estimated_local_cost_from_subtrees": 0.21822000000000008,
+                    "raw_subtree_cost_difference": 0.21822000000000008,
+                    "estimated_subtree_cost": 1.70232,
+                    "actual_cpu_ms_sum_threads": 24.0,
+                    "actual_elapsed_ms_max_thread": 24.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "24",
+                        "ActualCPUms": "24",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1264",
+                        "OutputMemoryGrant": "880",
+                        "UsedMemoryGrant": "312",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 3,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 5005.91,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 5005.91,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": 126000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.138757,
+                    "estimated_io_cost": 1.34535,
+                    "estimated_operator_cost": 1.484107,
+                    "estimated_local_cost_from_subtrees": 1.4841,
+                    "raw_subtree_cost_difference": 1.4841,
+                    "estimated_subtree_cost": 1.4841,
+                    "actual_cpu_ms_sum_threads": 22.0,
+                    "actual_elapsed_ms_max_thread": 22.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Payment]",
+                        "Index": "[PK_Payment]",
+                        "Alias": "[p]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "22",
+                        "ActualCPUms": "22",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1823",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "126000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 4,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 20052.1,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 20052.1,
+                    "actual_rows": 19994.0,
+                    "actual_rows_read": 119972.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.132157,
+                    "estimated_io_cost": 1.29127,
+                    "estimated_operator_cost": 1.423427,
+                    "estimated_local_cost_from_subtrees": 1.42343,
+                    "raw_subtree_cost_difference": 1.42343,
+                    "estimated_subtree_cost": 1.42343,
+                    "actual_cpu_ms_sum_threads": 20.0,
+                    "actual_elapsed_ms_max_thread": 20.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Booking]",
+                        "Index": "[PK_Booking]",
+                        "Alias": "[b]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "19994",
+                        "Batches": "0",
+                        "ActualElapsedms": "20",
+                        "ActualCPUms": "20",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1748",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "119972",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "statistics_used": [
+                  {
+                    "LastUpdate": "2026-12-14T19:44:56.55",
+                    "ModificationCount": "818",
+                    "SamplingPercent": "65.205",
+                    "Statistics": "[UQ_Booking_Reference]",
+                    "Table": "[Booking]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T19:44:57.07",
+                    "ModificationCount": "959",
+                    "SamplingPercent": "65.205",
+                    "Statistics": "[_WA_Sys_00000007_6B24EA82]",
+                    "Table": "[Booking]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T19:44:57.19",
+                    "ModificationCount": "472",
+                    "SamplingPercent": "65.6246",
+                    "Statistics": "[_WA_Sys_00000005_787EE5A0]",
+                    "Table": "[Payment]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T19:44:56.66",
+                    "ModificationCount": "444",
+                    "SamplingPercent": "65.6246",
+                    "Statistics": "[_WA_Sys_00000002_787EE5A0]",
+                    "Table": "[Payment]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T19:40:58.64",
+                    "ModificationCount": "818",
+                    "SamplingPercent": "66.9867",
+                    "Statistics": "[PK_Booking]",
+                    "Table": "[Booking]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T19:44:57.23",
+                    "ModificationCount": "444",
+                    "SamplingPercent": "65.6246",
+                    "Statistics": "[_WA_Sys_00000003_787EE5A0]",
+                    "Table": "[Payment]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  }
+                ],
+                "partitions_accessed": [],
+                "warnings": []
+              }
+            ],
+            "interpretation": "Costs are optimizer estimates, not milliseconds. Estimated ranking uses subtree cost minus immediate child subtree costs (negative residuals clamped, raw residual preserved); reported CPU+IO costs are also retained. Runtime node CPU/elapsed can include descendants and are not additive across operators. Actual rows sum threads/all executions; compare estimated total rows as well as per-execution estimates. Null counters mean SQL Server did not instrument that metric/operator, not measured zero."
+          }
+        }
+      ]
+    },
+    "samples": [
+      {
+        "logical_reads": 3571,
+        "physical_reads": 0,
+        "cpu_ms": 69,
+        "server_elapsed_ms": 79,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 1748,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 69 ms,  elapsed time = 79 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 188.75044198648538,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "passenger_id",
+              "quoted_fare",
+              "cancelled_at"
+            ],
+            "row_count": 6000,
+            "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+            "sample": [
+              [
+                19,
+                511,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                20,
+                512,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                21,
+                9,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                69,
+                541,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                70,
+                542,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                91,
+                37,
+                "6500",
+                "2024-08-19T09:00:00.000"
+              ],
+              [
+                139,
+                583,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                140,
+                584,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                141,
+                57,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                189,
+                613,
+                "7800",
+                "2024-08-19T13:00:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 0
+      },
+      {
+        "logical_reads": 3571,
+        "physical_reads": 0,
+        "cpu_ms": 39,
+        "server_elapsed_ms": 40,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 1748,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 39 ms,  elapsed time = 40 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 113.78054099623114,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "passenger_id",
+              "quoted_fare",
+              "cancelled_at"
+            ],
+            "row_count": 6000,
+            "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+            "sample": [
+              [
+                19,
+                511,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                20,
+                512,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                21,
+                9,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                69,
+                541,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                70,
+                542,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                91,
+                37,
+                "6500",
+                "2024-08-19T09:00:00.000"
+              ],
+              [
+                139,
+                583,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                140,
+                584,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                141,
+                57,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                189,
+                613,
+                "7800",
+                "2024-08-19T13:00:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 1
+      },
+      {
+        "logical_reads": 3571,
+        "physical_reads": 0,
+        "cpu_ms": 48,
+        "server_elapsed_ms": 49,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 1748,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 48 ms,  elapsed time = 49 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 113.8642459991388,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "passenger_id",
+              "quoted_fare",
+              "cancelled_at"
+            ],
+            "row_count": 6000,
+            "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+            "sample": [
+              [
+                19,
+                511,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                20,
+                512,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                21,
+                9,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                69,
+                541,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                70,
+                542,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                91,
+                37,
+                "6500",
+                "2024-08-19T09:00:00.000"
+              ],
+              [
+                139,
+                583,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                140,
+                584,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                141,
+                57,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                189,
+                613,
+                "7800",
+                "2024-08-19T13:00:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 2
+      },
+      {
+        "logical_reads": 3571,
+        "physical_reads": 0,
+        "cpu_ms": 45,
+        "server_elapsed_ms": 46,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 1748,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 45 ms,  elapsed time = 46 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 101.76859200873878,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "passenger_id",
+              "quoted_fare",
+              "cancelled_at"
+            ],
+            "row_count": 6000,
+            "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+            "sample": [
+              [
+                19,
+                511,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                20,
+                512,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                21,
+                9,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                69,
+                541,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                70,
+                542,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                91,
+                37,
+                "6500",
+                "2024-08-19T09:00:00.000"
+              ],
+              [
+                139,
+                583,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                140,
+                584,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                141,
+                57,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                189,
+                613,
+                "7800",
+                "2024-08-19T13:00:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 3
+      },
+      {
+        "logical_reads": 3571,
+        "physical_reads": 0,
+        "cpu_ms": 51,
+        "server_elapsed_ms": 52,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 1748,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 51 ms,  elapsed time = 52 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 105.42292099853512,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "passenger_id",
+              "quoted_fare",
+              "cancelled_at"
+            ],
+            "row_count": 6000,
+            "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+            "sample": [
+              [
+                19,
+                511,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                20,
+                512,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                21,
+                9,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                69,
+                541,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                70,
+                542,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                91,
+                37,
+                "6500",
+                "2024-08-19T09:00:00.000"
+              ],
+              [
+                139,
+                583,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                140,
+                584,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                141,
+                57,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                189,
+                613,
+                "7800",
+                "2024-08-19T13:00:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 4
+      },
+      {
+        "logical_reads": 3571,
+        "physical_reads": 0,
+        "cpu_ms": 50,
+        "server_elapsed_ms": 50,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 1748,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 50 ms,  elapsed time = 50 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 101.5912270086119,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "passenger_id",
+              "quoted_fare",
+              "cancelled_at"
+            ],
+            "row_count": 6000,
+            "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+            "sample": [
+              [
+                19,
+                511,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                20,
+                512,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                21,
+                9,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                69,
+                541,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                70,
+                542,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                91,
+                37,
+                "6500",
+                "2024-08-19T09:00:00.000"
+              ],
+              [
+                139,
+                583,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                140,
+                584,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                141,
+                57,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                189,
+                613,
+                "7800",
+                "2024-08-19T13:00:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 5
+      },
+      {
+        "logical_reads": 3571,
+        "physical_reads": 0,
+        "cpu_ms": 48,
+        "server_elapsed_ms": 48,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 1748,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 48 ms,  elapsed time = 48 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 115.60180799278896,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "passenger_id",
+              "quoted_fare",
+              "cancelled_at"
+            ],
+            "row_count": 6000,
+            "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+            "sample": [
+              [
+                19,
+                511,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                20,
+                512,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                21,
+                9,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                69,
+                541,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                70,
+                542,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                91,
+                37,
+                "6500",
+                "2024-08-19T09:00:00.000"
+              ],
+              [
+                139,
+                583,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                140,
+                584,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                141,
+                57,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                189,
+                613,
+                "7800",
+                "2024-08-19T13:00:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 6
+      }
+    ],
+    "summary": {
+      "runs": 7,
+      "median_client_wall_ms": 113.78054099623114,
+      "median_server_elapsed_ms": 49,
+      "median_cpu_ms": 48,
+      "median_logical_reads": 3571,
+      "median_physical_reads": 0
+    }
+  },
+  "rewrite": {
+    "plan_capture": {
+      "logical_reads": 3571,
+      "physical_reads": 0,
+      "cpu_ms": 58,
+      "server_elapsed_ms": 63,
+      "table_io": [
+        {
+          "table": "Booking",
+          "logical_reads": 1748,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        },
+        {
+          "table": "Worktable",
+          "logical_reads": 0,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        },
+        {
+          "table": "Payment",
+          "logical_reads": 1823,
+          "physical_reads": 0,
+          "read_ahead_reads": 0
+        }
+      ],
+      "raw_messages": [
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "SQL Server parse and compile time: \n   CPU time = 6 ms, elapsed time = 6 ms.",
+        "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "\n SQL Server Execution Times:\n   CPU time = 58 ms,  elapsed time = 63 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+        "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+      ],
+      "client_wall_ms": 169.1348860040307,
+      "result_sets": [
+        {
+          "columns": [
+            "booking_id",
+            "passenger_id",
+            "quoted_fare",
+            "cancelled_at"
+          ],
+          "row_count": 6000,
+          "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+          "sample": [
+            [
+              19,
+              511,
+              "2200",
+              "2024-08-19T06:00:00.000"
+            ],
+            [
+              20,
+              512,
+              "2200",
+              "2024-08-19T06:00:00.000"
+            ],
+            [
+              21,
+              9,
+              "2200",
+              "2024-08-19T06:00:00.000"
+            ],
+            [
+              69,
+              541,
+              "6500",
+              "2024-08-19T08:00:00.000"
+            ],
+            [
+              70,
+              542,
+              "6500",
+              "2024-08-19T08:00:00.000"
+            ],
+            [
+              91,
+              37,
+              "6500",
+              "2024-08-19T09:00:00.000"
+            ],
+            [
+              139,
+              583,
+              "7800",
+              "2024-08-19T11:00:00.000"
+            ],
+            [
+              140,
+              584,
+              "7800",
+              "2024-08-19T11:00:00.000"
+            ],
+            [
+              141,
+              57,
+              "7800",
+              "2024-08-19T11:00:00.000"
+            ],
+            [
+              189,
+              613,
+              "7800",
+              "2024-08-19T13:00:00.000"
+            ]
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "path": "evidence/phase6_workload/q3/correctness_only/rewrite.sqlplan",
+          "analysis": {
+            "statements": [
+              {
+                "statement": "SELECT b.booking_id,b.passenger_id,b.quoted_fare,b.cancelled_at\nFROM dbo.Booking b WHERE b.booking_status='CANCELLED'\nAND EXISTS (SELECT 1 FROM dbo.Payment p WHERE p.booking_id=b.booking_id\n            AND p.operation_kind='REFUND' AND p.payment_status='SUCCEEDED')\nORDER BY b.booking_id",
+                "estimated_statement_rows": "921.249",
+                "estimated_subtree_cost": "3.24164",
+                "query_time_stats": {
+                  "ElapsedTime": "61",
+                  "CpuTime": "61"
+                },
+                "operators": [
+                  {
+                    "node_id": 1,
+                    "physical": "Merge Join",
+                    "logical": "Inner Join",
+                    "estimated_rows_per_execution": 921.249,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 921.249,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0582869,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.0582869,
+                    "estimated_local_cost_from_subtrees": 0.11588999999999983,
+                    "raw_subtree_cost_difference": 0.11588999999999983,
+                    "estimated_subtree_cost": 3.24164,
+                    "actual_cpu_ms_sum_threads": 50.0,
+                    "actual_elapsed_ms_max_thread": 50.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "50",
+                        "ActualCPUms": "50",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 2,
+                    "physical": "Sort",
+                    "logical": "Distinct Sort",
+                    "estimated_rows_per_execution": 4993.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 4993.0,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0960708,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.1073321,
+                    "estimated_local_cost_from_subtrees": 0.21822000000000008,
+                    "raw_subtree_cost_difference": 0.21822000000000008,
+                    "estimated_subtree_cost": 1.70232,
+                    "actual_cpu_ms_sum_threads": 22.0,
+                    "actual_elapsed_ms_max_thread": 22.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "22",
+                        "ActualCPUms": "22",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1264",
+                        "OutputMemoryGrant": "880",
+                        "UsedMemoryGrant": "312",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 3,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 5005.91,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 5005.91,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": 126000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.138757,
+                    "estimated_io_cost": 1.34535,
+                    "estimated_operator_cost": 1.484107,
+                    "estimated_local_cost_from_subtrees": 1.4841,
+                    "raw_subtree_cost_difference": 1.4841,
+                    "estimated_subtree_cost": 1.4841,
+                    "actual_cpu_ms_sum_threads": 19.0,
+                    "actual_elapsed_ms_max_thread": 19.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Payment]",
+                        "Index": "[PK_Payment]",
+                        "Alias": "[p]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "19",
+                        "ActualCPUms": "19",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1823",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "126000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 4,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 20052.1,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 20052.1,
+                    "actual_rows": 19994.0,
+                    "actual_rows_read": 119972.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.132157,
+                    "estimated_io_cost": 1.29127,
+                    "estimated_operator_cost": 1.423427,
+                    "estimated_local_cost_from_subtrees": 1.42343,
+                    "raw_subtree_cost_difference": 1.42343,
+                    "estimated_subtree_cost": 1.42343,
+                    "actual_cpu_ms_sum_threads": 25.0,
+                    "actual_elapsed_ms_max_thread": 25.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Booking]",
+                        "Index": "[PK_Booking]",
+                        "Alias": "[b]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "19994",
+                        "Batches": "0",
+                        "ActualElapsedms": "25",
+                        "ActualCPUms": "25",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1748",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "119972",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "most_expensive_estimated_operators": [
+                  {
+                    "node_id": 3,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 5005.91,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 5005.91,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": 126000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.138757,
+                    "estimated_io_cost": 1.34535,
+                    "estimated_operator_cost": 1.484107,
+                    "estimated_local_cost_from_subtrees": 1.4841,
+                    "raw_subtree_cost_difference": 1.4841,
+                    "estimated_subtree_cost": 1.4841,
+                    "actual_cpu_ms_sum_threads": 19.0,
+                    "actual_elapsed_ms_max_thread": 19.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Payment]",
+                        "Index": "[PK_Payment]",
+                        "Alias": "[p]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "19",
+                        "ActualCPUms": "19",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1823",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "126000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 4,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 20052.1,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 20052.1,
+                    "actual_rows": 19994.0,
+                    "actual_rows_read": 119972.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.132157,
+                    "estimated_io_cost": 1.29127,
+                    "estimated_operator_cost": 1.423427,
+                    "estimated_local_cost_from_subtrees": 1.42343,
+                    "raw_subtree_cost_difference": 1.42343,
+                    "estimated_subtree_cost": 1.42343,
+                    "actual_cpu_ms_sum_threads": 25.0,
+                    "actual_elapsed_ms_max_thread": 25.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Booking]",
+                        "Index": "[PK_Booking]",
+                        "Alias": "[b]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "19994",
+                        "Batches": "0",
+                        "ActualElapsedms": "25",
+                        "ActualCPUms": "25",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1748",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "119972",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 2,
+                    "physical": "Sort",
+                    "logical": "Distinct Sort",
+                    "estimated_rows_per_execution": 4993.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 4993.0,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0960708,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.1073321,
+                    "estimated_local_cost_from_subtrees": 0.21822000000000008,
+                    "raw_subtree_cost_difference": 0.21822000000000008,
+                    "estimated_subtree_cost": 1.70232,
+                    "actual_cpu_ms_sum_threads": 22.0,
+                    "actual_elapsed_ms_max_thread": 22.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "22",
+                        "ActualCPUms": "22",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1264",
+                        "OutputMemoryGrant": "880",
+                        "UsedMemoryGrant": "312",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 1,
+                    "physical": "Merge Join",
+                    "logical": "Inner Join",
+                    "estimated_rows_per_execution": 921.249,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 921.249,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0582869,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.0582869,
+                    "estimated_local_cost_from_subtrees": 0.11588999999999983,
+                    "raw_subtree_cost_difference": 0.11588999999999983,
+                    "estimated_subtree_cost": 3.24164,
+                    "actual_cpu_ms_sum_threads": 50.0,
+                    "actual_elapsed_ms_max_thread": 50.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "50",
+                        "ActualCPUms": "50",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "largest_observed_inclusive_cpu_operators": [
+                  {
+                    "node_id": 1,
+                    "physical": "Merge Join",
+                    "logical": "Inner Join",
+                    "estimated_rows_per_execution": 921.249,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 921.249,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0582869,
+                    "estimated_io_cost": 0.0,
+                    "estimated_operator_cost": 0.0582869,
+                    "estimated_local_cost_from_subtrees": 0.11588999999999983,
+                    "raw_subtree_cost_difference": 0.11588999999999983,
+                    "estimated_subtree_cost": 3.24164,
+                    "actual_cpu_ms_sum_threads": 50.0,
+                    "actual_elapsed_ms_max_thread": 50.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "50",
+                        "ActualCPUms": "50",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 4,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 20052.1,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 20052.1,
+                    "actual_rows": 19994.0,
+                    "actual_rows_read": 119972.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.132157,
+                    "estimated_io_cost": 1.29127,
+                    "estimated_operator_cost": 1.423427,
+                    "estimated_local_cost_from_subtrees": 1.42343,
+                    "raw_subtree_cost_difference": 1.42343,
+                    "estimated_subtree_cost": 1.42343,
+                    "actual_cpu_ms_sum_threads": 25.0,
+                    "actual_elapsed_ms_max_thread": 25.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Booking]",
+                        "Index": "[PK_Booking]",
+                        "Alias": "[b]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "19994",
+                        "Batches": "0",
+                        "ActualElapsedms": "25",
+                        "ActualCPUms": "25",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1748",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "119972",
+                        "ActualEndOfScans": "0",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 2,
+                    "physical": "Sort",
+                    "logical": "Distinct Sort",
+                    "estimated_rows_per_execution": 4993.0,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 4993.0,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": null,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.0960708,
+                    "estimated_io_cost": 0.0112613,
+                    "estimated_operator_cost": 0.1073321,
+                    "estimated_local_cost_from_subtrees": 0.21822000000000008,
+                    "raw_subtree_cost_difference": 0.21822000000000008,
+                    "estimated_subtree_cost": 1.70232,
+                    "actual_cpu_ms_sum_threads": 22.0,
+                    "actual_elapsed_ms_max_thread": 22.0,
+                    "objects": [],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "22",
+                        "ActualCPUms": "22",
+                        "ActualScans": "0",
+                        "ActualLogicalReads": "0",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRebinds": "1",
+                        "ActualRewinds": "0",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "InputMemoryGrant": "1264",
+                        "OutputMemoryGrant": "880",
+                        "UsedMemoryGrant": "312",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": 3,
+                    "physical": "Clustered Index Scan",
+                    "logical": "Clustered Index Scan",
+                    "estimated_rows_per_execution": 5005.91,
+                    "estimated_executions": 1.0,
+                    "estimated_total_rows": 5005.91,
+                    "actual_rows": 6000.0,
+                    "actual_rows_read": 126000.0,
+                    "actual_executions": 1.0,
+                    "estimated_cpu_cost": 0.138757,
+                    "estimated_io_cost": 1.34535,
+                    "estimated_operator_cost": 1.484107,
+                    "estimated_local_cost_from_subtrees": 1.4841,
+                    "raw_subtree_cost_difference": 1.4841,
+                    "estimated_subtree_cost": 1.4841,
+                    "actual_cpu_ms_sum_threads": 19.0,
+                    "actual_elapsed_ms_max_thread": 19.0,
+                    "objects": [
+                      {
+                        "Database": "[safarlink]",
+                        "Schema": "[dbo]",
+                        "Table": "[Payment]",
+                        "Index": "[PK_Payment]",
+                        "Alias": "[p]",
+                        "IndexKind": "Clustered",
+                        "Storage": "RowStore"
+                      }
+                    ],
+                    "thread_counters": [
+                      {
+                        "Thread": "0",
+                        "ActualRows": "6000",
+                        "Batches": "0",
+                        "ActualElapsedms": "19",
+                        "ActualCPUms": "19",
+                        "ActualScans": "1",
+                        "ActualLogicalReads": "1823",
+                        "ActualPhysicalReads": "0",
+                        "ActualReadAheads": "0",
+                        "ActualLobLogicalReads": "0",
+                        "ActualLobPhysicalReads": "0",
+                        "ActualLobReadAheads": "0",
+                        "ActualRowsRead": "126000",
+                        "ActualEndOfScans": "1",
+                        "ActualExecutions": "1",
+                        "ActualExecutionMode": "Row"
+                      }
+                    ]
+                  }
+                ],
+                "statistics_used": [
+                  {
+                    "LastUpdate": "2026-12-14T19:44:56.55",
+                    "ModificationCount": "818",
+                    "SamplingPercent": "65.205",
+                    "Statistics": "[UQ_Booking_Reference]",
+                    "Table": "[Booking]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T19:44:57.07",
+                    "ModificationCount": "959",
+                    "SamplingPercent": "65.205",
+                    "Statistics": "[_WA_Sys_00000007_6B24EA82]",
+                    "Table": "[Booking]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T19:44:57.19",
+                    "ModificationCount": "472",
+                    "SamplingPercent": "65.6246",
+                    "Statistics": "[_WA_Sys_00000005_787EE5A0]",
+                    "Table": "[Payment]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T19:44:56.66",
+                    "ModificationCount": "444",
+                    "SamplingPercent": "65.6246",
+                    "Statistics": "[_WA_Sys_00000002_787EE5A0]",
+                    "Table": "[Payment]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T19:40:58.64",
+                    "ModificationCount": "818",
+                    "SamplingPercent": "66.9867",
+                    "Statistics": "[PK_Booking]",
+                    "Table": "[Booking]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  },
+                  {
+                    "LastUpdate": "2026-12-14T19:44:57.23",
+                    "ModificationCount": "444",
+                    "SamplingPercent": "65.6246",
+                    "Statistics": "[_WA_Sys_00000003_787EE5A0]",
+                    "Table": "[Payment]",
+                    "Schema": "[dbo]",
+                    "Database": "[safarlink]"
+                  }
+                ],
+                "partitions_accessed": [],
+                "warnings": []
+              }
+            ],
+            "interpretation": "Costs are optimizer estimates, not milliseconds. Estimated ranking uses subtree cost minus immediate child subtree costs (negative residuals clamped, raw residual preserved); reported CPU+IO costs are also retained. Runtime node CPU/elapsed can include descendants and are not additive across operators. Actual rows sum threads/all executions; compare estimated total rows as well as per-execution estimates. Null counters mean SQL Server did not instrument that metric/operator, not measured zero."
+          }
+        }
+      ]
+    },
+    "samples": [
+      {
+        "logical_reads": 3571,
+        "physical_reads": 0,
+        "cpu_ms": 59,
+        "server_elapsed_ms": 62,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 1748,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 59 ms,  elapsed time = 62 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 168.77768399717752,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "passenger_id",
+              "quoted_fare",
+              "cancelled_at"
+            ],
+            "row_count": 6000,
+            "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+            "sample": [
+              [
+                19,
+                511,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                20,
+                512,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                21,
+                9,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                69,
+                541,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                70,
+                542,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                91,
+                37,
+                "6500",
+                "2024-08-19T09:00:00.000"
+              ],
+              [
+                139,
+                583,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                140,
+                584,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                141,
+                57,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                189,
+                613,
+                "7800",
+                "2024-08-19T13:00:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 0
+      },
+      {
+        "logical_reads": 3571,
+        "physical_reads": 0,
+        "cpu_ms": 42,
+        "server_elapsed_ms": 45,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 1748,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 42 ms,  elapsed time = 45 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 111.09877499984577,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "passenger_id",
+              "quoted_fare",
+              "cancelled_at"
+            ],
+            "row_count": 6000,
+            "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+            "sample": [
+              [
+                19,
+                511,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                20,
+                512,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                21,
+                9,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                69,
+                541,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                70,
+                542,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                91,
+                37,
+                "6500",
+                "2024-08-19T09:00:00.000"
+              ],
+              [
+                139,
+                583,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                140,
+                584,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                141,
+                57,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                189,
+                613,
+                "7800",
+                "2024-08-19T13:00:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 1
+      },
+      {
+        "logical_reads": 3571,
+        "physical_reads": 0,
+        "cpu_ms": 54,
+        "server_elapsed_ms": 54,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 1748,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 54 ms,  elapsed time = 54 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 117.7256389928516,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "passenger_id",
+              "quoted_fare",
+              "cancelled_at"
+            ],
+            "row_count": 6000,
+            "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+            "sample": [
+              [
+                19,
+                511,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                20,
+                512,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                21,
+                9,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                69,
+                541,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                70,
+                542,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                91,
+                37,
+                "6500",
+                "2024-08-19T09:00:00.000"
+              ],
+              [
+                139,
+                583,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                140,
+                584,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                141,
+                57,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                189,
+                613,
+                "7800",
+                "2024-08-19T13:00:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 2
+      },
+      {
+        "logical_reads": 3571,
+        "physical_reads": 0,
+        "cpu_ms": 45,
+        "server_elapsed_ms": 47,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 1748,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 45 ms,  elapsed time = 47 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 101.37740800564643,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "passenger_id",
+              "quoted_fare",
+              "cancelled_at"
+            ],
+            "row_count": 6000,
+            "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+            "sample": [
+              [
+                19,
+                511,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                20,
+                512,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                21,
+                9,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                69,
+                541,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                70,
+                542,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                91,
+                37,
+                "6500",
+                "2024-08-19T09:00:00.000"
+              ],
+              [
+                139,
+                583,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                140,
+                584,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                141,
+                57,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                189,
+                613,
+                "7800",
+                "2024-08-19T13:00:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 3
+      },
+      {
+        "logical_reads": 3571,
+        "physical_reads": 0,
+        "cpu_ms": 44,
+        "server_elapsed_ms": 47,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 1748,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 44 ms,  elapsed time = 47 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 102.32954501407221,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "passenger_id",
+              "quoted_fare",
+              "cancelled_at"
+            ],
+            "row_count": 6000,
+            "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+            "sample": [
+              [
+                19,
+                511,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                20,
+                512,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                21,
+                9,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                69,
+                541,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                70,
+                542,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                91,
+                37,
+                "6500",
+                "2024-08-19T09:00:00.000"
+              ],
+              [
+                139,
+                583,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                140,
+                584,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                141,
+                57,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                189,
+                613,
+                "7800",
+                "2024-08-19T13:00:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 4
+      },
+      {
+        "logical_reads": 3571,
+        "physical_reads": 0,
+        "cpu_ms": 47,
+        "server_elapsed_ms": 49,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 1748,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 47 ms,  elapsed time = 49 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 133.00070799596142,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "passenger_id",
+              "quoted_fare",
+              "cancelled_at"
+            ],
+            "row_count": 6000,
+            "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+            "sample": [
+              [
+                19,
+                511,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                20,
+                512,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                21,
+                9,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                69,
+                541,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                70,
+                542,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                91,
+                37,
+                "6500",
+                "2024-08-19T09:00:00.000"
+              ],
+              [
+                139,
+                583,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                140,
+                584,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                141,
+                57,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                189,
+                613,
+                "7800",
+                "2024-08-19T13:00:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 5
+      },
+      {
+        "logical_reads": 3571,
+        "physical_reads": 0,
+        "cpu_ms": 37,
+        "server_elapsed_ms": 41,
+        "table_io": [
+          {
+            "table": "Booking",
+            "logical_reads": 1748,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Worktable",
+            "logical_reads": 0,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          },
+          {
+            "table": "Payment",
+            "logical_reads": 1823,
+            "physical_reads": 0,
+            "read_ahead_reads": 0
+          }
+        ],
+        "raw_messages": [
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "Table 'Booking'. Scan count 1, logical reads 1748, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "Table 'Payment'. Scan count 1, logical reads 1823, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+          "\n SQL Server Execution Times:\n   CPU time = 37 ms,  elapsed time = 41 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms.",
+          "\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 0 ms."
+        ],
+        "client_wall_ms": 137.22441899881233,
+        "result_sets": [
+          {
+            "columns": [
+              "booking_id",
+              "passenger_id",
+              "quoted_fare",
+              "cancelled_at"
+            ],
+            "row_count": 6000,
+            "sha256": "d85833ca483193e5241452bfedabedd3a8198708d9dfc4edbbfb24b6d70a3896",
+            "sample": [
+              [
+                19,
+                511,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                20,
+                512,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                21,
+                9,
+                "2200",
+                "2024-08-19T06:00:00.000"
+              ],
+              [
+                69,
+                541,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                70,
+                542,
+                "6500",
+                "2024-08-19T08:00:00.000"
+              ],
+              [
+                91,
+                37,
+                "6500",
+                "2024-08-19T09:00:00.000"
+              ],
+              [
+                139,
+                583,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                140,
+                584,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                141,
+                57,
+                "7800",
+                "2024-08-19T11:00:00.000"
+              ],
+              [
+                189,
+                613,
+                "7800",
+                "2024-08-19T13:00:00.000"
+              ]
+            ]
+          }
+        ],
+        "round": 6
+      }
+    ],
+    "summary": {
+      "runs": 7,
+      "median_client_wall_ms": 117.7256389928516,
+      "median_server_elapsed_ms": 47,
+      "median_cpu_ms": 45,
+      "median_logical_reads": 3571,
+      "median_physical_reads": 0
+    }
+  }
+}

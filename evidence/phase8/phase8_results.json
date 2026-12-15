@@ -1,0 +1,1629 @@
+{
+  "capturedAt": "2026-12-14T22:31:44.817948+00:00",
+  "status": "passed",
+  "topology": {
+    "logicalRegions": [
+      "Lahore",
+      "Islamabad",
+      "Karachi"
+    ],
+    "replicaSetMembersPerRegion": 3,
+    "mongoVersion": "MongoDB 8.0.16"
+  },
+  "before": {
+    "sql": {
+      "counts": {
+        "Passenger": 50000,
+        "Bus": 120,
+        "Terminal": 9,
+        "Route": 15,
+        "Route_Segment": 40,
+        "Trip": 5000,
+        "Trip_Seat": 200000,
+        "Booking": 120000,
+        "Payment": 126000
+      },
+      "total": 501184
+    },
+    "mongo": {
+      "counts": {
+        "Booking_Activity": 200000,
+        "Payment_Event": 100000,
+        "Passenger_Review": 20000
+      },
+      "total": 320000
+    },
+    "total": 821184
+  },
+  "fragmentation_sql": {
+    "horizontal": {
+      "Passenger": {
+        "regionalRows": {
+          "Islamabad": 16837,
+          "Karachi": 16570,
+          "Lahore": 16593
+        },
+        "reconstructedUnionRows": 50000,
+        "baseRows": 50000,
+        "invalidOrUnassigned": 0,
+        "complete": true,
+        "disjoint": true
+      },
+      "Trip": {
+        "regionalRows": {
+          "Islamabad": 1667,
+          "Karachi": 1666,
+          "Lahore": 1667
+        },
+        "reconstructedUnionRows": 5000,
+        "baseRows": 5000,
+        "invalidOrUnassigned": 0,
+        "complete": true,
+        "disjoint": true
+      },
+      "Booking": {
+        "regionalRows": {
+          "Islamabad": 40008,
+          "Karachi": 39984,
+          "Lahore": 40008
+        },
+        "reconstructedUnionRows": 120000,
+        "baseRows": 120000,
+        "invalidOrUnassigned": 0,
+        "complete": true,
+        "disjoint": true
+      }
+    },
+    "vertical": {
+      "Passenger": {
+        "base_rows": 50000,
+        "joined_rows": 50000,
+        "missing_right": 0,
+        "missing_left": 0,
+        "complete": true,
+        "disjoint_nonkey_attributes": true,
+        "key_repeated_for_lossless_join": true
+      },
+      "Trip": {
+        "base_rows": 5000,
+        "joined_rows": 5000,
+        "missing_right": 0,
+        "missing_left": 0,
+        "complete": true,
+        "disjoint_nonkey_attributes": true,
+        "key_repeated_for_lossless_join": true
+      },
+      "Booking": {
+        "base_rows": 120000,
+        "joined_rows": 120000,
+        "missing_right": 0,
+        "missing_left": 0,
+        "complete": true,
+        "disjoint_nonkey_attributes": true,
+        "key_repeated_for_lossless_join": true
+      }
+    },
+    "derived": {
+      "Trip": {
+        "regionalRows": {
+          "Islamabad": 1667,
+          "Karachi": 1666,
+          "Lahore": 1667
+        },
+        "unionRows": 5000,
+        "baseRows": 5000,
+        "complete": true,
+        "disjoint": true,
+        "allocation": "Route.owner_region propagated through enforced foreign keys"
+      },
+      "Booking": {
+        "regionalRows": {
+          "Islamabad": 40008,
+          "Karachi": 39984,
+          "Lahore": 40008
+        },
+        "unionRows": 120000,
+        "baseRows": 120000,
+        "complete": true,
+        "disjoint": true,
+        "allocation": "Route.owner_region propagated through enforced foreign keys"
+      },
+      "Payment": {
+        "regionalRows": {
+          "Islamabad": 42006,
+          "Karachi": 41984,
+          "Lahore": 42010
+        },
+        "unionRows": 126000,
+        "baseRows": 126000,
+        "complete": true,
+        "disjoint": true,
+        "allocation": "Route.owner_region propagated through enforced foreign keys"
+      }
+    },
+    "elapsedSeconds": 0.6312,
+    "physicality": "Measured projections and joins on central SQL Server; SQL fragments remain conceptual, not physically distributed."
+  },
+  "fragmentation_mongodb": {
+    "regionalCounts": {
+      "Booking_Activity": {
+        "Lahore": 66680,
+        "Islamabad": 66672,
+        "Karachi": 66648
+      },
+      "Payment_Event": {
+        "Lahore": 33349,
+        "Islamabad": 33334,
+        "Karachi": 33317
+      },
+      "Passenger_Review": {
+        "Lahore": 6668,
+        "Islamabad": 6668,
+        "Karachi": 6664
+      }
+    },
+    "totals": {
+      "Booking_Activity": 200000,
+      "Payment_Event": 100000,
+      "Passenger_Review": 20000
+    },
+    "proofs": {
+      "Booking_Activity": {
+        "complete": true,
+        "disjoint": true,
+        "reconstructedUnionRows": 200000,
+        "baseRows": 200000,
+        "invalidOrUnassigned": 0
+      },
+      "Payment_Event": {
+        "complete": true,
+        "disjoint": true,
+        "reconstructedUnionRows": 100000,
+        "baseRows": 100000,
+        "invalidOrUnassigned": 0
+      },
+      "Passenger_Review": {
+        "complete": true,
+        "disjoint": true,
+        "reconstructedUnionRows": 20000,
+        "baseRows": 20000,
+        "invalidOrUnassigned": 0
+      }
+    },
+    "sumCounts": 320000,
+    "allComplete": true,
+    "allDisjoint": true
+  },
+  "physicalShardCounts": [
+    {
+      "region": "Lahore",
+      "shardId": "config",
+      "primary": "lahore1:27017",
+      "collections": {
+        "Booking_Activity": {
+          "Lahore": 66680,
+          "Islamabad": 0,
+          "Karachi": 0
+        },
+        "Payment_Event": {
+          "Lahore": 33349,
+          "Islamabad": 0,
+          "Karachi": 0
+        },
+        "Passenger_Review": {
+          "Lahore": 6668,
+          "Islamabad": 0,
+          "Karachi": 0
+        }
+      }
+    },
+    {
+      "region": "Islamabad",
+      "shardId": "islamabad_rs",
+      "primary": "islamabad1:27017",
+      "collections": {
+        "Booking_Activity": {
+          "Lahore": 0,
+          "Islamabad": 66672,
+          "Karachi": 0
+        },
+        "Payment_Event": {
+          "Lahore": 0,
+          "Islamabad": 33334,
+          "Karachi": 0
+        },
+        "Passenger_Review": {
+          "Lahore": 0,
+          "Islamabad": 6668,
+          "Karachi": 0
+        }
+      }
+    },
+    {
+      "region": "Karachi",
+      "shardId": "karachi_rs",
+      "primary": "karachi1:27017",
+      "collections": {
+        "Booking_Activity": {
+          "Lahore": 0,
+          "Islamabad": 0,
+          "Karachi": 66648
+        },
+        "Payment_Event": {
+          "Lahore": 0,
+          "Islamabad": 0,
+          "Karachi": 33317
+        },
+        "Passenger_Review": {
+          "Lahore": 0,
+          "Islamabad": 0,
+          "Karachi": 6664
+        }
+      }
+    }
+  ],
+  "physicalPlacementProofs": [
+    {
+      "region": "Lahore",
+      "shardId": "config",
+      "allocationMatches": true
+    },
+    {
+      "region": "Islamabad",
+      "shardId": "islamabad_rs",
+      "allocationMatches": true
+    },
+    {
+      "region": "Karachi",
+      "shardId": "karachi_rs",
+      "allocationMatches": true
+    }
+  ],
+  "nosql": {
+    "Booking_Activity_region_activity_aggregation": {
+      "rows": [
+        {
+          "_id": {
+            "region": "Islamabad",
+            "activity": "BOOKING_CANCELLED"
+          },
+          "records": 4444
+        },
+        {
+          "_id": {
+            "region": "Islamabad",
+            "activity": "BOOKING_CONFIRMED"
+          },
+          "records": 19998
+        },
+        {
+          "_id": {
+            "region": "Islamabad",
+            "activity": "HOLD_CREATED"
+          },
+          "records": 40008
+        },
+        {
+          "_id": {
+            "region": "Islamabad",
+            "activity": "HOLD_EXPIRED"
+          },
+          "records": 2222
+        },
+        {
+          "_id": {
+            "region": "Karachi",
+            "activity": "BOOKING_CANCELLED"
+          },
+          "records": 4444
+        },
+        {
+          "_id": {
+            "region": "Karachi",
+            "activity": "BOOKING_CONFIRMED"
+          },
+          "records": 19998
+        },
+        {
+          "_id": {
+            "region": "Karachi",
+            "activity": "HOLD_CREATED"
+          },
+          "records": 39984
+        },
+        {
+          "_id": {
+            "region": "Karachi",
+            "activity": "HOLD_EXPIRED"
+          },
+          "records": 2222
+        },
+        {
+          "_id": {
+            "region": "Lahore",
+            "activity": "BOOKING_CANCELLED"
+          },
+          "records": 4444
+        },
+        {
+          "_id": {
+            "region": "Lahore",
+            "activity": "BOOKING_CONFIRMED"
+          },
+          "records": 20006
+        },
+        {
+          "_id": {
+            "region": "Lahore",
+            "activity": "HOLD_CREATED"
+          },
+          "records": 40008
+        },
+        {
+          "_id": {
+            "region": "Lahore",
+            "activity": "HOLD_EXPIRED"
+          },
+          "records": 2222
+        }
+      ],
+      "elapsedMs": 151.399
+    },
+    "Payment_Event_region_kind_status_money_aggregation": {
+      "rows": [
+        {
+          "_id": {
+            "region": "Islamabad",
+            "kind": "CHARGE",
+            "status": "CANCELLED"
+          },
+          "events": 2965,
+          "amountPKR": "18383800.00"
+        },
+        {
+          "_id": {
+            "region": "Islamabad",
+            "kind": "CHARGE",
+            "status": "FAILED"
+          },
+          "events": 2964,
+          "amountPKR": "16001600.00"
+        },
+        {
+          "_id": {
+            "region": "Islamabad",
+            "kind": "CHARGE",
+            "status": "SUCCEEDED"
+          },
+          "events": 25407,
+          "amountPKR": "141261800.00"
+        },
+        {
+          "_id": {
+            "region": "Islamabad",
+            "kind": "REFUND",
+            "status": "SUCCEEDED"
+          },
+          "events": 1998,
+          "amountPKR": "9990000.00"
+        },
+        {
+          "_id": {
+            "region": "Karachi",
+            "kind": "CHARGE",
+            "status": "CANCELLED"
+          },
+          "events": 2962,
+          "amountPKR": "21452600.00"
+        },
+        {
+          "_id": {
+            "region": "Karachi",
+            "kind": "CHARGE",
+            "status": "FAILED"
+          },
+          "events": 2962,
+          "amountPKR": "20352800.00"
+        },
+        {
+          "_id": {
+            "region": "Karachi",
+            "kind": "CHARGE",
+            "status": "SUCCEEDED"
+          },
+          "events": 25393,
+          "amountPKR": "178252100.00"
+        },
+        {
+          "_id": {
+            "region": "Karachi",
+            "kind": "REFUND",
+            "status": "SUCCEEDED"
+          },
+          "events": 2000,
+          "amountPKR": "14298700.00"
+        },
+        {
+          "_id": {
+            "region": "Lahore",
+            "kind": "CHARGE",
+            "status": "CANCELLED"
+          },
+          "events": 2964,
+          "amountPKR": "10162900.00"
+        },
+        {
+          "_id": {
+            "region": "Lahore",
+            "kind": "CHARGE",
+            "status": "FAILED"
+          },
+          "events": 2965,
+          "amountPKR": "13807200.00"
+        },
+        {
+          "_id": {
+            "region": "Lahore",
+            "kind": "CHARGE",
+            "status": "SUCCEEDED"
+          },
+          "events": 25418,
+          "amountPKR": "97805900.00"
+        },
+        {
+          "_id": {
+            "region": "Lahore",
+            "kind": "REFUND",
+            "status": "SUCCEEDED"
+          },
+          "events": 2002,
+          "amountPKR": "5840600.00"
+        }
+      ],
+      "elapsedMs": 92.967
+    },
+    "Passenger_Review_high_rating_published_aggregation": {
+      "rows": [
+        {
+          "_id": {
+            "region": "Islamabad",
+            "tag": "COMFORTABLE"
+          },
+          "reviews": 3329,
+          "averageRating": 4.50315410033043
+        },
+        {
+          "_id": {
+            "region": "Karachi",
+            "tag": "COMFORTABLE"
+          },
+          "reviews": 3342,
+          "averageRating": 4.507480550568522
+        },
+        {
+          "_id": {
+            "region": "Lahore",
+            "tag": "COMFORTABLE"
+          },
+          "reviews": 3278,
+          "averageRating": 4.504270896888347
+        }
+      ],
+      "elapsedMs": 16.075
+    }
+  },
+  "distributedQuery": {
+    "query": "Confirmed Booking_Activity joined to successful CHARGE Payment_Event by (region, booking_id); outputs matching event-pair counts.",
+    "crossRegionAggregation": {
+      "groupRows": [
+        {
+          "_id": {
+            "region": "Islamabad",
+            "type": "BOOKING_CANCELLED"
+          },
+          "records": 4444
+        },
+        {
+          "_id": {
+            "region": "Islamabad",
+            "type": "BOOKING_CONFIRMED"
+          },
+          "records": 19998
+        },
+        {
+          "_id": {
+            "region": "Islamabad",
+            "type": "HOLD_CREATED"
+          },
+          "records": 40008
+        },
+        {
+          "_id": {
+            "region": "Islamabad",
+            "type": "HOLD_EXPIRED"
+          },
+          "records": 2222
+        },
+        {
+          "_id": {
+            "region": "Karachi",
+            "type": "BOOKING_CANCELLED"
+          },
+          "records": 4444
+        },
+        {
+          "_id": {
+            "region": "Karachi",
+            "type": "BOOKING_CONFIRMED"
+          },
+          "records": 19998
+        },
+        {
+          "_id": {
+            "region": "Karachi",
+            "type": "HOLD_CREATED"
+          },
+          "records": 39984
+        },
+        {
+          "_id": {
+            "region": "Karachi",
+            "type": "HOLD_EXPIRED"
+          },
+          "records": 2222
+        },
+        {
+          "_id": {
+            "region": "Lahore",
+            "type": "BOOKING_CANCELLED"
+          },
+          "records": 4444
+        },
+        {
+          "_id": {
+            "region": "Lahore",
+            "type": "BOOKING_CONFIRMED"
+          },
+          "records": 20006
+        },
+        {
+          "_id": {
+            "region": "Lahore",
+            "type": "HOLD_CREATED"
+          },
+          "records": 40008
+        },
+        {
+          "_id": {
+            "region": "Lahore",
+            "type": "HOLD_EXPIRED"
+          },
+          "records": 2222
+        }
+      ],
+      "elapsedMs": 265.906,
+      "scatterShardsFromExplain": [
+        "config",
+        "islamabad_rs",
+        "karachi_rs"
+      ],
+      "findExecutionStats": {
+        "nReturned": 200000,
+        "executionTimeMillis": 101,
+        "totalKeysExamined": 200000,
+        "totalDocsExamined": 0,
+        "executionStages": {
+          "stage": "SHARD_MERGE",
+          "nReturned": 200000,
+          "executionTimeMillis": 101,
+          "totalKeysExamined": 200000,
+          "totalDocsExamined": 0,
+          "totalChildMillis": 279,
+          "shards": [
+            {
+              "shardName": "config",
+              "executionSuccess": true,
+              "nReturned": 66680,
+              "executionTimeMillis": 89,
+              "totalKeysExamined": 66680,
+              "totalDocsExamined": 0,
+              "executionStages": {
+                "isCached": false,
+                "stage": "PROJECTION_COVERED",
+                "nReturned": 66680,
+                "executionTimeMillisEstimate": 76,
+                "works": 66681,
+                "advanced": 66680,
+                "needTime": 0,
+                "needYield": 0,
+                "saveState": 4,
+                "restoreState": 4,
+                "isEOF": 1,
+                "transformBy": {
+                  "_id": 1,
+                  "region": 1
+                },
+                "inputStage": {
+                  "stage": "SHARDING_FILTER",
+                  "nReturned": 66680,
+                  "executionTimeMillisEstimate": 66,
+                  "works": 66681,
+                  "advanced": 66680,
+                  "needTime": 0,
+                  "needYield": 0,
+                  "saveState": 4,
+                  "restoreState": 4,
+                  "isEOF": 1,
+                  "chunkSkips": 0,
+                  "inputStage": {
+                    "stage": "IXSCAN",
+                    "nReturned": 66680,
+                    "executionTimeMillisEstimate": 37,
+                    "works": 66681,
+                    "advanced": 66680,
+                    "needTime": 0,
+                    "needYield": 0,
+                    "saveState": 4,
+                    "restoreState": 4,
+                    "isEOF": 1,
+                    "keyPattern": {
+                      "region": 1,
+                      "_id": 1
+                    },
+                    "indexName": "uq_region_id",
+                    "isMultiKey": false,
+                    "multiKeyPaths": {
+                      "region": [],
+                      "_id": []
+                    },
+                    "isUnique": true,
+                    "isSparse": false,
+                    "isPartial": false,
+                    "indexVersion": 2,
+                    "direction": "forward",
+                    "indexBounds": {
+                      "region": [
+                        "[\"Islamabad\", \"Islamabad\"]",
+                        "[\"Karachi\", \"Karachi\"]",
+                        "[\"Lahore\", \"Lahore\"]"
+                      ],
+                      "_id": [
+                        "[MinKey, MaxKey]"
+                      ]
+                    },
+                    "keysExamined": 66680,
+                    "seeks": 1,
+                    "dupsTested": 0,
+                    "dupsDropped": 0
+                  }
+                }
+              }
+            },
+            {
+              "shardName": "islamabad_rs",
+              "executionSuccess": true,
+              "nReturned": 66672,
+              "executionTimeMillis": 90,
+              "totalKeysExamined": 66672,
+              "totalDocsExamined": 0,
+              "executionStages": {
+                "isCached": false,
+                "stage": "PROJECTION_COVERED",
+                "nReturned": 66672,
+                "executionTimeMillisEstimate": 76,
+                "works": 66673,
+                "advanced": 66672,
+                "needTime": 0,
+                "needYield": 0,
+                "saveState": 5,
+                "restoreState": 5,
+                "isEOF": 1,
+                "transformBy": {
+                  "_id": 1,
+                  "region": 1
+                },
+                "inputStage": {
+                  "stage": "SHARDING_FILTER",
+                  "nReturned": 66672,
+                  "executionTimeMillisEstimate": 66,
+                  "works": 66673,
+                  "advanced": 66672,
+                  "needTime": 0,
+                  "needYield": 0,
+                  "saveState": 5,
+                  "restoreState": 5,
+                  "isEOF": 1,
+                  "chunkSkips": 0,
+                  "inputStage": {
+                    "stage": "IXSCAN",
+                    "nReturned": 66672,
+                    "executionTimeMillisEstimate": 56,
+                    "works": 66673,
+                    "advanced": 66672,
+                    "needTime": 0,
+                    "needYield": 0,
+                    "saveState": 5,
+                    "restoreState": 5,
+                    "isEOF": 1,
+                    "keyPattern": {
+                      "region": 1,
+                      "_id": 1
+                    },
+                    "indexName": "uq_region_id",
+                    "isMultiKey": false,
+                    "multiKeyPaths": {
+                      "region": [],
+                      "_id": []
+                    },
+                    "isUnique": true,
+                    "isSparse": false,
+                    "isPartial": false,
+                    "indexVersion": 2,
+                    "direction": "forward",
+                    "indexBounds": {
+                      "region": [
+                        "[\"Islamabad\", \"Islamabad\"]",
+                        "[\"Karachi\", \"Karachi\"]",
+                        "[\"Lahore\", \"Lahore\"]"
+                      ],
+                      "_id": [
+                        "[MinKey, MaxKey]"
+                      ]
+                    },
+                    "keysExamined": 66672,
+                    "seeks": 1,
+                    "dupsTested": 0,
+                    "dupsDropped": 0
+                  }
+                }
+              }
+            },
+            {
+              "shardName": "karachi_rs",
+              "executionSuccess": true,
+              "nReturned": 66648,
+              "executionTimeMillis": 100,
+              "totalKeysExamined": 66648,
+              "totalDocsExamined": 0,
+              "executionStages": {
+                "isCached": false,
+                "stage": "PROJECTION_COVERED",
+                "nReturned": 66648,
+                "executionTimeMillisEstimate": 100,
+                "works": 66649,
+                "advanced": 66648,
+                "needTime": 0,
+                "needYield": 0,
+                "saveState": 5,
+                "restoreState": 5,
+                "isEOF": 1,
+                "transformBy": {
+                  "_id": 1,
+                  "region": 1
+                },
+                "inputStage": {
+                  "stage": "SHARDING_FILTER",
+                  "nReturned": 66648,
+                  "executionTimeMillisEstimate": 80,
+                  "works": 66649,
+                  "advanced": 66648,
+                  "needTime": 0,
+                  "needYield": 0,
+                  "saveState": 5,
+                  "restoreState": 5,
+                  "isEOF": 1,
+                  "chunkSkips": 0,
+                  "inputStage": {
+                    "stage": "IXSCAN",
+                    "nReturned": 66648,
+                    "executionTimeMillisEstimate": 60,
+                    "works": 66649,
+                    "advanced": 66648,
+                    "needTime": 0,
+                    "needYield": 0,
+                    "saveState": 5,
+                    "restoreState": 5,
+                    "isEOF": 1,
+                    "keyPattern": {
+                      "region": 1,
+                      "_id": 1
+                    },
+                    "indexName": "uq_region_id",
+                    "isMultiKey": false,
+                    "multiKeyPaths": {
+                      "region": [],
+                      "_id": []
+                    },
+                    "isUnique": true,
+                    "isSparse": false,
+                    "isPartial": false,
+                    "indexVersion": 2,
+                    "direction": "forward",
+                    "indexBounds": {
+                      "region": [
+                        "[\"Islamabad\", \"Islamabad\"]",
+                        "[\"Karachi\", \"Karachi\"]",
+                        "[\"Lahore\", \"Lahore\"]"
+                      ],
+                      "_id": [
+                        "[MinKey, MaxKey]"
+                      ]
+                    },
+                    "keysExamined": 66648,
+                    "seeks": 1,
+                    "dupsTested": 0,
+                    "dupsDropped": 0
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "localizedPerRegionResults": {
+        "Lahore": [
+          {
+            "_id": "BOOKING_CANCELLED",
+            "records": 4444
+          },
+          {
+            "_id": "BOOKING_CONFIRMED",
+            "records": 20006
+          },
+          {
+            "_id": "HOLD_CREATED",
+            "records": 40008
+          },
+          {
+            "_id": "HOLD_EXPIRED",
+            "records": 2222
+          }
+        ],
+        "Islamabad": [
+          {
+            "_id": "BOOKING_CANCELLED",
+            "records": 4444
+          },
+          {
+            "_id": "BOOKING_CONFIRMED",
+            "records": 19998
+          },
+          {
+            "_id": "HOLD_CREATED",
+            "records": 40008
+          },
+          {
+            "_id": "HOLD_EXPIRED",
+            "records": 2222
+          }
+        ],
+        "Karachi": [
+          {
+            "_id": "BOOKING_CANCELLED",
+            "records": 4444
+          },
+          {
+            "_id": "BOOKING_CONFIRMED",
+            "records": 19998
+          },
+          {
+            "_id": "HOLD_CREATED",
+            "records": 39984
+          },
+          {
+            "_id": "HOLD_EXPIRED",
+            "records": 2222
+          }
+        ]
+      }
+    },
+    "strategies": {
+      "ship_whole": {
+        "activityProjectedRowsScanned": 200000,
+        "paymentProjectedRowsScanned": 100000,
+        "projectedBsonPayloadBytesObservedAtClient": 24039980,
+        "joinPairsByRegion": {
+          "Lahore": 17501,
+          "Islamabad": 17488,
+          "Karachi": 17483
+        },
+        "elapsedSeconds": 1.6178,
+        "semanticsEquivalent": true
+      },
+      "semijoin": {
+        "distinctRegionBookingKeys": 60000,
+        "keyPayloadBsonBytes": 3559999,
+        "matchingActivityRowsReturned": 37335,
+        "activityPayloadBsonBytes": 2924567,
+        "payloadBytesObservedAtClient": 6484566,
+        "joinPairsByRegion": {
+          "Lahore": 17501,
+          "Islamabad": 17488,
+          "Karachi": 17483
+        },
+        "elapsedSeconds": 1.4017,
+        "semanticsEquivalent": true
+      },
+      "fragment_and_replicate": {
+        "replicatedChargeKeyRelationCopies": 3,
+        "replicatedKeyPayloadBytesEstimatedFromActualBson": 10679997,
+        "regionalSummaryRows": [
+          {
+            "region": "Lahore",
+            "matched_pairs": 17501
+          },
+          {
+            "region": "Islamabad",
+            "matched_pairs": 17488
+          },
+          {
+            "region": "Karachi",
+            "matched_pairs": 17483
+          }
+        ],
+        "summaryPayloadBsonBytes": 133,
+        "joinPairsByRegion": {
+          "Lahore": 17501,
+          "Islamabad": 17488,
+          "Karachi": 17483
+        },
+        "payloadBytesEstimated": 10680130,
+        "networkTransferObserved": false
+      }
+    },
+    "transferModel": {
+      "assumedLogicalLinkMbps": 100,
+      "shipWholeTransferSecondsAtAssumedRate": 1.9232,
+      "semijoinTransferSecondsAtAssumedRate": 0.5188,
+      "fragmentReplicateTransferSecondsAtAssumedRate": 0.8544,
+      "method": "BSON-encoded result payload measurements/estimates; excludes Mongo wire framing, TLS and retransmission. All logical sites share one host/bridge, so 100 Mbps is an explicit scenario assumption, not a measured link."
+    },
+    "allStrategiesReturnEquivalentJoinResults": true,
+    "allThreeShardsParticipated": true,
+    "regionalAggregateReconstructedRows": 200000
+  },
+  "crud_and_replication": {
+    "crud": {
+      "insertFound": true,
+      "insertElapsedMs": 6.42,
+      "updateMatched": 1,
+      "updateModified": 1,
+      "updatedReason": "CRUD update verified",
+      "deleteCount": 1,
+      "absentAfterDelete": true
+    },
+    "replication": {
+      "entity": "Booking_Activity",
+      "N": 3,
+      "R": "primary for correctness; explicitly selected secondary for this read test",
+      "W": "majority",
+      "strategy": "primary write; asynchronous replica-set oplog replication to two secondaries",
+      "primary": "islamabad1:27017",
+      "primaryAppliedWallTime": "2026-12-14T22:31:53.373Z",
+      "majorityWriteAcknowledgementMs": 14.82,
+      "secondaryRead": {
+        "region": "Islamabad",
+        "member": "islamabad2:27017",
+        "secondary": true,
+        "found": true,
+        "visibilityMs": 40,
+        "observedMemberState": "SECONDARY",
+        "memberAppliedWallTime": "2026-12-14T22:31:53.373Z",
+        "primaryAppliedWallTime": "2026-12-14T22:31:53.373Z",
+        "replicationLagMs": 0,
+        "writeAcknowledgementToSecondaryReadElapsedMs": 920.461
+      }
+    }
+  },
+  "distributedTransactions": {
+    "successfulCrossShardTransaction": {
+      "documentsByRegion": {
+        "Lahore": 1,
+        "Islamabad": 1,
+        "Karachi": 1
+      },
+      "commitElapsedMs": 69.637,
+      "allParticipantsCommitted": true,
+      "participants": [
+        "Lahore",
+        "Islamabad",
+        "Karachi"
+      ]
+    },
+    "controlledCommitFailure": {
+      "injected": "commit WriteConcern w=4 for each three-voter regional replica set",
+      "requestedW": 4,
+      "commitReturned": "error",
+      "errorType": "WriteConcernError",
+      "errorCode": 100,
+      "errorLabels": [],
+      "documentsFoundByRegion": {
+        "Lahore": 1,
+        "Islamabad": 1,
+        "Karachi": 1
+      },
+      "atomicOutcome": "all committed",
+      "atomicityVerified": true,
+      "classic2PCComparison": "Both coordinate prepare/commit across participants. Classic 2PC may block while a coordinator/decision is unavailable; MongoDB records coordinator/participant state and uses retryable commit semantics. Here an impossible acknowledgement level tests commit response/outcome, not a coordinator-process crash."
+    }
+  },
+  "singleMemberFailure": {
+    "stoppedSecondary": "islamabad2",
+    "majorityWriteDuringSingleMemberFailure": {
+      "majorityWrite": "succeeded",
+      "elapsedMs": 20.55
+    },
+    "foundAfterMemberRecovery": 1,
+    "replicaSetAfterRecovery": {
+      "region": "Islamabad",
+      "replicaSet": "islamabad_rs",
+      "members": [
+        {
+          "host": "islamabad1:27017",
+          "state": "PRIMARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T22:31:59.000Z",
+          "lastAppliedWallTime": "2026-12-14T22:31:59.928Z"
+        },
+        {
+          "host": "islamabad2:27017",
+          "state": "SECONDARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T22:31:59.000Z",
+          "lastAppliedWallTime": "2026-12-14T22:31:59.928Z"
+        },
+        {
+          "host": "islamabad3:27017",
+          "state": "SECONDARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T22:31:59.000Z",
+          "lastAppliedWallTime": "2026-12-14T22:31:59.928Z"
+        }
+      ],
+      "primary": "islamabad1:27017"
+    }
+  },
+  "networkPartition": {
+    "logicalRegion": "Karachi",
+    "partitionMethod": "All three Karachi mongod containers were moved from the shared project bridge to a temporary isolated bridge; intra-Karachi links remained available.",
+    "physicalSiteLimitation": "Logical regions share one physical host; this is a reversible Docker bridge partition, not a geographic/WAN partition.",
+    "intraRegionReplicaHealthWhileIsolated": {
+      "region": "Karachi",
+      "replicaSet": "karachi_rs",
+      "members": [
+        {
+          "host": "karachi1:27017",
+          "state": "PRIMARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T22:32:07.000Z",
+          "lastAppliedWallTime": "2026-12-14T22:32:07.104Z"
+        },
+        {
+          "host": "karachi2:27017",
+          "state": "SECONDARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T22:31:55.000Z",
+          "lastAppliedWallTime": "2026-12-14T22:31:55.389Z"
+        },
+        {
+          "host": "karachi3:27017",
+          "state": "SECONDARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T22:31:55.000Z",
+          "lastAppliedWallTime": "2026-12-14T22:31:55.389Z"
+        }
+      ],
+      "primary": "karachi1:27017"
+    },
+    "unaffectedRegionReadAvailable": false,
+    "unaffectedRegionReadError": {
+      "type": "NetworkTimeout",
+      "code": null
+    },
+    "partitionedRegionRead": "failed as expected",
+    "readError": {
+      "type": "ExecutionTimeout",
+      "code": 50
+    },
+    "majorityWriteDuringSitePartition": "failed",
+    "writeError": {
+      "type": "NetworkTimeout",
+      "code": null
+    },
+    "uncertainWriteOutcomeAfterHealing": 1,
+    "replicaSetAfterHealing": {
+      "region": "Karachi",
+      "replicaSet": "karachi_rs",
+      "members": [
+        {
+          "host": "karachi1:27017",
+          "state": "PRIMARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T22:32:55.000Z",
+          "lastAppliedWallTime": "2026-12-14T22:32:55.110Z"
+        },
+        {
+          "host": "karachi2:27017",
+          "state": "SECONDARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T22:32:47.000Z",
+          "lastAppliedWallTime": "2026-12-14T22:32:47.110Z"
+        },
+        {
+          "host": "karachi3:27017",
+          "state": "SECONDARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T22:32:47.000Z",
+          "lastAppliedWallTime": "2026-12-14T22:32:47.110Z"
+        }
+      ],
+      "primary": "karachi1:27017"
+    },
+    "partitionDurationSeconds": 51.038
+  },
+  "primaryFailover": {
+    "region": "Karachi",
+    "failedPrimary": "karachi1:27017",
+    "electedPrimary": "karachi2:27017",
+    "automaticElectionElapsedMs": 7311.114,
+    "postElectionWrite": "majority write succeeded after automatic election",
+    "formerPrimaryReturned": "SECONDARY",
+    "recoveredReplicaSet": {
+      "region": "Karachi",
+      "replicaSet": "karachi_rs",
+      "members": [
+        {
+          "host": "karachi1:27017",
+          "state": "SECONDARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T22:33:05.000Z",
+          "lastAppliedWallTime": "2026-12-14T22:33:05.192Z"
+        },
+        {
+          "host": "karachi2:27017",
+          "state": "PRIMARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T22:33:05.000Z",
+          "lastAppliedWallTime": "2026-12-14T22:33:05.192Z"
+        },
+        {
+          "host": "karachi3:27017",
+          "state": "SECONDARY",
+          "health": 1,
+          "optimeDate": "2026-12-14T22:33:05.000Z",
+          "lastAppliedWallTime": "2026-12-14T22:33:05.192Z"
+        }
+      ],
+      "primary": "karachi2:27017"
+    }
+  },
+  "replicationPolicy": {
+    "MongoCollections": {
+      "Booking_Activity": {
+        "N": 3,
+        "R": "primary for business/correctness reads; secondary allowed for explicitly stale-tolerant analytics",
+        "W": "majority",
+        "strategy": "three voting data-bearing members; primary oplog replication; region-zone fragment on one replica set"
+      },
+      "Payment_Event": {
+        "N": 3,
+        "R": "primary for business/correctness reads; secondary allowed for explicitly stale-tolerant analytics",
+        "W": "majority",
+        "strategy": "three voting data-bearing members; primary oplog replication; region-zone fragment on one replica set"
+      },
+      "Passenger_Review": {
+        "N": 3,
+        "R": "primary for business/correctness reads; secondary allowed for explicitly stale-tolerant analytics",
+        "W": "majority",
+        "strategy": "three voting data-bearing members; primary oplog replication; region-zone fragment on one replica set"
+      }
+    },
+    "SQLServerEntities": {
+      "Passenger": {
+        "N": 1,
+        "R": "single SQL Server primary",
+        "W": "ACID transaction commit",
+        "strategy": "one instance; no SQL Server replica/availability group configured"
+      },
+      "Bus": {
+        "N": 1,
+        "R": "single SQL Server primary",
+        "W": "ACID transaction commit",
+        "strategy": "one instance; no SQL Server replica/availability group configured"
+      },
+      "Terminal": {
+        "N": 1,
+        "R": "single SQL Server primary",
+        "W": "ACID transaction commit",
+        "strategy": "one instance; no SQL Server replica/availability group configured"
+      },
+      "Route": {
+        "N": 1,
+        "R": "single SQL Server primary",
+        "W": "ACID transaction commit",
+        "strategy": "one instance; no SQL Server replica/availability group configured"
+      },
+      "Route_Segment": {
+        "N": 1,
+        "R": "single SQL Server primary",
+        "W": "ACID transaction commit",
+        "strategy": "one instance; no SQL Server replica/availability group configured"
+      },
+      "Trip": {
+        "N": 1,
+        "R": "single SQL Server primary",
+        "W": "ACID transaction commit",
+        "strategy": "one instance; no SQL Server replica/availability group configured"
+      },
+      "Trip_Seat": {
+        "N": 1,
+        "R": "single SQL Server primary",
+        "W": "ACID transaction commit",
+        "strategy": "one instance; no SQL Server replica/availability group configured"
+      },
+      "Booking": {
+        "N": 1,
+        "R": "single SQL Server primary",
+        "W": "ACID transaction commit",
+        "strategy": "one instance; no SQL Server replica/availability group configured"
+      },
+      "Payment": {
+        "N": 1,
+        "R": "single SQL Server primary",
+        "W": "ACID transaction commit",
+        "strategy": "one instance; no SQL Server replica/availability group configured"
+      }
+    }
+  },
+  "cleanupOperations": [
+    {
+      "collection": "Booking_Activity",
+      "region": "Islamabad",
+      "deleted": 1
+    },
+    {
+      "collection": "Booking_Activity",
+      "region": "Lahore",
+      "deleted": 1
+    },
+    {
+      "collection": "Booking_Activity",
+      "region": "Islamabad",
+      "deleted": 1
+    },
+    {
+      "collection": "Booking_Activity",
+      "region": "Karachi",
+      "deleted": 1
+    },
+    {
+      "collection": "Booking_Activity",
+      "region": "Lahore",
+      "deleted": 1
+    },
+    {
+      "collection": "Booking_Activity",
+      "region": "Islamabad",
+      "deleted": 1
+    },
+    {
+      "collection": "Booking_Activity",
+      "region": "Karachi",
+      "deleted": 1
+    },
+    {
+      "collection": "Booking_Activity",
+      "region": "Islamabad",
+      "deleted": 1
+    },
+    {
+      "collection": "Booking_Activity",
+      "region": "Karachi",
+      "deleted": 0
+    },
+    {
+      "collection": "Booking_Activity",
+      "region": "Karachi",
+      "deleted": 1
+    }
+  ],
+  "temporaryRecordsCleaned": true,
+  "after": {
+    "sql": {
+      "counts": {
+        "Passenger": 50000,
+        "Bus": 120,
+        "Terminal": 9,
+        "Route": 15,
+        "Route_Segment": 40,
+        "Trip": 5000,
+        "Trip_Seat": 200000,
+        "Booking": 120000,
+        "Payment": 126000
+      },
+      "total": 501184
+    },
+    "mongo": {
+      "counts": {
+        "Booking_Activity": 200000,
+        "Payment_Event": 100000,
+        "Passenger_Review": 20000
+      },
+      "total": 320000
+    },
+    "total": 821184
+  },
+  "datasetPreserved": true,
+  "infrastructureAfter": {
+    "status": "passed",
+    "containers": [
+      {
+        "Service": "islamabad1",
+        "State": "running",
+        "Health": "healthy",
+        "Publishers": [
+          {
+            "URL": "",
+            "TargetPort": 27017,
+            "PublishedPort": 0,
+            "Protocol": "tcp"
+          }
+        ]
+      },
+      {
+        "Service": "islamabad2",
+        "State": "running",
+        "Health": "healthy",
+        "Publishers": [
+          {
+            "URL": "",
+            "TargetPort": 27017,
+            "PublishedPort": 0,
+            "Protocol": "tcp"
+          }
+        ]
+      },
+      {
+        "Service": "islamabad3",
+        "State": "running",
+        "Health": "healthy",
+        "Publishers": [
+          {
+            "URL": "",
+            "TargetPort": 27017,
+            "PublishedPort": 0,
+            "Protocol": "tcp"
+          }
+        ]
+      },
+      {
+        "Service": "karachi1",
+        "State": "running",
+        "Health": "healthy",
+        "Publishers": [
+          {
+            "URL": "",
+            "TargetPort": 27017,
+            "PublishedPort": 0,
+            "Protocol": "tcp"
+          }
+        ]
+      },
+      {
+        "Service": "karachi2",
+        "State": "running",
+        "Health": "healthy",
+        "Publishers": [
+          {
+            "URL": "",
+            "TargetPort": 27017,
+            "PublishedPort": 0,
+            "Protocol": "tcp"
+          }
+        ]
+      },
+      {
+        "Service": "karachi3",
+        "State": "running",
+        "Health": "healthy",
+        "Publishers": [
+          {
+            "URL": "",
+            "TargetPort": 27017,
+            "PublishedPort": 0,
+            "Protocol": "tcp"
+          }
+        ]
+      },
+      {
+        "Service": "lahore1",
+        "State": "running",
+        "Health": "healthy",
+        "Publishers": [
+          {
+            "URL": "",
+            "TargetPort": 27017,
+            "PublishedPort": 0,
+            "Protocol": "tcp"
+          }
+        ]
+      },
+      {
+        "Service": "lahore2",
+        "State": "running",
+        "Health": "healthy",
+        "Publishers": [
+          {
+            "URL": "",
+            "TargetPort": 27017,
+            "PublishedPort": 0,
+            "Protocol": "tcp"
+          }
+        ]
+      },
+      {
+        "Service": "lahore3",
+        "State": "running",
+        "Health": "healthy",
+        "Publishers": [
+          {
+            "URL": "",
+            "TargetPort": 27017,
+            "PublishedPort": 0,
+            "Protocol": "tcp"
+          }
+        ]
+      },
+      {
+        "Service": "mongos",
+        "State": "running",
+        "Health": "healthy",
+        "Publishers": [
+          {
+            "URL": "127.0.0.1",
+            "TargetPort": 27017,
+            "PublishedPort": 27027,
+            "Protocol": "tcp"
+          }
+        ]
+      },
+      {
+        "Service": "sqlserver",
+        "State": "running",
+        "Health": "healthy",
+        "Publishers": [
+          {
+            "URL": "127.0.0.1",
+            "TargetPort": 1433,
+            "PublishedPort": 1433,
+            "Protocol": "tcp"
+          }
+        ]
+      }
+    ],
+    "replicaSets": [
+      {
+        "replicaSet": "lahore_rs",
+        "region": "Lahore",
+        "shardId": "config",
+        "configShard": true,
+        "featureCompatibilityVersion": "8.0",
+        "majorityJournalDefault": true,
+        "observedAt": "2026-12-14T22:33:20.207Z",
+        "primaryReferenceAppliedWallTime": "2026-12-14T22:33:20.083Z",
+        "lagMethod": "Direct member applied wall times relative to a primary sampled first; sequential, not simultaneous; negative differences clamped to zero",
+        "members": [
+          {
+            "host": "lahore1:27017",
+            "state": "PRIMARY",
+            "health": 1,
+            "observedAt": "2026-12-14T22:33:20.147Z",
+            "appliedWallTime": "2026-12-14T22:33:20.083Z",
+            "replicationLagSeconds": 0,
+            "heartbeatReportedLagSeconds": 0
+          },
+          {
+            "host": "lahore2:27017",
+            "state": "SECONDARY",
+            "health": 1,
+            "observedAt": "2026-12-14T22:33:20.176Z",
+            "appliedWallTime": "2026-12-14T22:33:20.083Z",
+            "replicationLagSeconds": 0,
+            "heartbeatReportedLagSeconds": 0
+          },
+          {
+            "host": "lahore3:27017",
+            "state": "SECONDARY",
+            "health": 1,
+            "observedAt": "2026-12-14T22:33:20.207Z",
+            "appliedWallTime": "2026-12-14T22:33:20.083Z",
+            "replicationLagSeconds": 0,
+            "heartbeatReportedLagSeconds": 0
+          }
+        ]
+      },
+      {
+        "replicaSet": "islamabad_rs",
+        "region": "Islamabad",
+        "shardId": "islamabad_rs",
+        "configShard": false,
+        "featureCompatibilityVersion": "8.0",
+        "majorityJournalDefault": true,
+        "observedAt": "2026-12-14T22:33:21.280Z",
+        "primaryReferenceAppliedWallTime": "2026-12-14T22:33:17.555Z",
+        "lagMethod": "Direct member applied wall times relative to a primary sampled first; sequential, not simultaneous; negative differences clamped to zero",
+        "members": [
+          {
+            "host": "islamabad1:27017",
+            "state": "PRIMARY",
+            "health": 1,
+            "observedAt": "2026-12-14T22:33:21.206Z",
+            "appliedWallTime": "2026-12-14T22:33:17.555Z",
+            "replicationLagSeconds": 0,
+            "heartbeatReportedLagSeconds": 0
+          },
+          {
+            "host": "islamabad2:27017",
+            "state": "SECONDARY",
+            "health": 1,
+            "observedAt": "2026-12-14T22:33:21.249Z",
+            "appliedWallTime": "2026-12-14T22:33:17.555Z",
+            "replicationLagSeconds": 0,
+            "heartbeatReportedLagSeconds": 0
+          },
+          {
+            "host": "islamabad3:27017",
+            "state": "SECONDARY",
+            "health": 1,
+            "observedAt": "2026-12-14T22:33:21.280Z",
+            "appliedWallTime": "2026-12-14T22:33:17.555Z",
+            "replicationLagSeconds": 0,
+            "heartbeatReportedLagSeconds": 0
+          }
+        ]
+      },
+      {
+        "replicaSet": "karachi_rs",
+        "region": "Karachi",
+        "shardId": "karachi_rs",
+        "configShard": false,
+        "featureCompatibilityVersion": "8.0",
+        "majorityJournalDefault": true,
+        "observedAt": "2026-12-14T22:33:22.383Z",
+        "primaryReferenceAppliedWallTime": "2026-12-14T22:33:17.569Z",
+        "lagMethod": "Direct member applied wall times relative to a primary sampled first; sequential, not simultaneous; negative differences clamped to zero",
+        "members": [
+          {
+            "host": "karachi1:27017",
+            "state": "SECONDARY",
+            "health": 1,
+            "observedAt": "2026-12-14T22:33:22.322Z",
+            "appliedWallTime": "2026-12-14T22:33:17.569Z",
+            "replicationLagSeconds": 0,
+            "heartbeatReportedLagSeconds": 0
+          },
+          {
+            "host": "karachi2:27017",
+            "state": "PRIMARY",
+            "health": 1,
+            "observedAt": "2026-12-14T22:33:22.350Z",
+            "appliedWallTime": "2026-12-14T22:33:17.569Z",
+            "replicationLagSeconds": 0,
+            "heartbeatReportedLagSeconds": 0
+          },
+          {
+            "host": "karachi3:27017",
+            "state": "SECONDARY",
+            "health": 1,
+            "observedAt": "2026-12-14T22:33:22.383Z",
+            "appliedWallTime": "2026-12-14T22:33:17.569Z",
+            "replicationLagSeconds": 0,
+            "heartbeatReportedLagSeconds": 0
+          }
+        ]
+      }
+    ],
+    "measuredContainerMemoryGiB": 4.409
+  },
+  "clusterRestoredHealthy": true
+}
